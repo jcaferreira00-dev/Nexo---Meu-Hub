@@ -7,23 +7,23 @@
 <meta name="description" content="Hub central com todos os seus aplicativos, em um só lugar.">
 
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#6D5EF0">
+<meta name="theme-color" content="#2B3138">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nexo">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block" rel="stylesheet">
 
 <!-- Aplica o tema salvo antes de pintar a tela (evita "piscar" claro→escuro) -->
 <script>
   (function () {
+    // mesmo tema dos outros apps (chave app_tema: vazio = automático, segue o iPhone)
     var t = null;
-    try { t = localStorage.getItem('nexo-hub-theme'); } catch (e) {}
+    try { t = localStorage.getItem('app_tema'); } catch (e) {}
     if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', t);
   })();
@@ -436,6 +436,80 @@
   @media (max-width: 360px) { .grid { grid-template-columns: minmax(0, 1fr); } .tab .count { display: none; } }
   @media (min-width: 721px) { #rowView { display: none; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  /* ================= Base comum dos apps (nov/2026) — Nexo (cor: grafite) ================= */
+  :root {
+    --bg:#F3F4F1; --panel:#FFFFFF; --panel-2:#EEF0EC; --text:#15191C; --text-dim:#69727A; --text-faint:#8C949B;
+    --border:#E1E4DF; --border-strong:#D3D8D2; --accent:#2B3138; --accent-soft:#E6E8EA; --on-accent:#FFFFFF;
+    --shadow:0 1px 2px rgba(20,25,28,.05),0 8px 24px -14px rgba(20,25,28,.18); --radius:16px;
+  }
+  [data-theme="dark"] {
+    --bg:#0D1012; --panel:#161A1D; --panel-2:#1F2428; --text:#EEF1F3; --text-dim:#C9D0D6; --text-faint:#8E98A1;
+    --border:#272E33; --border-strong:#323A40; --accent:#E6EAEE; --accent-soft:#252B30; --on-accent:#15191C; --shadow:none;
+  }
+  body { font-family:-apple-system,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif; background:var(--bg); font-size:15px; font-variant-numeric:tabular-nums; }
+  .brand-name,.section-head h2,.empty h3,.modal-head h3,.ico .mono { font-family:inherit; }
+  /* cabeçalho no padrão: logo 40 px na cor do app, título e subtítulo */
+  .top.scrolled { background:color-mix(in srgb,var(--bg) 88%,transparent); }
+  .brand { gap:12px; }
+  .brand-mark { width:40px; height:40px; border-radius:12px; background:#2B3138; box-shadow:none; color:#fff; }
+  [data-theme="dark"] .brand-mark { background:#46505C; }
+  .brand-mark svg { width:22px; height:22px; }
+  .brand-name { font-size:19px; font-weight:700; letter-spacing:-.01em; line-height:1.2; }
+  .brand-sub { font-size:12.5px; color:var(--text-dim); margin-top:1px; white-space:nowrap; }
+  .icon-btn { width:44px; height:44px; border-radius:14px; background:var(--panel); border:1px solid var(--border); color:var(--text); }
+  .icon-btn:hover { background:var(--panel-2); }
+  .search { height:44px; border-radius:14px; }
+  /* guias: controle segmentado igual ao dos outros apps */
+  .tabs { background:var(--panel-2); border:0; border-radius:14px; box-shadow:none; }
+  .tab { border-radius:11px; font-weight:600; }
+  .tab.active { background:var(--panel); color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.1); }
+  .tab.active .count { background:var(--panel-2); color:var(--text); }
+  .view-toggle { border-radius:12px; height:44px; align-items:center; }
+  .view-toggle button { height:36px; width:36px; border-radius:9px; }
+  .add-btn { height:44px; border-radius:14px; color:var(--on-accent); box-shadow:none; padding:0 18px 0 14px; font-size:14.5px; }
+  .modal-btn { height:50px; border-radius:14px; color:var(--on-accent); font-weight:700; font-size:15px; }
+  .modal-btn.ghost { color:var(--text); }
+  .modal-btn.danger-solid { color:var(--danger); }
+  .seg button { border-radius:11px; }
+  .seg button.on { border-color:var(--text); color:var(--text); background:var(--panel); }
+  .tema-seg { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:var(--panel-2); border-radius:14px; padding:4px; }
+  .tema-seg button { justify-content:center; height:40px; border:0; background:transparent; font-weight:600; }
+  .tema-seg button.on { background:var(--panel); color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.1); }
+  .form-input,.form-textarea,.form-select { border-radius:14px; font-size:16px; min-height:50px; }
+  .form-textarea { padding-top:12px; }
+  .tile { border-radius:16px; }
+  .section-head h2 { font-size:13px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--text); }
+  .empty { border-radius:20px; }
+  .toast { background:var(--text); color:var(--bg); border-radius:16px; font-weight:600; }
+  /* celular: janelas sobem de baixo, com a alça */
+  @media (max-width:1023px) {
+    .modal-overlay { align-items:flex-end; padding:0; }
+    .modal-card { max-width:720px; border-radius:24px 24px 0 0; border:0; padding:26px 16px calc(16px + env(safe-area-inset-bottom)); max-height:92vh; transform:translateY(30px); }
+    .modal-card::before { content:""; position:absolute; top:8px; left:50%; width:40px; height:5px; margin-left:-20px; border-radius:5px; background:var(--border-strong); }
+    .modal-close { width:36px; height:36px; border-radius:12px; border:1px solid var(--border); }
+    .discard-bar { margin:14px -16px calc(-16px - env(safe-area-inset-bottom)); bottom:calc(-16px - env(safe-area-inset-bottom)); }
+  }
+  /* PC: tela inteira; janelas de edição em tela cheia, conteúdo numa coluna central */
+  @media (min-width:1024px) {
+    .wrap,.top-inner { max-width:none; padding-left:32px; padding-right:32px; }
+    .top-inner { padding-top:22px; }
+    .modal-overlay { padding:0; align-items:stretch; backdrop-filter:none; }
+    .modal-card { max-width:none; max-height:none; height:100%; border:0; border-radius:0; box-shadow:none; overflow-x:hidden;
+      padding:0 max(32px,calc((100% - 600px)/2)) 0; display:flex; flex-direction:column; transform:translateY(14px); }
+    .modal-card > * { flex:none; }
+    .modal-head { position:sticky; top:0; z-index:2; background:var(--panel); margin:0 0 20px; padding:22px 0 16px; }
+    .modal-head::after,.form-actions::before { content:""; position:absolute; left:-100vw; right:-100vw; height:1px; background:var(--border); }
+    .modal-head::after { bottom:0; }
+    .modal-head h3 { font-size:22px; }
+    .modal-close { width:44px; height:44px; border-radius:14px; border:1px solid var(--border); }
+    #appFormDelete { order:1; width:auto; align-self:flex-start; margin-top:4px !important; padding:0 16px; }
+    .form-actions { order:2; position:sticky; bottom:0; z-index:2; margin-top:auto; padding:14px 0 18px; background:var(--panel); justify-content:flex-end; }
+    .form-actions::before { top:0; }
+    .form-actions .modal-btn { flex:none !important; width:200px; }
+    .discard-bar { order:3; position:sticky; bottom:0; margin:0 -100vw; padding:12px 100vw; }
+    #settingsModal .modal-card { padding-bottom:32px; }
+  }
 </style>
 </head>
 <body>
@@ -445,16 +519,8 @@
   <div class="top-inner">
     <div class="top-row">
       <div class="brand">
-        <div class="brand-mark">
-          <svg viewBox="0 0 24 24" fill="none">
-            <circle cx="6" cy="6" r="2.4" fill="#fff"/>
-            <circle cx="18" cy="6" r="2.4" fill="#fff" fill-opacity="0.55"/>
-            <circle cx="6" cy="18" r="2.4" fill="#fff" fill-opacity="0.55"/>
-            <circle cx="18" cy="18" r="2.4" fill="#fff"/>
-            <path d="M6 6L18 18M18 6L6 18" stroke="#fff" stroke-opacity="0.5" stroke-width="1.3"/>
-          </svg>
-        </div>
-        <div class="brand-name">Nexo</div>
+        <div class="brand-mark"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.8"/></svg></div>
+        <div class="brand-t"><div class="brand-name">Nexo</div><div class="brand-sub">Seus apps e links</div></div>
       </div>
 
       <label class="search" id="searchBox">
@@ -465,7 +531,6 @@
       </label>
 
       <div class="top-actions">
-        <button class="icon-btn" id="themeBtn" title="Alternar tema"><span class="material-symbols-outlined" id="themeIcon">dark_mode</span></button>
         <button class="icon-btn" id="navSettings" title="Configurações"><span class="material-symbols-outlined">settings</span></button>
       </div>
     </div>
@@ -505,6 +570,13 @@
             <div class="auth-status">Sincronizado com a nuvem</div>
           </div>
         </div>
+      </div>
+
+      <div class="modal-label" style="margin-top:16px;">Tema</div>
+      <div class="seg tema-seg" id="temaSeg">
+        <button type="button" data-tema="auto">Automático</button>
+        <button type="button" data-tema="light">Claro</button>
+        <button type="button" data-tema="dark">Escuro</button>
       </div>
 
       <div id="rowView">
@@ -890,14 +962,19 @@
   }
 
   // ---------- tema ----------
-  function setTheme(mode) {
-    document.documentElement.setAttribute('data-theme', mode);
-    document.getElementById('themeIcon').textContent = mode === 'light' ? 'dark_mode' : 'light_mode';
-    lsSet(THEME_KEY, mode);
+  // Mesmo tema dos outros apps: chave app_tema (vazio = automático, segue o aparelho)
+  const TEMA_KEY = 'app_tema';
+  const mqEscuro = window.matchMedia('(prefers-color-scheme: dark)');
+  function temaEscolhido() { const t = lsGet(TEMA_KEY); return t === 'light' || t === 'dark' ? t : 'auto'; }
+  function aplicarTema(t) {
+    if (t === 'light' || t === 'dark') lsSet(TEMA_KEY, t); else { try { localStorage.removeItem(TEMA_KEY); } catch (e) { /* sem armazenamento */ } }
+    const modo = t === 'light' || t === 'dark' ? t : (mqEscuro.matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', modo);
+    document.querySelectorAll('#temaSeg button').forEach((b) => b.classList.toggle('on', b.dataset.tema === t));
   }
-  document.getElementById('themeBtn').addEventListener('click', () =>
-    setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'));
-  document.getElementById('themeIcon').textContent = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark_mode' : 'light_mode';
+  document.getElementById('temaSeg').addEventListener('click', (e) => { const b = e.target.closest('button[data-tema]'); if (b) aplicarTema(b.dataset.tema); });
+  if (mqEscuro.addEventListener) mqEscuro.addEventListener('change', () => { if (temaEscolhido() === 'auto') aplicarTema('auto'); });
+  aplicarTema(temaEscolhido());
 
   // ============== NUVEM — login + sincronização via CloudSync ==============
   // Os dados ficam no campo "nexoHub" do documento usuarios/{uid}, sem

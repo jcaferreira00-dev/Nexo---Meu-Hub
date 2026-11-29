@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#F3F4F8",
-  "theme_color": "#6D5EF0",
+  "background_color": "#F3F4F1",
+  "theme_color": "#2B3138",
   "lang": "pt-BR",
   "dir": "ltr",
   "icons": [
@@ -22,6 +22,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
