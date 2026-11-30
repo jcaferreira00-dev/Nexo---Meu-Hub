@@ -49,8 +49,11 @@ try {
 
 let pararDeOuvirSnapshot = null;
 
+// Gaveta própria do Nexo (30/11/2026): nexohub_usuarios/{uid}.
+// Antes os dados ficavam no campo "nexoHub" do documento compartilhado usuarios/{uid};
+// esse documento agora só é LIDO uma vez, para trazer os dados antigos (buscarLegado).
 function referenciaDoUsuario(uid) {
-  return doc(db, "usuarios", uid);
+  return doc(db, "nexohub_usuarios", uid);
 }
 
 // ===========================
@@ -81,6 +84,11 @@ window.CloudSync = {
 
   async buscarDaNuvem(uid) {
     const snap = await getDoc(referenciaDoUsuario(uid));
+    return snap.exists() ? snap.data() : null;
+  },
+
+  async buscarLegado(uid) {
+    const snap = await getDoc(doc(db, "usuarios", uid));
     return snap.exists() ? snap.data() : null;
   },
 

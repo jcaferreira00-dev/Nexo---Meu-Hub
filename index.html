@@ -977,8 +977,8 @@
   aplicarTema(temaEscolhido());
 
   // ============== NUVEM — login + sincronização via CloudSync ==============
-  // Os dados ficam no campo "nexoHub" do documento usuarios/{uid}, sem
-  // mexer nos campos das suas outras apps.
+  // Gaveta própria: campo "nexoHub" do documento nexohub_usuarios/{uid}.
+  // Na primeira vez, traz os dados antigos do documento compartilhado usuarios/{uid} (só leitura).
   let cloudReady = false;
   let currentUser = null;
 
@@ -998,19 +998,20 @@
     if (!cloudReady || !currentUser) return;
     try {
       const doc = await window.CloudSync.buscarDaNuvem(currentUser.uid);
-      if (doc && doc.nexoHub && doc.nexoHub.workspaces) mergeWorkspacesData(doc.nexoHub.workspaces);
-      else await persistData(); // primeiro login: cria o campo nexoHub com o estado atual
+      if (doc && doc.nexoHub && doc.nexoHub.workspaces) { mergeWorkspacesData(doc.nexoHub.workspaces); lsSet(LOCAL_DATA_KEY, JSON.stringify(workspaces)); return; }
+      // gaveta nova ainda vazia: traz o que estava no documento antigo, se der para ler
+      let antigo = null;
+      try { antigo = await window.CloudSync.buscarLegado(currentUser.uid); } catch (e) { console.warn('Sem acesso ao documento antigo:', e); }
+      if (antigo && antigo.nexoHub && antigo.nexoHub.workspaces) mergeWorkspacesData(antigo.nexoHub.workspaces);
+      await persistData(); // cria a gaveta com o estado atual
     } catch (e) { console.warn('Falha ao carregar dados da nuvem:', e); }
   }
   async function persistData() {
+    lsSet(LOCAL_DATA_KEY, JSON.stringify(workspaces)); // cópia no aparelho sempre
     if (cloudReady && currentUser) {
       try {
-        const existing = (await window.CloudSync.buscarDaNuvem(currentUser.uid)) || {};
-        existing.nexoHub = { workspaces, updatedAt: Date.now() };
-        await window.CloudSync.salvarNaNuvem(currentUser.uid, existing);
+        await window.CloudSync.salvarNaNuvem(currentUser.uid, { nexoHub: { workspaces, updatedAt: Date.now() } });
       } catch (e) { console.warn('Falha ao sincronizar com a nuvem:', e); toast('Não consegui sincronizar — tente de novo'); }
-    } else {
-      lsSet(LOCAL_DATA_KEY, JSON.stringify(workspaces));
     }
   }
   async function handleAuthChange(user) {
