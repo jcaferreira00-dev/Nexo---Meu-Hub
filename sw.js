@@ -1,10 +1,11 @@
 // bump this whenever the offline app-shell list below changes
-const CACHE_VERSION = 'nexo-v11';
+const CACHE_VERSION = 'nexo-v12';
 const CACHE_NAME = `nexo-hub-${CACHE_VERSION}`;
 
 const APP_SHELL = [
   './',
   './index.html',
+  './portao.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'

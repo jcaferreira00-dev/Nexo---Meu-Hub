@@ -510,9 +510,15 @@
     .discard-bar { order:3; position:sticky; bottom:0; margin:0 -100vw; padding:12px 100vw; }
     #settingsModal .modal-card { padding-bottom:32px; }
   }
+  /* 30/11/2026: login obrigatório (portao.js) — conta só com o botão de sair */
+  #sessionBlock, #accountLoggedOut { display: none !important; }
+  .auth-account > div { min-width: 0; flex: 1; }
+  .auth-account .auth-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sair-sm { flex: none; height: 34px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text-dim); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 </style>
 </head>
 <body>
+<script src="portao.js" data-titulo="Nexo" data-icone="icon-192.png"></script>
 
 <!-- ============== TOPO ============== -->
 <header class="top" id="top">
@@ -531,7 +537,7 @@
       </label>
 
       <div class="top-actions">
-        <button class="icon-btn" id="navSettings" title="Configurações"><span class="material-symbols-outlined">settings</span></button>
+        <button class="icon-btn" id="navSettings" title="Configurações"><span class="material-symbols-outlined">tune</span></button>
       </div>
     </div>
 
@@ -569,6 +575,7 @@
             <div class="auth-email" id="accountEmail">—</div>
             <div class="auth-status">Sincronizado com a nuvem</div>
           </div>
+          <button type="button" class="sair-sm" onclick="document.getElementById('rowLogout').click()">Sair</button>
         </div>
       </div>
 
