@@ -512,6 +512,13 @@
     .discard-bar { order:3; position:sticky; bottom:0; margin:0 -100vw; padding:12px 100vw; }
     #settingsModal .modal-card { padding-bottom:32px; }
   }
+  /* 30/11/2026: no celular, ao rolar, o topo (que já fica preso) diminui: some o subtítulo e o botão de ajustes */
+  @media (max-width: 760px) {
+    .brand-sub, #navSettings { transition: max-height .2s ease, opacity .2s ease, width .2s ease, margin .2s ease; }
+    .brand-sub { max-height: 20px; overflow: hidden; }
+    .top.scrolled .brand-sub { max-height: 0; opacity: 0; }
+    .top.scrolled #navSettings { width: 0; min-width: 0; padding: 0; margin-left: -6px; opacity: 0; overflow: hidden; border-width: 0; pointer-events: none; }
+  }
   /* 30/11/2026: login obrigatório (portao.js) — conta só com o botão de sair */
   #sessionBlock, #accountLoggedOut { display: none !important; }
   .auth-account > div { min-width: 0; flex: 1; }
