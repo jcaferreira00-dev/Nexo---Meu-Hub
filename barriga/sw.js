@@ -1,5 +1,5 @@
 // bump this whenever the offline app-shell list below changes
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const CACHE_NAME = `barriga-${CACHE_VERSION}`;
 
 const APP_SHELL = [
