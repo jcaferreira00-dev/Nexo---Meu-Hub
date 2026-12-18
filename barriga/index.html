@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;}</style>
+<script>/* sem zoom: bloqueia a pinça no iPhone sem segurar a rolagem */document.addEventListener("gesturestart",function(e){e.preventDefault();},{passive:false});</script>
+<title>Barriga — Dieta e Treino</title>
+<meta name="description" content="Plano de alimentação, treino e acompanhamento de peso e cintura.">
+<meta name="theme-color" content="#E4572E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Barriga">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block" rel="stylesheet">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('app_tema'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; min-width:0; }
+  :root {
+    --bg:#F3F4F8; --panel:#FFFFFF; --panel-2:#F7F8FB; --text:#151821; --text-dim:#646A7E; --text-faint:#9398AA;
+    --border:#E2E4EC; --border-strong:#CDD1DD; --shadow:0 1px 2px rgba(21,24,33,.04),0 4px 14px rgba(21,24,33,.05);
+    --accent:#E4572E; --accent-soft:#FDECE6; --ok:#16A34A; --ok-soft:#E7F6EC; --warn-soft:#FFF6DD; --danger:#E11D48; --danger-soft:#FDECEF;
+    --fig-ink:#1F2A37; --fig-eq:#9AA5B1; --fig-eqd:#5B6773; --fig-floor:#CBD2D9; --radius:14px;
+  }
+  [data-theme="dark"] {
+    --bg:#0B0C11; --panel:#14161E; --panel-2:#1A1D27; --text:#EFF0F6; --text-dim:#A0A5B8; --text-faint:#6E7387;
+    --border:#252836; --border-strong:#363A4C; --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+    --accent:#FF7A50; --accent-soft:#3A1F17; --ok:#34D399; --ok-soft:#10291F; --warn-soft:#2E2715; --danger:#FB7185; --danger-soft:#3A1520;
+    --fig-ink:#E6E8F0; --fig-eq:#566072; --fig-eqd:#8A94A6; --fig-floor:#363A4C;
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  html { background:var(--bg); }
+  body { font-family:-apple-system,'Inter',system-ui,sans-serif; color:var(--text); background:var(--bg); min-height:100vh; -webkit-font-smoothing:antialiased; overflow-x:clip; }
+  button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+  input, textarea, select { font:inherit; font-size:16px; color:var(--text); }
+  .material-symbols-outlined { font-size:20px; line-height:1; user-select:none; display:inline-block; width:1em; height:1em; overflow:hidden; white-space:nowrap; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 calc(16px + env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
+  h2 { font-size:13px; font-weight:700; color:var(--text-dim); text-transform:uppercase; letter-spacing:.04em; margin:22px 2px 10px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:14px; }
+  .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  @media (min-width:760px){ .grid-wide { grid-template-columns:repeat(4,minmax(0,1fr)); } .cols2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; } }
+</style>
+</head>
+<body>
+<script src="portao.js" data-titulo="Barriga" data-icone="icon-192.png"></script>
+
+<!-- ===== Topo preso que encolhe ===== -->
+<style>
+  .top { position:fixed; top:0; left:0; right:0; z-index:30; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid transparent; transition:border-color .2s; }
+  .top.scrolled { border-bottom-color:var(--border); }
+  main.wrap { padding-top:var(--topH,150px); }
+  .top-inner { max-width:1180px; margin:0 auto; padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left)); transition:padding .2s; }
+  .top.scrolled .top-inner { padding-bottom:8px; padding-top:calc(6px + env(safe-area-inset-top)); }
+  .top-row { display:flex; align-items:center; gap:10px; }
+  .brand { display:flex; align-items:center; gap:10px; flex:1; }
+  .brand-mark { width:36px; height:36px; border-radius:11px; display:grid; place-items:center; background:linear-gradient(135deg,#E4572E,#F08A4B); color:#fff; flex:none; transition:all .2s; }
+  .brand-mark .material-symbols-outlined { font-size:21px; }
+  .brand-name { font-weight:700; font-size:19px; letter-spacing:-.02em; }
+  .brand-sub { font-size:12.5px; color:var(--text-dim); max-height:20px; overflow:hidden; transition:max-height .2s,opacity .2s; }
+  .ibtn { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--panel); border:1px solid var(--border); flex:none; transition:all .2s; }
+  .ibtn.add { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .hero { margin-top:12px; display:flex; align-items:flex-end; justify-content:space-between; gap:10px; transition:margin .2s; }
+  .hero-l small { display:block; font-size:12.5px; color:var(--text-dim); max-height:20px; overflow:hidden; transition:max-height .2s,opacity .2s; }
+  .hero-v { font-size:38px; font-weight:800; letter-spacing:-.03em; line-height:1.05; transition:font-size .2s; font-variant-numeric:tabular-nums; }
+  .hero-v span { font-size:.5em; font-weight:600; color:var(--text-dim); margin-left:3px; }
+  .hero-r { text-align:right; }
+  .chip { display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:700; padding:4px 9px; border-radius:999px; background:var(--panel-2); color:var(--text-dim); white-space:nowrap; }
+  .chip.ok { background:var(--ok-soft); color:var(--ok); } .chip.bad { background:var(--danger-soft); color:var(--danger); }
+  .hero-r .sub2 { display:block; font-size:12.5px; color:var(--text-dim); margin-top:4px; max-height:20px; overflow:hidden; transition:max-height .2s,opacity .2s; }
+  /* compacto */
+  .top.scrolled .brand-sub, .top.scrolled .hero-l small, .top.scrolled .hero-r .sub2 { max-height:0; opacity:0; }
+  .top.scrolled .brand-mark { width:30px; height:30px; border-radius:9px; }
+  .top.scrolled .ibtn { width:32px; height:32px; border-radius:10px; }
+  .top.scrolled .ibtn .material-symbols-outlined { font-size:18px; }
+  .top.scrolled #btnAjustes { width:0; padding:0; margin-left:-10px; opacity:0; border-width:0; overflow:hidden; pointer-events:none; }
+  .top.scrolled .hero { margin-top:4px; }
+  .top.scrolled .hero-v { font-size:22px; }
+</style>
+<header class="top" id="top">
+  <div class="top-inner">
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-mark"><span class="material-symbols-outlined">fitness_center</span></div>
+        <div><div class="brand-name">Barriga</div><div class="brand-sub">Dieta, treino e medidas</div></div>
+      </div>
+      <button class="ibtn" id="btnAjustes" aria-label="Ajustes"><span class="material-symbols-outlined">tune</span></button>
+      <button class="ibtn" id="btnOlho" aria-label="Mostrar ou ocultar valores"><span class="material-symbols-outlined" id="olhoIc">visibility</span></button>
+      <button class="ibtn add" id="btnAdd" aria-label="Nova medição"><span class="material-symbols-outlined">add</span></button>
+    </div>
+    <div class="hero">
+      <div class="hero-l"><small>Peso atual</small><div class="hero-v" id="hPeso">—</div></div>
+      <div class="hero-r"><span class="chip" id="hDelta">—</span><span class="sub2" id="hCint">—</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===== Aba Progresso ===== -->
+<style>
+  .tab { display:none; } .tab.on { display:block; }
+  .kpi { padding:12px 14px; }
+  .kpi small { display:block; font-size:12px; color:var(--text-dim); font-weight:600; }
+  .kpi b { display:block; font-size:24px; font-weight:800; letter-spacing:-.02em; margin-top:2px; font-variant-numeric:tabular-nums; }
+  .kpi b span { font-size:13px; font-weight:600; color:var(--text-dim); margin-left:2px; }
+  .kpi em { display:block; font-style:normal; font-size:12px; color:var(--text-faint); margin-top:2px; }
+  .chart { width:100%; height:190px; display:block; }
+  .legend { display:flex; gap:14px; font-size:12px; color:var(--text-dim); margin-top:6px; flex-wrap:wrap; }
+  .legend i { display:inline-block; width:14px; height:3px; border-radius:2px; vertical-align:middle; margin-right:5px; }
+  .reg { display:flex; align-items:center; gap:12px; padding:12px 4px; border-bottom:1px solid var(--border); width:100%; text-align:left; }
+  .reg:last-child { border-bottom:0; }
+  .reg .d { width:54px; flex:none; text-align:center; background:var(--panel-2); border-radius:10px; padding:6px 0; }
+  .reg .d b { display:block; font-size:17px; line-height:1.1; } .reg .d small { font-size:11px; color:var(--text-dim); text-transform:uppercase; }
+  .reg .m { flex:1; } .reg .m b { font-size:16px; font-variant-numeric:tabular-nums; } .reg .m small { display:block; font-size:12.5px; color:var(--text-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .reg .v { font-size:13px; font-weight:700; white-space:nowrap; }
+  .empty { text-align:center; color:var(--text-dim); padding:18px 8px; font-size:14px; }
+  .note { font-size:13.5px; color:var(--text-dim); line-height:1.5; }
+</style>
+<section class="tab" id="tab-progresso">
+  <h2>Resumo</h2>
+  <div class="grid2 grid-wide">
+    <div class="card kpi"><small>Peso atual</small><b id="kPeso">—</b><em id="kPesoS">—</em></div>
+    <div class="card kpi"><small>Perdido</small><b id="kPerd">—</b><em id="kPerdS">—</em></div>
+    <div class="card kpi"><small>Cintura</small><b id="kCint">—</b><em id="kCintS">—</em></div>
+    <div class="card kpi"><small>Falta p/ meta</small><b id="kMeta">—</b><em id="kMetaS">—</em></div>
+  </div>
+  <div class="cols2">
+    <div>
+      <h2>Peso por semana</h2>
+      <div class="card"><svg class="chart" id="chart"></svg>
+        <div class="legend"><span><i style="background:var(--accent)"></i>Seu peso</span><span><i style="background:var(--text-faint)"></i>Ritmo esperado (−0,6 kg/sem)</span></div>
+      </div>
+    </div>
+    <div>
+      <h2>Medições</h2>
+      <div class="card" style="padding:4px 12px" id="lista"></div>
+    </div>
+  </div>
+  <h2>O que esperar</h2>
+  <div class="card note">0,5 a 0,7 kg por semana, uns 8 a 10 kg em 4 meses. A cintura cai mais rápido que o peso, porque a gordura da barriga costuma sair primeiro. Semana sem queda acontece: olhe a média de 3 semanas. Pese-se 1x por semana, em jejum, sempre no mesmo dia. Meça a cintura a cada 15 dias, na linha do umbigo, sem encolher a barriga.</div>
+</section>
+
+<!-- ===== Aba Dieta ===== -->
+<style>
+  .meal h3 { font-size:16px; display:flex; align-items:center; gap:8px; }
+  .meal h3 .material-symbols-outlined { color:var(--accent); }
+  .meal .k { font-size:12.5px; font-weight:700; color:var(--accent); margin:4px 0 8px; }
+  ul.l { padding-left:18px; font-size:14.5px; line-height:1.5; } ul.l li { margin:3px 0; }
+  .box { border-radius:var(--radius); padding:12px 14px; font-size:14px; line-height:1.5; }
+  .box.red { background:var(--danger-soft); } .box.green { background:var(--ok-soft); } .box.yel { background:var(--warn-soft); }
+  .box b { font-weight:700; }
+  table.t { width:100%; border-collapse:collapse; font-size:14px; }
+  table.t th, table.t td { text-align:left; padding:9px 6px; border-bottom:1px solid var(--border); }
+  table.t th { font-size:12px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.03em; }
+  table.t tr:last-child td { border-bottom:0; }
+  .stack-g { display:grid; gap:10px; }
+</style>
+<section class="tab" id="tab-dieta">
+  <h2>Por dia</h2>
+  <div class="grid2 grid-wide">
+    <div class="card kpi"><small>Calorias</small><b>~1.800<span>kcal</span></b><em>déficit de ~600 a 700 kcal</em></div>
+    <div class="card kpi"><small>Proteína</small><b>~180<span>g</span></b><em>segura o músculo</em></div>
+    <div class="card kpi"><small>Refeições</small><b>2<span>+ whey</span></b><em>almoço e janta</em></div>
+    <div class="card kpi"><small>Água</small><b>à vontade</b><em>café sem açúcar também</em></div>
+  </div>
+  <h2>Refeições</h2>
+  <div class="stack-g cols2">
+    <div class="card meal"><h3><span class="material-symbols-outlined">lunch_dining</span>Almoço</h3><div class="k">~750 kcal · 70 g de proteína</div>
+      <ul class="l"><li>200 g de frango grelhado</li><li>5 col. de sopa de arroz + 1 concha de feijão</li><li>Salada à vontade + 1 col. de chá de azeite</li><li>1 fruta de sobremesa</li></ul></div>
+    <div class="card meal"><h3><span class="material-symbols-outlined">dinner_dining</span>Janta</h3><div class="k">~720 kcal · 56 g de proteína</div>
+      <ul class="l"><li>200 g de patinho, bife magro ou lombo</li><li>200 g de batata, 120 g de mandioca ou 5 col. de arroz</li><li>Legumes à vontade (brócolis, abobrinha, cenoura)</li></ul></div>
+  </div>
+  <div class="card meal" style="margin-top:10px"><h3><span class="material-symbols-outlined">local_drink</span>Whey · 2 doses</h3><div class="k">~345 kcal · 58 g de proteína</div>
+    <ul class="l"><li><b>Dose 1:</b> com 300 ml de leite desnatado, quando bater fome entre as refeições ou depois do treino.</li><li><b>Dose 2:</b> com água, antes de dormir ou ao sair do turno da noite.</li></ul></div>
+  <div class="box red" style="margin-top:10px"><b>Sem o whey</b> a proteína cai para ~125 g e você perde mais músculo junto com a gordura. Ele não é opcional neste plano.</div>
+
+  <h2>Trocas equivalentes</h2>
+  <div class="cols2 stack-g">
+    <div class="card"><table class="t"><tr><th>Proteína</th></tr><tr><td>200 g de frango</td></tr><tr><td>200 g de patinho / carne magra</td></tr><tr><td>200 g de lombo suíno</td></tr><tr><td>3 ovos + 6 claras</td></tr></table></div>
+    <div class="card"><table class="t"><tr><th>Carboidrato</th></tr><tr><td>5 col. de sopa de arroz</td></tr><tr><td>1 pão francês</td></tr><tr><td>1 batata grande (200 g) / 120 g de mandioca</td></tr><tr><td>4 col. de sopa de macarrão</td></tr></table></div>
+  </div>
+  <p class="note" style="margin:8px 2px 0">Cada linha vale mais ou menos o mesmo que as outras da mesma coluna. Ovo tem um pouco menos proteína que a carne: nesse dia não pule o whey.</p>
+
+  <h2>Regras que fazem a diferença</h2>
+  <div class="stack-g cols2">
+    <div class="box green"><ul class="l"><li>Metade do prato de salada e legumes: enche e segura a fome.</li><li>Água e café sem açúcar à vontade no intervalo.</li><li>Pese a comida pronta nas 2 primeiras semanas, depois vai no olho.</li></ul></div>
+    <div class="box red"><ul class="l"><li>Cortar cerveja, refrigerante normal, suco e doce.</li><li>Cuidado para não exagerar na janta por ter passado o dia com pouca comida.</li><li>Turno da noite: leve a marmita e o whey; jante antes de sair.</li></ul></div>
+  </div>
+  <div class="box yel" style="margin-top:10px"><b>Ajuste:</b> se em 3 semanas a cintura não baixar, tire 2 col. de arroz da janta e a fruta (≈ −150 kcal/dia).</div>
+</section>
+
+<!-- ===== Aba Treino ===== -->
+<style>
+  .seg { display:grid; grid-template-columns:1fr 1fr; background:var(--panel-2); border:1px solid var(--border); border-radius:12px; padding:3px; margin-top:16px; }
+  .seg button { height:40px; border-radius:9px; font-weight:700; font-size:15px; color:var(--text-dim); }
+  .seg button.on { background:var(--panel); color:var(--text); box-shadow:var(--shadow); }
+  .tinfo { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 4px; }
+  .ex { margin-top:12px; padding:12px; }
+  .figs { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .fig { background:var(--panel-2); border-radius:10px; position:relative; padding-top:14px; }
+  .fig svg { width:100%; height:auto; display:block; }
+  .fig span { position:absolute; top:7px; left:9px; font-size:10.5px; font-weight:700; color:var(--text-dim); text-transform:uppercase; letter-spacing:.03em; }
+  .fig line[stroke="#1f2a37"] { stroke:var(--fig-ink); } .fig circle[fill="#1f2a37"] { fill:var(--fig-ink); }
+  .fig line[stroke="#9aa5b1"] { stroke:var(--fig-eq); } .fig rect[fill="#9aa5b1"] { fill:var(--fig-eq); }
+  .fig line[stroke="#5b6773"] { stroke:var(--fig-eqd); } .fig circle[fill="#5b6773"] { fill:var(--fig-eqd); }
+  .fig line[stroke="#cbd2d9"], .fig line[stroke="#e4e7eb"] { stroke:var(--fig-floor); }
+  .ex-h { display:flex; align-items:flex-start; gap:10px; margin:12px 0 6px; }
+  .ex-n { width:26px; height:26px; border-radius:50%; background:var(--text); color:var(--bg); display:grid; place-items:center; font-size:13px; font-weight:800; flex:none; }
+  .ex-t { flex:1; font-size:16px; font-weight:700; line-height:1.3; padding-top:2px; }
+  .ex-s { background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:13px; border-radius:8px; padding:4px 8px; white-space:nowrap; }
+  .ex .box { margin-top:8px; padding:9px 12px; font-size:13.5px; }
+  .ordem { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-top:8px; }
+  .ordem span { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:13px; font-weight:700; color:var(--text-dim); }
+  .ex-tag { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); margin:12px 0 -4px; }
+  .al { display:grid; grid-template-columns:42% 1fr; gap:12px; align-items:center; padding:10px; }
+  .al .fig { padding-top:0; }
+  .al b { display:block; font-size:15px; line-height:1.3; } .al .ex-s { display:inline-block; margin:5px 0 6px; }
+  .al p { font-size:13.5px; line-height:1.45; color:var(--text-dim); }
+  .algrid { display:grid; gap:10px; }
+  @media (min-width:760px){ .ordem { grid-template-columns:repeat(4,minmax(0,1fr)); } .algrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (min-width:760px){ .exgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px; align-items:start; } }
+</style>
+<section class="tab" id="tab-treino">
+  <div class="seg" id="segAB"><button data-t="A">Treino A</button><button data-t="B">Treino B</button></div>
+  <div class="tinfo"><span class="chip">3x por semana: A-B-A, depois B-A-B</span><span class="chip">Descanso 60–90 s</span><span class="chip">Semanas 1 e 2: só 2 séries</span></div>
+  <div class="ordem"><span>1 · Esteira leve</span><span>2 · Musculação</span><span>3 · Esteira inclinada</span><span>4 · Alongamento</span></div>
+  <div class="exgrid" id="exList"></div>
+  <h2>Alongamento no final · 5 a 8 min</h2>
+  <div class="algrid" id="alList"></div>
+  <div class="box yel" style="margin-top:10px"><b>Como alongar:</b> segure parado, sem balançar, sentindo puxar sem dor. Respire devagar. Também pode fazer nos dias sem treino.</div>
+</section>
+
+<!-- ===== Aba Cuidados ===== -->
+<section class="tab" id="tab-cuidados">
+  <h2>Como funciona</h2>
+  <div class="card"><table class="t">
+    <tr><th></th><th>Treino 1</th><th>Treino 2</th><th>Treino 3</th></tr>
+    <tr><td><b>Semana 1</b></td><td>A</td><td>B</td><td>A</td></tr>
+    <tr><td><b>Semana 2</b></td><td>B</td><td>A</td><td>B</td></tr>
+  </table><p class="note" style="margin-top:8px">Sem dias fixos: encaixe conforme a escala. Tente não treinar musculação dois dias seguidos.</p></div>
+  <div class="stack-g cols2" style="margin-top:10px">
+    <div class="card"><h3 style="font-size:15px;margin-bottom:6px">Séries e carga</h3><ul class="l">
+      <li>Semanas 1 e 2: <b>2 séries</b> de cada exercício.</li><li>Da semana 3 em diante: as séries do guia.</li>
+      <li>Termine cada série sentindo que ainda faria 1–2 repetições.</li><li>Fechou o máximo de repetições em todas as séries? Suba a carga.</li></ul></div>
+    <div class="card"><h3 style="font-size:15px;margin-bottom:6px">Cardio</h3><ul class="l">
+      <li>Nos dias de treino: esteira antes e depois (ver aba Treino).</li><li>Nos outros dias: caminhada rápida ou esteira inclinada 30–40 min, até somar 4–5x por semana.</li><li>Também servem: bicicleta com encosto (horizontal) e elíptico.</li>
+      <li>8 a 10 mil passos por dia.</li><li>Evite corrida e pular corda no começo (impacto na coluna).</li></ul></div>
+  </div>
+  <h2>Cuidados com a coluna</h2>
+  <div class="box green"><ul class="l">
+    <li><b>Coluna sempre neutra e apoiada:</b> todos os exercícios são sentados com encosto, deitados ou em apoio.</li>
+    <li><b>Respire durante o esforço</b> (solte o ar na subida). Não prenda a respiração para levantar peso.</li>
+    <li><b>Aquecimento:</b> 5–10 min de esteira antes de começar.</li>
+    <li><b>Pegar peso do chão:</b> dobre os joelhos e desça com a coluna reta, peso perto do corpo.</li>
+    <li><b>Carga moderada:</b> o objetivo é queimar gordura e manter músculo, não bater recorde.</li></ul></div>
+  <h2>Fica de fora</h2>
+  <div class="box red"><ul class="l">
+    <li>Agachamento livre com barra</li><li>Levantamento terra e stiff</li><li>Remada curvada</li><li>Desenvolvimento em pé</li><li>Bom dia (good morning)</li>
+    <li>Abdominal tradicional, infra e máquina de abdominal</li><li>Banco romano / hiperextensão lombar</li><li>Leg press descendo até o bumbum sair do banco</li><li>Carregar peso pesado em pé</li><li>Alongar em pé tentando encostar a mão no pé</li><li>Puxar os joelhos ao peito com força ou rolar sobre a coluna</li></ul></div>
+  <div class="box yel" style="margin-top:10px"><b>Pare na hora</b> se sentir dor que desce para a perna, formigamento ou fisgada na lombar, e procure o médico. Dor muscular nos dias seguintes é normal; dor na coluna não é.</div>
+  <h2>Exames para pedir ao médico</h2>
+  <div class="card note">Glicemia, insulina, colesterol e triglicerídeos, TGO/TGP, TSH e testosterona. Mostre o treino ao professor da academia no primeiro dia para ele ajustar as máquinas.</div>
+</section>
+</main>
+
+<!-- ===== Barra de abas ===== -->
+<style>
+  .tabs { position:fixed; left:0; right:0; bottom:0; z-index:30; background:color-mix(in srgb,var(--panel) 92%,transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-top:1px solid var(--border); padding:6px calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left)); display:grid; grid-template-columns:repeat(4,1fr); }
+  .tabs button { display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; font-weight:600; color:var(--text-faint); padding:4px 0; min-height:48px; justify-content:center; }
+  .tabs button .material-symbols-outlined { font-size:24px; }
+  .tabs button.on { color:var(--accent); }
+  .tabs button.on .material-symbols-outlined { font-variation-settings:'FILL' 1; }
+</style>
+<nav class="tabs" id="tabs">
+  <button data-tab="progresso"><span class="material-symbols-outlined">monitoring</span>Progresso</button>
+  <button data-tab="dieta"><span class="material-symbols-outlined">restaurant</span>Dieta</button>
+  <button data-tab="treino"><span class="material-symbols-outlined">fitness_center</span>Treino</button>
+  <button data-tab="cuidados"><span class="material-symbols-outlined">health_and_safety</span>Cuidados</button>
+</nav>
+
+<!-- ===== Janelas em tela cheia ===== -->
+<style>
+  .sheet { position:fixed; inset:0; z-index:50; background:var(--bg); display:flex; flex-direction:column; transform:translateY(100%); transition:transform .28s cubic-bezier(.2,.8,.2,1); visibility:hidden; }
+  .sheet.open { transform:none; visibility:visible; }
+  html.sheet-on, html.sheet-on body { overflow:hidden; }
+  .sh-top { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 10px calc(12px + env(safe-area-inset-left)); border-bottom:1px solid var(--border); background:var(--panel); }
+  .sh-top b { font-size:16px; }
+  .sh-top button { font-size:16px; padding:8px 6px; min-height:44px; color:var(--accent); }
+  .sh-top button:first-child { justify-self:start; color:var(--text-dim); } .sh-top button:last-child { justify-self:end; font-weight:700; }
+  .sh-body { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:18px calc(16px + env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); max-width:640px; width:100%; margin:0 auto; }
+  .fld { display:block; margin-bottom:14px; }
+  .fld span { display:block; font-size:13px; font-weight:600; color:var(--text-dim); margin:0 2px 6px; }
+  .fld input, .fld textarea { width:100%; height:50px; border:1px solid var(--border-strong); border-radius:12px; background:var(--panel); padding:0 14px; outline:0; -webkit-appearance:none; appearance:none; }
+  .fld textarea { height:auto; min-height:90px; padding:12px 14px; resize:vertical; }
+  .fld input:focus, .fld textarea:focus { border-color:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent); }
+  .fld .unit { position:relative; } .fld .unit em { position:absolute; right:14px; top:50%; transform:translateY(-50%); font-style:normal; color:var(--text-faint); pointer-events:none; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .btn { width:100%; height:50px; border-radius:12px; font-weight:700; font-size:15.5px; background:var(--panel); border:1px solid var(--border-strong); display:flex; align-items:center; justify-content:center; gap:8px; }
+  .btn.danger { color:var(--danger); border-color:color-mix(in srgb,var(--danger) 40%,transparent); }
+  .btn.acc { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .seg3 { display:grid; grid-template-columns:repeat(3,1fr); background:var(--panel-2); border:1px solid var(--border); border-radius:12px; padding:3px; }
+  .seg3 button { height:40px; border-radius:9px; font-weight:600; color:var(--text-dim); }
+  .seg3 button.on { background:var(--panel); color:var(--text); box-shadow:var(--shadow); }
+  .msg { font-size:13px; color:var(--text-dim); margin-top:8px; min-height:18px; }
+  .toast { position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px); background:var(--text); color:var(--bg); padding:10px 16px; border-radius:12px; font-size:14px; font-weight:600; opacity:0; transition:all .25s; z-index:60; pointer-events:none; }
+  .toast.on { opacity:1; transform:translateX(-50%); }
+  .conta { display:flex; align-items:center; gap:10px; padding:12px 14px; }
+  .conta > .material-symbols-outlined { font-size:28px; color:var(--text-dim); }
+  .conta-t { flex:1; } .conta-t b { display:block; font-size:14.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .conta-t small { font-size:12.5px; color:var(--text-dim); }
+  .sair-sm { flex:none; height:34px; padding:0 14px; border-radius:10px; border:1px solid var(--border); color:var(--text-dim); font-size:13px; font-weight:600; }
+</style>
+<div class="sheet" id="shReg" aria-modal="true" role="dialog">
+  <div class="sh-top"><button id="regCancel">Cancelar</button><b id="regTitle">Nova medição</b><button id="regSave">Salvar</button></div>
+  <form class="sh-body" id="regForm">
+    <label class="fld"><span>Data</span><input type="date" id="fData" required></label>
+    <div class="row2">
+      <label class="fld"><span>Peso</span><div class="unit"><input type="text" inputmode="decimal" id="fPeso" placeholder="ex.: 82,5"><em>kg</em></div></label>
+      <label class="fld"><span>Cintura</span><div class="unit"><input type="text" inputmode="decimal" id="fCint" placeholder="opcional"><em>cm</em></div></label>
+    </div>
+    <label class="fld"><span>Observações</span><textarea id="fObs" placeholder="Ex.: semana de turno da noite, fugi da dieta no sábado…"></textarea></label>
+    <div class="msg" id="regMsg"></div>
+    <button type="button" class="btn danger" id="regDel" style="margin-top:8px"><span class="material-symbols-outlined">delete</span>Excluir medição</button>
+  </form>
+</div>
+
+<div class="sheet" id="shAj" aria-modal="true" role="dialog">
+  <div class="sh-top"><button id="ajClose">Fechar</button><b>Ajustes</b><button id="ajSave">Salvar</button></div>
+  <div class="sh-body">
+    <h2 style="margin-top:0">Tema</h2>
+    <div class="seg3" id="segTema"><button data-v="">Automático</button><button data-v="light">Claro</button><button data-v="dark">Escuro</button></div>
+    <h2>Metas</h2>
+    <div class="row2">
+      <label class="fld"><span>Peso inicial</span><div class="unit"><input type="text" inputmode="decimal" id="aIni" placeholder="1ª pesagem"><em>kg</em></div></label>
+      <label class="fld"><span>Meta de cintura</span><div class="unit"><input type="text" inputmode="decimal" id="aMeta"><em>cm</em></div></label>
+    </div>
+    <h2>Backup</h2>
+    <p class="note" style="margin:0 2px 10px">Por enquanto as medições ficam só neste aparelho. Copie o backup de vez em quando e guarde nas Notas. Para trazer os dados de outra versão do app, cole o backup dela abaixo.</p>
+    <button class="btn" id="bkCopy"><span class="material-symbols-outlined">content_copy</span>Copiar backup</button>
+    <label class="fld" style="margin-top:14px"><span>Restaurar backup (cole o texto aqui)</span><textarea id="bkTxt"></textarea></label>
+    <button class="btn" id="bkRest"><span class="material-symbols-outlined">restore</span>Restaurar</button>
+    <div class="msg" id="ajMsg"></div>
+    <h2>Conta</h2>
+    <div class="card conta"><span class="material-symbols-outlined">account_circle</span><div class="conta-t"><b id="contaEmail">—</b><small>Conectado</small></div><button type="button" class="sair-sm" id="btnSair">Sair</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const EX = {"A": [{"n": "Leg press 45°", "s": "3 × 10–12", "a": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah1\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"58.8\" y1=\"113.4\" x2=\"22.8\" y2=\"65.4\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"60\" y1=\"124\" x2=\"60\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"25\" y1=\"75\" x2=\"25\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"45\" y1=\"118\" x2=\"85\" y2=\"118\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"120\" y1=\"136\" x2=\"185\" y2=\"40\" stroke=\"#e4e7eb\" stroke-width=\"4\" stroke-linecap=\"round\"/>\u003cline x1=\"130\" y1=\"38\" x2=\"154\" y2=\"62\" stroke=\"#5b6773\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"66\" y1=\"108\" x2=\"36\" y2=\"70\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"66\" y1=\"108\" x2=\"104\" y2=\"76\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"104\" y1=\"76\" x2=\"136\" y2=\"50\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"36\" y1=\"70\" x2=\"58\" y2=\"98\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"58\" y1=\"98\" x2=\"76\" y2=\"104\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"27.94462424847273\" cy=\"59.79652404806546\" r=\"10\" fill=\"#1f2a37\"/>\u003c/svg>", "b": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah2\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"58.8\" y1=\"113.4\" x2=\"22.8\" y2=\"65.4\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"60\" y1=\"124\" x2=\"60\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"25\" y1=\"75\" x2=\"25\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"45\" y1=\"118\" x2=\"85\" y2=\"118\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"120\" y1=\"136\" x2=\"185\" y2=\"40\" stroke=\"#e4e7eb\" stroke-width=\"4\" stroke-linecap=\"round\"/>\u003cline x1=\"105\" y1=\"62\" x2=\"129\" y2=\"86\" stroke=\"#5b6773\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"66\" y1=\"108\" x2=\"36\" y2=\"70\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"66\" y1=\"108\" x2=\"86\" y2=\"58\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"86\" y1=\"58\" x2=\"111\" y2=\"74\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"36\" y1=\"70\" x2=\"58\" y2=\"98\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"58\" y1=\"98\" x2=\"76\" y2=\"104\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"27.94462424847273\" cy=\"59.79652404806546\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"150\" y1=\"50\" x2=\"128\" y2=\"70\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah2)\"/>\u003c/svg>", "l1": "Início", "l2": "Fim", "c": ["Lombar e bumbum \u003cb>sempre colados\u003c/b> no encosto.", "Desça só até onde o quadril \u003cb>não sai\u003c/b> do banco (joelho perto de 90°).", "Pés na largura do quadril, no meio da plataforma."], "w": "Se o bumbum descola embaixo, a lombar dobra. Diminua a descida e a carga."}, {"n": "Supino reto com halteres", "s": "3 × 10", "a": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah3\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"28\" y1=\"111\" x2=\"158\" y2=\"111\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"40\" y1=\"115\" x2=\"40\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"148\" y1=\"115\" x2=\"148\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"112\" y1=\"102\" x2=\"58\" y2=\"102\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"112\" y1=\"102\" x2=\"140\" y2=\"86\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"140\" y1=\"86\" x2=\"150\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"58\" y1=\"102\" x2=\"62\" y2=\"76\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"62\" y1=\"76\" x2=\"62\" y2=\"52\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"44\" cy=\"100\" r=\"10\" fill=\"#1f2a37\"/>\u003ccircle cx=\"62\" cy=\"50\" r=\"7\" fill=\"#5b6773\"/>\u003ccircle cx=\"62\" cy=\"50\" r=\"3\" fill=\"#cbd2d9\"/>\u003c/svg>", "b": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah4\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"28\" y1=\"111\" x2=\"158\" y2=\"111\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"40\" y1=\"115\" x2=\"40\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"148\" y1=\"115\" x2=\"148\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"112\" y1=\"102\" x2=\"58\" y2=\"102\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"112\" y1=\"102\" x2=\"140\" y2=\"86\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"140\" y1=\"86\" x2=\"150\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"58\" y1=\"102\" x2=\"78\" y2=\"116\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"78\" y1=\"116\" x2=\"70\" y2=\"88\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"44\" cy=\"100\" r=\"10\" fill=\"#1f2a37\"/>\u003ccircle cx=\"70\" cy=\"86\" r=\"7\" fill=\"#5b6773\"/>\u003ccircle cx=\"70\" cy=\"86\" r=\"3\" fill=\"#cbd2d9\"/>\u003cline x1=\"92\" y1=\"48\" x2=\"92\" y2=\"80\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah4)\"/>\u003c/svg>", "l1": "Início", "l2": "Fim", "c": ["Pés firmes no chão, costas apoiadas no banco.", "Desça os halteres até a linha do peito, cotovelos a ~45° do corpo.", "Suba soprando o ar."], "w": "Não arqueie a lombar para empurrar. Para pegar e largar os halteres, sente com eles nas coxas e deite junto. Pode trocar pela máquina de supino."}, {"n": "Remada sentada na máquina (apoio no peito)", "s": "3 × 10", "a": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah5\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"50\" y1=\"108\" x2=\"88\" y2=\"108\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"68\" y1=\"112\" x2=\"68\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"84\" y1=\"56\" x2=\"84\" y2=\"90\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"178\" y1=\"28\" x2=\"178\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"6\" stroke-linecap=\"round\"/>\u003cline x1=\"176\" y1=\"32\" x2=\"140\" y2=\"66\" stroke=\"#5b6773\" stroke-width=\"4\" stroke-linecap=\"round\"/>\u003ccircle cx=\"140\" cy=\"66\" r=\"4\" fill=\"#5b6773\"/>\u003cline x1=\"66\" y1=\"103\" x2=\"70\" y2=\"56\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"66\" y1=\"103\" x2=\"104\" y2=\"102\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"104\" y1=\"102\" x2=\"110\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"56\" x2=\"106\" y2=\"63\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"106\" y1=\"63\" x2=\"138\" y2=\"66\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"71.10239779520661\" cy=\"43.04682590632228\" r=\"10\" fill=\"#1f2a37\"/>\u003c/svg>", "b": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah6\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"50\" y1=\"108\" x2=\"88\" y2=\"108\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"68\" y1=\"112\" x2=\"68\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"84\" y1=\"56\" x2=\"84\" y2=\"90\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"178\" y1=\"28\" x2=\"178\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"6\" stroke-linecap=\"round\"/>\u003cline x1=\"176\" y1=\"32\" x2=\"96\" y2=\"64\" stroke=\"#5b6773\" stroke-width=\"4\" stroke-linecap=\"round\"/>\u003ccircle cx=\"96\" cy=\"64\" r=\"4\" fill=\"#5b6773\"/>\u003cline x1=\"66\" y1=\"103\" x2=\"70\" y2=\"56\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"66\" y1=\"103\" x2=\"104\" y2=\"102\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"104\" y1=\"102\" x2=\"110\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"56\" x2=\"50\" y2=\"68\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"50\" y1=\"68\" x2=\"94\" y2=\"64\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"71.10239779520661\" cy=\"43.04682590632228\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"150\" y1=\"50\" x2=\"110\" y2=\"50\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah6)\"/>\u003c/svg>", "l1": "Início", "l2": "Fim", "c": ["Peito encostado no apoio o tempo todo.", "Puxe levando os cotovelos para trás e junte as escápulas.", "Volte devagar, sem jogar o tronco."], "w": "Use só a máquina com apoio no peito. Remada curvada está fora."}, {"n": "Cadeira flexora (sentado)", "s": "3 × 12", "a": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah7\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"50\" y1=\"44\" x2=\"58\" y2=\"106\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"58\" y1=\"108\" x2=\"120\" y2=\"108\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"88\" y1=\"112\" x2=\"88\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"80\" y1=\"92\" x2=\"118\" y2=\"92\" stroke=\"#9aa5b1\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"100\" x2=\"62\" y2=\"52\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"100\" x2=\"116\" y2=\"100\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"116\" y1=\"100\" x2=\"156\" y2=\"102\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"62\" y1=\"52\" x2=\"66\" y2=\"78\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"66\" y1=\"78\" x2=\"86\" y2=\"98\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"59.86281316503035\" cy=\"39.17687899018213\" r=\"10\" fill=\"#1f2a37\"/>\u003ccircle cx=\"157\" cy=\"111\" r=\"7\" fill=\"#5b6773\"/>\u003c/svg>", "b": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah8\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"50\" y1=\"44\" x2=\"58\" y2=\"106\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"58\" y1=\"108\" x2=\"120\" y2=\"108\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"88\" y1=\"112\" x2=\"88\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"80\" y1=\"92\" x2=\"118\" y2=\"92\" stroke=\"#9aa5b1\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"100\" x2=\"62\" y2=\"52\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"100\" x2=\"116\" y2=\"100\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"116\" y1=\"100\" x2=\"104\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"62\" y1=\"52\" x2=\"66\" y2=\"78\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"66\" y1=\"78\" x2=\"86\" y2=\"98\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"59.86281316503035\" cy=\"39.17687899018213\" r=\"10\" fill=\"#1f2a37\"/>\u003ccircle cx=\"112\" cy=\"133\" r=\"7\" fill=\"#5b6773\"/>\u003cline x1=\"158\" y1=\"96\" x2=\"128\" y2=\"126\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah8)\"/>\u003c/svg>", "l1": "Início", "l2": "Fim", "c": ["Ajuste o rolo logo acima do calcanhar.", "Trave a coxa com o apoio de cima.", "Dobre o joelho puxando para baixo e volte devagar."], "w": "Prefira a sentada. A mesa flexora (deitado) tende a arquear a lombar."}, {"n": "Desenvolvimento na máquina (sentado)", "s": "3 × 10", "a": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah9\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"66\" y1=\"24\" x2=\"70\" y2=\"110\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"112\" x2=\"118\" y2=\"112\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"94\" y1=\"116\" x2=\"94\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"82\" y1=\"106\" x2=\"80\" y2=\"58\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"82\" y1=\"106\" x2=\"118\" y2=\"106\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"118\" y1=\"106\" x2=\"122\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"80\" y1=\"58\" x2=\"90\" y2=\"82\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"90\" y1=\"82\" x2=\"92\" y2=\"56\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"79.45880291874164\" cy=\"45.01127004979942\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"90\" y1=\"56\" x2=\"104\" y2=\"56\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003c/svg>", "b": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah10\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"66\" y1=\"24\" x2=\"70\" y2=\"110\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"112\" x2=\"118\" y2=\"112\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"94\" y1=\"116\" x2=\"94\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"82\" y1=\"106\" x2=\"80\" y2=\"58\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"82\" y1=\"106\" x2=\"118\" y2=\"106\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"118\" y1=\"106\" x2=\"122\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"80\" y1=\"58\" x2=\"86\" y2=\"34\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"86\" y1=\"34\" x2=\"88\" y2=\"10\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"80\" cy=\"44\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"86\" y1=\"10\" x2=\"100\" y2=\"10\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"120\" y1=\"60\" x2=\"120\" y2=\"20\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah10)\"/>\u003c/svg>", "l1": "Início", "l2": "Fim", "c": ["Costas inteiras no encosto.", "Comece com as mãos na altura das orelhas.", "Empurre para cima sem travar o cotovelo."], "w": "Nada de desenvolvimento em pé ou com barra. Sentado e com encosto."}, {"n": "Prancha frontal", "s": "3 × 20–40 s", "a": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah11\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"118\" y1=\"113\" x2=\"54\" y2=\"108\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"118\" y1=\"113\" x2=\"148\" y2=\"119\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"148\" y1=\"119\" x2=\"178\" y2=\"127\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"54\" y1=\"108\" x2=\"56\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"56\" y1=\"132\" x2=\"80\" y2=\"133\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"40\" cy=\"104\" r=\"10\" fill=\"#1f2a37\"/>\u003c/svg>", "b": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah12\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"118\" y1=\"113\" x2=\"54\" y2=\"108\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"118\" y1=\"113\" x2=\"148\" y2=\"119\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"148\" y1=\"119\" x2=\"178\" y2=\"127\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"54\" y1=\"108\" x2=\"56\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"56\" y1=\"132\" x2=\"80\" y2=\"133\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"40\" cy=\"104\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"40\" y1=\"92\" x2=\"178\" y2=\"104\" stroke=\"#3fa34d\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\" stroke-linecap=\"round\"/>\u003c/svg>", "l1": "Posição", "l2": "Linha reta", "c": ["Cotovelo embaixo do ombro.", "Corpo reto da cabeça ao calcanhar (linha verde).", "Contraia o abdômen e o bumbum; respire normal."], "w": "Se a lombar afundar ou doer, apoie os joelhos no chão."}], "B": [{"n": "Cadeira extensora", "s": "3 × 12", "a": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah13\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"50\" y1=\"40\" x2=\"58\" y2=\"100\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"58\" y1=\"103\" x2=\"118\" y2=\"103\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"88\" y1=\"107\" x2=\"88\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"95\" x2=\"62\" y2=\"48\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"95\" x2=\"114\" y2=\"95\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"114\" y1=\"95\" x2=\"112\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"62\" y1=\"48\" x2=\"66\" y2=\"74\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"66\" y1=\"74\" x2=\"86\" y2=\"94\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"59.81860847537129\" cy=\"35.18432479280635\" r=\"10\" fill=\"#1f2a37\"/>\u003ccircle cx=\"121\" cy=\"130\" r=\"7\" fill=\"#5b6773\"/>\u003c/svg>", "b": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah14\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"50\" y1=\"40\" x2=\"58\" y2=\"100\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"58\" y1=\"103\" x2=\"118\" y2=\"103\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"88\" y1=\"107\" x2=\"88\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"95\" x2=\"62\" y2=\"48\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"95\" x2=\"114\" y2=\"95\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"114\" y1=\"95\" x2=\"154\" y2=\"92\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"62\" y1=\"48\" x2=\"66\" y2=\"74\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"66\" y1=\"74\" x2=\"86\" y2=\"94\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"59.81860847537129\" cy=\"35.18432479280635\" r=\"10\" fill=\"#1f2a37\"/>\u003ccircle cx=\"156\" cy=\"101\" r=\"7\" fill=\"#5b6773\"/>\u003cline x1=\"128\" y1=\"130\" x2=\"160\" y2=\"112\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah14)\"/>\u003c/svg>", "l1": "Início", "l2": "Fim", "c": ["Costas no encosto, segure as alças.", "Estique o joelho até quase travar.", "Desça em 2–3 segundos."], "w": "Movimento só do joelho: o tronco fica parado."}, {"n": "Puxada frente", "s": "3 × 10", "a": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah15\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"54\" y1=\"112\" x2=\"110\" y2=\"112\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"80\" y1=\"116\" x2=\"80\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"102\" y1=\"95\" x2=\"128\" y2=\"95\" stroke=\"#9aa5b1\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"12\" x2=\"102\" y2=\"12\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"86\" y1=\"12\" x2=\"86\" y2=\"0\" stroke=\"#cbd2d9\" stroke-width=\"2\" stroke-linecap=\"round\"/>\u003cline x1=\"80\" y1=\"106\" x2=\"74\" y2=\"60\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"80\" y1=\"106\" x2=\"118\" y2=\"104\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"118\" y1=\"104\" x2=\"122\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"74\" y1=\"60\" x2=\"82\" y2=\"36\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"82\" y1=\"36\" x2=\"86\" y2=\"12\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"72.31859060711902\" cy=\"47.10919465457911\" r=\"10\" fill=\"#1f2a37\"/>\u003c/svg>", "b": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah16\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"54\" y1=\"112\" x2=\"110\" y2=\"112\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"80\" y1=\"116\" x2=\"80\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"102\" y1=\"95\" x2=\"128\" y2=\"95\" stroke=\"#9aa5b1\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"64\" x2=\"102\" y2=\"64\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"86\" y1=\"64\" x2=\"86\" y2=\"0\" stroke=\"#cbd2d9\" stroke-width=\"2\" stroke-linecap=\"round\"/>\u003cline x1=\"80\" y1=\"106\" x2=\"74\" y2=\"60\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"80\" y1=\"106\" x2=\"118\" y2=\"104\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"118\" y1=\"104\" x2=\"122\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"74\" y1=\"60\" x2=\"62\" y2=\"84\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"62\" y1=\"84\" x2=\"86\" y2=\"64\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"72.31859060711902\" cy=\"47.10919465457911\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"122\" y1=\"20\" x2=\"122\" y2=\"58\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah16)\"/>\u003c/svg>", "l1": "Início", "l2": "Fim", "c": ["Coxa presa embaixo do apoio.", "Pegada um pouco mais aberta que os ombros.", "Puxe a barra até o alto do peito, tronco só levemente inclinado."], "w": "Não puxe por trás da nuca e não balance o tronco para ajudar."}, {"n": "Supino inclinado (máquina ou halteres)", "s": "3 × 10", "a": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah17\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"107.36953820115227\" y1=\"119.7174363314129\" x2=\"57.36953820115226\" y2=\"89.7174363314129\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"100\" y1=\"125\" x2=\"100\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"60\" y1=\"100\" x2=\"60\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"112\" y1=\"112\" x2=\"62\" y2=\"82\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"112\" y1=\"112\" x2=\"142\" y2=\"100\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"142\" y1=\"100\" x2=\"148\" y2=\"133\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"62\" y1=\"82\" x2=\"64\" y2=\"56\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"64\" y1=\"56\" x2=\"62\" y2=\"30\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"50.85259196573693\" cy=\"75.31155517944215\" r=\"10\" fill=\"#1f2a37\"/>\u003ccircle cx=\"62\" cy=\"28\" r=\"7\" fill=\"#5b6773\"/>\u003ccircle cx=\"62\" cy=\"28\" r=\"3\" fill=\"#cbd2d9\"/>\u003c/svg>", "b": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah18\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"107.36953820115227\" y1=\"119.7174363314129\" x2=\"57.36953820115226\" y2=\"89.7174363314129\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"100\" y1=\"125\" x2=\"100\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"60\" y1=\"100\" x2=\"60\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"112\" y1=\"112\" x2=\"62\" y2=\"82\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"112\" y1=\"112\" x2=\"142\" y2=\"100\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"142\" y1=\"100\" x2=\"148\" y2=\"133\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"62\" y1=\"82\" x2=\"80\" y2=\"100\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"80\" y1=\"100\" x2=\"64\" y2=\"74\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"50.85259196573693\" cy=\"75.31155517944215\" r=\"10\" fill=\"#1f2a37\"/>\u003ccircle cx=\"64\" cy=\"72\" r=\"7\" fill=\"#5b6773\"/>\u003ccircle cx=\"64\" cy=\"72\" r=\"3\" fill=\"#cbd2d9\"/>\u003cline x1=\"92\" y1=\"30\" x2=\"92\" y2=\"66\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah18)\"/>\u003c/svg>", "l1": "Início", "l2": "Fim", "c": ["Banco com inclinação baixa (30–45°).", "Desça até a parte de cima do peito.", "Lombar apoiada o tempo todo."], "w": "Na máquina é mais fácil manter a coluna parada; comece por ela."}, {"n": "Elevação pélvica no chão", "s": "3 × 12", "a": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah19\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"96\" y1=\"128\" x2=\"44\" y2=\"128\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"96\" y1=\"128\" x2=\"124\" y2=\"104\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"124\" y1=\"104\" x2=\"142\" y2=\"131\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"44\" y1=\"128\" x2=\"70\" y2=\"131\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"131\" x2=\"92\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"30\" cy=\"128\" r=\"10\" fill=\"#1f2a37\"/>\u003c/svg>", "b": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah20\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"98\" y1=\"106\" x2=\"44\" y2=\"126\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"98\" y1=\"106\" x2=\"130\" y2=\"100\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"130\" y1=\"100\" x2=\"142\" y2=\"131\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"44\" y1=\"126\" x2=\"70\" y2=\"131\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"131\" x2=\"92\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"30\" cy=\"128\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"98\" y1=\"132\" x2=\"98\" y2=\"116\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah20)\"/>\u003c/svg>", "l1": "Início", "l2": "Fim", "c": ["Deitado, joelhos dobrados, pés no chão.", "Suba o quadril apertando o bumbum.", "Pare quando ombro, quadril e joelho ficarem em linha."], "w": "Não suba além da linha: arquear a lombar no topo é o erro."}, {"n": "Elevação lateral sentado", "s": "3 × 12", "a": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah21\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003crect x=\"72\" y=\"104\" width=\"56\" height=\"8\" rx=\"3\" fill=\"#9aa5b1\"/>\u003cline x1=\"80\" y1=\"112\" x2=\"80\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"120\" y1=\"112\" x2=\"120\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"85\" y1=\"54\" x2=\"115\" y2=\"54\" stroke=\"#1f2a37\" stroke-width=\"6\" stroke-linecap=\"round\"/>\u003cline x1=\"100\" y1=\"50\" x2=\"100\" y2=\"96\" stroke=\"#1f2a37\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"100\" cy=\"38\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"90\" y1=\"96\" x2=\"86\" y2=\"108\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"86\" y1=\"108\" x2=\"86\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"110\" y1=\"96\" x2=\"114\" y2=\"108\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"114\" y1=\"108\" x2=\"114\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"85\" y1=\"54\" x2=\"80\" y2=\"78\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"80\" y1=\"78\" x2=\"78\" y2=\"98\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"115\" y1=\"54\" x2=\"120\" y2=\"78\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"120\" y1=\"78\" x2=\"122\" y2=\"98\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"78\" cy=\"98\" r=\"7\" fill=\"#5b6773\"/>\u003ccircle cx=\"78\" cy=\"98\" r=\"3\" fill=\"#cbd2d9\"/>\u003ccircle cx=\"122\" cy=\"98\" r=\"7\" fill=\"#5b6773\"/>\u003ccircle cx=\"122\" cy=\"98\" r=\"3\" fill=\"#cbd2d9\"/>\u003c/svg>", "b": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah22\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003crect x=\"72\" y=\"104\" width=\"56\" height=\"8\" rx=\"3\" fill=\"#9aa5b1\"/>\u003cline x1=\"80\" y1=\"112\" x2=\"80\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"120\" y1=\"112\" x2=\"120\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"85\" y1=\"54\" x2=\"115\" y2=\"54\" stroke=\"#1f2a37\" stroke-width=\"6\" stroke-linecap=\"round\"/>\u003cline x1=\"100\" y1=\"50\" x2=\"100\" y2=\"96\" stroke=\"#1f2a37\" stroke-width=\"8\" stroke-linecap=\"round\"/>\u003ccircle cx=\"100\" cy=\"38\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"90\" y1=\"96\" x2=\"86\" y2=\"108\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"86\" y1=\"108\" x2=\"86\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"110\" y1=\"96\" x2=\"114\" y2=\"108\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"114\" y1=\"108\" x2=\"114\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"85\" y1=\"54\" x2=\"62\" y2=\"56\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"62\" y1=\"56\" x2=\"42\" y2=\"58\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"115\" y1=\"54\" x2=\"138\" y2=\"56\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"138\" y1=\"56\" x2=\"158\" y2=\"58\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"42\" cy=\"58\" r=\"7\" fill=\"#5b6773\"/>\u003ccircle cx=\"42\" cy=\"58\" r=\"3\" fill=\"#cbd2d9\"/>\u003ccircle cx=\"158\" cy=\"58\" r=\"7\" fill=\"#5b6773\"/>\u003ccircle cx=\"158\" cy=\"58\" r=\"3\" fill=\"#cbd2d9\"/>\u003cline x1=\"40\" y1=\"92\" x2=\"40\" y2=\"66\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah22)\"/>\u003cline x1=\"160\" y1=\"92\" x2=\"160\" y2=\"66\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah22)\"/>\u003c/svg>", "l1": "Início", "l2": "Fim", "c": ["Sentado no banco, halteres leves.", "Levante os braços para os lados até a altura dos ombros.", "Cotovelos levemente dobrados; desça devagar."], "w": "Carga leve. Se precisar balançar o corpo, o peso está alto."}, {"n": "Perdigueiro (bird dog)", "s": "3 × 8 cada lado", "a": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah23\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"122\" y1=\"96\" x2=\"126\" y2=\"132\" stroke=\"#7b8794\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"126\" y1=\"132\" x2=\"156\" y2=\"133\" stroke=\"#7b8794\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"62\" y1=\"96\" x2=\"64\" y2=\"114\" stroke=\"#7b8794\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"64\" y1=\"114\" x2=\"66\" y2=\"132\" stroke=\"#7b8794\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"122\" y1=\"96\" x2=\"62\" y2=\"96\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"122\" y1=\"96\" x2=\"122\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"122\" y1=\"132\" x2=\"152\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"62\" y1=\"96\" x2=\"62\" y2=\"114\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"62\" y1=\"114\" x2=\"62\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"48\" cy=\"92\" r=\"10\" fill=\"#1f2a37\"/>\u003c/svg>", "b": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah24\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"122\" y1=\"96\" x2=\"148\" y2=\"94\" stroke=\"#7b8794\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"148\" y1=\"94\" x2=\"178\" y2=\"92\" stroke=\"#7b8794\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"62\" y1=\"96\" x2=\"38\" y2=\"92\" stroke=\"#7b8794\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"38\" y1=\"92\" x2=\"14\" y2=\"90\" stroke=\"#7b8794\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"122\" y1=\"96\" x2=\"62\" y2=\"96\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"122\" y1=\"96\" x2=\"122\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"122\" y1=\"132\" x2=\"152\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"62\" y1=\"96\" x2=\"62\" y2=\"114\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"62\" y1=\"114\" x2=\"62\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"48\" cy=\"92\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"40\" y1=\"120\" x2=\"20\" y2=\"102\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah24)\"/>\u003cline x1=\"160\" y1=\"120\" x2=\"178\" y2=\"104\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah24)\"/>\u003c/svg>", "l1": "Início", "l2": "Fim", "c": ["Quatro apoios: mãos embaixo dos ombros, joelhos embaixo do quadril.", "Estique um braço e a perna oposta, segure 5 s.", "Volte e troque o lado."], "w": "As costas ficam retas como uma mesa: nada de arquear quando estica a perna."}, {"n": "Prancha lateral", "s": "3 × 15–30 s cada lado", "a": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah25\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"110\" y1=\"130\" x2=\"48\" y2=\"112\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"110\" y1=\"130\" x2=\"140\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"140\" y1=\"132\" x2=\"150\" y2=\"112\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"48\" y1=\"112\" x2=\"48\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"48\" y1=\"132\" x2=\"72\" y2=\"133\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"36\" cy=\"104\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"52\" y1=\"110\" x2=\"88\" y2=\"118\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003c/svg>", "b": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah26\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"110\" y1=\"117\" x2=\"48\" y2=\"106\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"110\" y1=\"117\" x2=\"142\" y2=\"123\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"142\" y1=\"123\" x2=\"176\" y2=\"130\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"48\" y1=\"106\" x2=\"48\" y2=\"132\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"48\" y1=\"132\" x2=\"72\" y2=\"133\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"36\" cy=\"98\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"52\" y1=\"104\" x2=\"88\" y2=\"110\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"110\" y1=\"136\" x2=\"110\" y2=\"124\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah26)\"/>\u003c/svg>", "l1": "Joelhos", "l2": "Pernas esticadas", "c": ["Comece com os joelhos dobrados no chão (figura 1).", "Evolua para as pernas esticadas (figura 2).", "Quadril alto, corpo em linha."], "w": "Fortalece o abdômen lateral sem sobrecarregar a coluna."}]};
+const EXTRA = {"esteira": {"a": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah101\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"150\" y1=\"124\" x2=\"150\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"42\" y1=\"124\" x2=\"42\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"34\" y1=\"124\" x2=\"162\" y2=\"124\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"160\" y1=\"124\" x2=\"172\" y2=\"62\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"166\" y1=\"60\" x2=\"184\" y2=\"66\" stroke=\"#5b6773\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"96\" y1=\"81\" x2=\"88.0\" y2=\"102\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"88.0\" y1=\"102\" x2=\"76.0\" y2=\"121\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"96\" y1=\"81\" x2=\"108.0\" y2=\"102\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"108.0\" y1=\"102\" x2=\"118.0\" y2=\"121\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"96\" y1=\"81\" x2=\"100.0\" y2=\"41\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"100.0\" y1=\"45\" x2=\"94.0\" y2=\"61\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"94.0\" y1=\"61\" x2=\"88.0\" y2=\"71\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"100.0\" y1=\"45\" x2=\"110.0\" y2=\"61\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"110.0\" y1=\"61\" x2=\"120.0\" y2=\"55\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"102.0\" cy=\"29\" r=\"10\" fill=\"#1f2a37\"/>\u003c/svg>", "b": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah102\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"42\" y1=\"128\" x2=\"42\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"150\" y1=\"117\" x2=\"150\" y2=\"136\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"34\" y1=\"129\" x2=\"162\" y2=\"115\" stroke=\"#9aa5b1\" stroke-width=\"9\" stroke-linecap=\"round\"/>\u003cline x1=\"160\" y1=\"115\" x2=\"172\" y2=\"56\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"166\" y1=\"54\" x2=\"184\" y2=\"60\" stroke=\"#5b6773\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"98\" y1=\"73\" x2=\"90.0\" y2=\"94\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"90.0\" y1=\"94\" x2=\"78.0\" y2=\"113\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"98\" y1=\"73\" x2=\"110.0\" y2=\"94\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"110.0\" y1=\"94\" x2=\"120.0\" y2=\"113\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"98\" y1=\"73\" x2=\"106\" y2=\"33\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"106\" y1=\"37\" x2=\"100\" y2=\"53\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"100\" y1=\"53\" x2=\"94\" y2=\"63\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"106\" y1=\"37\" x2=\"116\" y2=\"53\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"116\" y1=\"53\" x2=\"126\" y2=\"47\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"108\" cy=\"21\" r=\"10\" fill=\"#1f2a37\"/>\u003ctext x=\"8\" y=\"64\" font-size=\"14\" font-weight=\"700\" fill=\"#e4572e\">inclinação\u003c/text>\u003ctext x=\"8\" y=\"86\" font-size=\"18\" font-weight=\"800\" fill=\"#e4572e\">3–6%\u003c/text>\u003c/svg>"}, "along": [{"n": "Posterior de coxa com toalha", "s": "30 s cada perna", "f": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah103\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003ccircle cx=\"28\" cy=\"124\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"42\" y1=\"127\" x2=\"100\" y2=\"128\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"100\" y1=\"128\" x2=\"132\" y2=\"130\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"132\" y1=\"130\" x2=\"162\" y2=\"131\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"100\" y1=\"128\" x2=\"114\" y2=\"90\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"114\" y1=\"90\" x2=\"126\" y2=\"54\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"48\" y1=\"125\" x2=\"70\" y2=\"106\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"106\" x2=\"88\" y2=\"92\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"88\" y1=\"92\" x2=\"127\" y2=\"50\" stroke=\"#5b6773\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"126\" y1=\"50\" x2=\"136\" y2=\"54\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003c/svg>", "c": "Deitado de costas, passe a toalha no pé e suba a perna esticada até sentir puxar atrás da coxa. A lombar fica no chão."}, {"n": "Glúteo deitado (figura 4)", "s": "30 s cada lado", "f": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah104\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003ccircle cx=\"28\" cy=\"124\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"42\" y1=\"127\" x2=\"98\" y2=\"128\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"98\" y1=\"128\" x2=\"124\" y2=\"98\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"124\" y1=\"98\" x2=\"142\" y2=\"130\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"98\" y1=\"128\" x2=\"104\" y2=\"100\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"104\" y1=\"100\" x2=\"126\" y2=\"104\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"48\" y1=\"125\" x2=\"76\" y2=\"108\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"76\" y1=\"108\" x2=\"104\" y2=\"100\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"150\" y1=\"86\" x2=\"128\" y2=\"100\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah104)\"/>\u003c/svg>", "c": "Cruze o tornozelo sobre o joelho da outra perna e empurre o joelho de cima para longe. Cabeça e costas no chão."}, {"n": "Flexor do quadril ajoelhado", "s": "30 s cada lado", "f": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah105\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"80\" y1=\"133\" x2=\"54\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"80\" y1=\"133\" x2=\"94\" y2=\"98\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"94\" y1=\"98\" x2=\"126\" y2=\"100\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"126\" y1=\"100\" x2=\"128\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"94\" y1=\"98\" x2=\"96\" y2=\"58\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"96\" y1=\"62\" x2=\"110\" y2=\"78\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"110\" y1=\"78\" x2=\"100\" y2=\"92\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"97\" cy=\"45\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"100\" y1=\"116\" x2=\"122\" y2=\"116\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah105)\"/>\u003c/svg>", "c": "Um joelho no chão (use uma toalha embaixo). Aperte o bumbum e leve o quadril um pouco à frente, tronco reto, sem arquear."}, {"n": "Quadríceps deitado de lado", "s": "30 s cada lado", "f": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah106\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"30\" y1=\"132\" x2=\"46\" y2=\"118\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"32\" cy=\"114\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"46\" y1=\"120\" x2=\"100\" y2=\"124\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"100\" y1=\"124\" x2=\"130\" y2=\"128\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"130\" y1=\"128\" x2=\"162\" y2=\"131\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"100\" y1=\"124\" x2=\"128\" y2=\"118\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"128\" y1=\"118\" x2=\"110\" y2=\"98\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"52\" y1=\"118\" x2=\"80\" y2=\"104\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"80\" y1=\"104\" x2=\"108\" y2=\"98\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"122\" y1=\"92\" x2=\"104\" y2=\"86\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah106)\"/>\u003c/svg>", "c": "Deitado de lado, segure o pé de cima e traga o calcanhar para o bumbum. Joelhos juntos, sem jogar a barriga para a frente."}, {"n": "Peitoral na parede", "s": "30 s cada lado", "f": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah107\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"152\" y1=\"136\" x2=\"152\" y2=\"18\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"108\" y1=\"96\" x2=\"104\" y2=\"116\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"104\" y1=\"116\" x2=\"100\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"108\" y1=\"96\" x2=\"114\" y2=\"116\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"114\" y1=\"116\" x2=\"118\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"108\" y1=\"96\" x2=\"110\" y2=\"54\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"112\" y1=\"58\" x2=\"146\" y2=\"58\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"146\" y1=\"58\" x2=\"146\" y2=\"32\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"108\" y1=\"60\" x2=\"102\" y2=\"78\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"102\" y1=\"78\" x2=\"104\" y2=\"94\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"108\" cy=\"41\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"96\" y1=\"50\" x2=\"70\" y2=\"50\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah107)\"/>\u003c/svg>", "c": "Antebraço na parede na altura do ombro. Gire o corpo devagar para o lado contrário até sentir abrir o peito."}, {"n": "Panturrilha na parede", "s": "30 s cada perna", "f": "\u003csvg viewBox=\"0 0 200 145\" xmlns=\"http://www.w3.org/2000/svg\">\u003cdefs>\u003cmarker id=\"ah108\" viewBox=\"0 0 10 10\" refX=\"6\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\">\u003cpath d=\"M0,0 L10,5 L0,10 z\" fill=\"#e4572e\"/>\u003c/marker>\u003c/defs>\u003cline x1=\"4\" y1=\"136\" x2=\"196\" y2=\"136\" stroke=\"#cbd2d9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003cline x1=\"176\" y1=\"136\" x2=\"176\" y2=\"18\" stroke=\"#5b6773\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"110\" y1=\"92\" x2=\"90\" y2=\"113\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"90\" y1=\"113\" x2=\"70\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"110\" y1=\"92\" x2=\"124\" y2=\"116\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"124\" y1=\"116\" x2=\"132\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003cline x1=\"110\" y1=\"92\" x2=\"142\" y2=\"58\" stroke=\"#1f2a37\" stroke-width=\"7\" stroke-linecap=\"round\"/>\u003cline x1=\"144\" y1=\"60\" x2=\"158\" y2=\"62\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"158\" y1=\"62\" x2=\"172\" y2=\"58\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003ccircle cx=\"152\" cy=\"46\" r=\"10\" fill=\"#1f2a37\"/>\u003cline x1=\"64\" y1=\"134\" x2=\"78\" y2=\"134\" stroke=\"#1f2a37\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\u003cline x1=\"70\" y1=\"112\" x2=\"70\" y2=\"126\" stroke=\"#e4572e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"5 4\" marker-end=\"url(#ah108)\"/>\u003c/svg>", "c": "Mãos na parede, perna de trás esticada e calcanhar no chão. Incline o corpo à frente com a coluna reta."}]};
+const K = { regs:'barriga_registros', cfg:'barriga_config', tab:'barriga_aba', ab:'barriga_treino', eye:'barriga_oculto' };
+const $ = (i) => document.getElementById(i);
+const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+             set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const hoje = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const num = (v) => { if (v == null) return null; const n = parseFloat(String(v).replace(/\s/g,'').replace(',', '.')); return isFinite(n) && n > 0 ? n : null; };
+const fmt = (n, d = 1) => n == null ? '—' : n.toLocaleString('pt-BR', { minimumFractionDigits:d, maximumFractionDigits:d });
+const pdate = (s) => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+
+let cfg = Object.assign({ ini:null, meta:94 }, ls.get(K.cfg, {}));
+let regs = ls.get(K.regs, null);
+if (!Array.isArray(regs)) { regs = []; ls.set(K.regs, regs); }
+// peso inicial: o dos ajustes ou, em branco, a 1ª pesagem lançada
+const pesoIni = () => { if (cfg.ini != null) return cfg.ini; const p = ord().find(r => r.peso != null); return p ? p.peso : null; };
+let oculto = !!ls.get(K.eye, false);
+const ord = () => regs.slice().sort((a,b) => a.data < b.data ? -1 : a.data > b.data ? 1 : 0);
+const save = () => ls.set(K.regs, regs);
+const H = (txt) => oculto ? '•••' : txt;
+
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); }
+
+// ---------- render progresso
+function render() {
+  const o = ord();
+  const comPeso = o.filter(r => r.peso != null);
+  const comCint = o.filter(r => r.cintura != null);
+  const ini = pesoIni();
+  const atual = comPeso.length ? comPeso[comPeso.length-1].peso : ini;
+  const cint = comCint.length ? comCint[comCint.length-1].cintura : null;
+  const cint0 = comCint.length ? comCint[0].cintura : null;
+  const perd = ini != null && atual != null ? ini - atual : 0;
+
+  $('hPeso').innerHTML = atual == null ? '—' : H(fmt(atual)) + '<span>kg</span>';
+  const dl = $('hDelta');
+  dl.className = 'chip' + (perd > 0.05 ? ' ok' : perd < -0.05 ? ' bad' : '');
+  dl.textContent = atual == null ? 'Toque no + e registre o peso' : oculto ? '•••' : (perd > 0.05 ? '−' + fmt(perd) + ' kg' : perd < -0.05 ? '+' + fmt(-perd) + ' kg' : '0,0 kg') + ' desde o início';
+  $('hCint').textContent = 'Cintura ' + (cint == null ? '—' : H(fmt(cint, 0)) + ' cm') + ' · meta < ' + fmt(cfg.meta, 0) + ' cm';
+
+  $('kPeso').innerHTML = atual == null ? '—' : H(fmt(atual)) + '<span>kg</span>';
+  $('kPesoS').textContent = 'início ' + (ini == null ? '—' : oculto ? '•••' : fmt(ini) + ' kg');
+  $('kPerd').innerHTML = H(fmt(Math.max(perd, 0))) + '<span>kg</span>';
+  const sem = comPeso.length > 1 ? (pdate(comPeso[comPeso.length-1].data) - pdate(comPeso[0].data)) / 6048e5 : 0;
+  $('kPerdS').textContent = sem >= 1 ? (oculto ? '•••' : fmt(perd / sem, 2) + ' kg/semana') : 'meta 0,5–0,7 kg/sem';
+  $('kCint').innerHTML = cint == null ? '—' : H(fmt(cint, 0)) + '<span>cm</span>';
+  $('kCintS').textContent = cint == null ? 'meça no umbigo' : cint0 != null && comCint.length > 1 ? (oculto ? '•••' : (cint0 - cint >= 0 ? '−' : '+') + fmt(Math.abs(cint0 - cint), 0) + ' cm desde a 1ª') : '1ª medida';
+  if (cint == null) { $('kMeta').textContent = '—'; $('kMetaS').textContent = 'falta medir a cintura'; }
+  else if (cint < cfg.meta) { $('kMeta').innerHTML = '<span style="color:var(--ok);font-size:20px;font-weight:800;margin:0">Bateu!</span>'; $('kMetaS').textContent = 'abaixo de ' + fmt(cfg.meta, 0) + ' cm'; }
+  else { $('kMeta').innerHTML = H(fmt(cint - cfg.meta + 1, 0)) + '<span>cm</span>'; $('kMetaS').textContent = 'para ficar < ' + fmt(cfg.meta, 0) + ' cm'; }
+
+  // lista (mais recente primeiro)
+  const lst = o.slice().reverse();
+  $('lista').innerHTML = lst.length ? lst.map((r, i) => {
+    const prev = lst.slice(i+1).find(x => x.peso != null);
+    const dv = r.peso != null && prev ? r.peso - prev.peso : null;
+    const d = pdate(r.data);
+    const det = [r.cintura != null ? 'Cintura ' + H(fmt(r.cintura, 0)) + ' cm' : null, r.obs ? esc(r.obs) : null].filter(Boolean).join(' · ');
+    return '<button class="reg" data-id="' + esc(r.id) + '"><div class="d"><b>' + d.getDate() + '</b><small>' + MES[d.getMonth()] + '</small></div>'
+      + '<div class="m"><b>' + (r.peso != null ? H(fmt(r.peso)) + ' kg' : '—') + '</b><small>' + (det || '&nbsp;') + '</small></div>'
+      + (dv == null || oculto ? '' : '<span class="v" style="color:' + (dv <= 0 ? 'var(--ok)' : 'var(--danger)') + '">' + (dv <= 0 ? '−' : '+') + fmt(Math.abs(dv)) + '</span>')
+      + '<span class="material-symbols-outlined" style="color:var(--text-faint)">chevron_right</span></button>';
+  }).join('') : '<div class="empty">Nenhuma medição ainda. Toque no + para registrar.</div>';
+  draw();
+}
+
+// ---------- gráfico
+const chart = $('chart');
+function draw() {
+  const w = chart.clientWidth || 320, h = chart.clientHeight || 190;
+  chart.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+  const pts = ord().filter(r => r.peso != null).map(r => ({ t:pdate(r.data).getTime(), p:r.peso }));
+  if (!pts.length) { chart.innerHTML = ''; return; }
+  const t0 = pts[0].t, tN = Math.max(pts[pts.length-1].t, t0 + 4*6048e5);
+  const ini = pesoIni() ?? pts[0].p;
+  const ritmo = (t) => ini - 0.6 * (t - t0) / 6048e5;
+  const vals = pts.map(x => x.p).concat([ini, ritmo(tN)]);
+  let lo = Math.floor(Math.min(...vals) - 1), hi = Math.ceil(Math.max(...vals) + 1);
+  const L = 34, R = 10, T = 10, B = 22;
+  const X = (t) => L + (t - t0) / (tN - t0) * (w - L - R);
+  const Y = (p) => T + (hi - p) / (hi - lo) * (h - T - B);
+  let s = '';
+  const step = Math.max(1, Math.ceil((hi - lo) / 4));
+  for (let v = lo; v <= hi; v += step) s += '<line x1="' + L + '" x2="' + (w-R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--border)"/><text x="' + (L-6) + '" y="' + (Y(v)+4) + '" text-anchor="end" font-size="11" fill="var(--text-faint)">' + (oculto ? '' : v) + '</text>';
+  const d0 = new Date(t0), dN = new Date(tN);
+  s += '<text x="' + L + '" y="' + (h-5) + '" font-size="11" fill="var(--text-faint)">' + d0.getDate() + ' ' + MES[d0.getMonth()] + '</text>';
+  s += '<text x="' + (w-R) + '" y="' + (h-5) + '" font-size="11" text-anchor="end" fill="var(--text-faint)">' + dN.getDate() + ' ' + MES[dN.getMonth()] + '</text>';
+  s += '<line x1="' + X(t0) + '" y1="' + Y(ini) + '" x2="' + X(tN) + '" y2="' + Y(ritmo(tN)) + '" stroke="var(--text-faint)" stroke-width="2" stroke-dasharray="5 5"/>';
+  if (pts.length > 1) s += '<polyline fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="' + pts.map(x => X(x.t) + ',' + Y(x.p)).join(' ') + '"/>';
+  s += pts.map(x => '<circle cx="' + X(x.t) + '" cy="' + Y(x.p) + '" r="4.5" fill="var(--panel)" stroke="var(--accent)" stroke-width="2.5"/>').join('');
+  chart.innerHTML = s;
+}
+const ro = new ResizeObserver(draw); ro.observe(chart);
+
+// ---------- treino
+function renderTreino(t) {
+  ls.set(K.ab, t);
+  document.querySelectorAll('#segAB button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  const E = EXTRA.esteira;
+  const esteira = '<div class="card ex"><div class="figs"><div class="fig">' + E.a + '<span>Antes</span></div><div class="fig">' + E.b + '<span>Depois</span></div></div>'
+    + '<div class="ex-h"><span class="ex-n"><span class="material-symbols-outlined" style="font-size:16px">directions_walk</span></span><span class="ex-t">Esteira</span><span class="ex-s">5–10 + 20–30 min</span></div>'
+    + '<ul class="l"><li><b>Antes (aquecimento):</b> 5–10 min caminhando a 5 km/h, sem inclinação.</li>'
+    + '<li><b>Depois da musculação:</b> 20–30 min a 5,5–6,5 km/h com inclinação de 3 a 6%.</li>'
+    + '<li>Ritmo em que dá para conversar, mas não para cantar.</li></ul>'
+    + '<div class="box yel">Não segure no apoio da frente: solte os braços e ande com o tronco reto. Correr fica para depois.</div></div>';
+  $('alList').innerHTML = EXTRA.along.map(a => '<div class="card al"><div class="fig">' + a.f + '</div><div><b>' + a.n + '</b><span class="ex-s">' + a.s + '</span><p>' + a.c + '</p></div></div>').join('');
+  $('exList').innerHTML = esteira + EX[t].map((e, i) =>
+    '<div class="card ex"><div class="figs"><div class="fig">' + e.a + '<span>' + e.l1 + '</span></div><div class="fig">' + e.b + '<span>' + e.l2 + '</span></div></div>'
+    + '<div class="ex-h"><span class="ex-n">' + (i+1) + '</span><span class="ex-t">' + e.n + '</span><span class="ex-s">' + e.s + '</span></div>'
+    + '<ul class="l">' + e.c.map(c => '<li>' + c + '</li>').join('') + '</ul><div class="box yel">' + e.w + '</div></div>').join('');
+}
+document.querySelectorAll('#segAB button').forEach(b => b.addEventListener('click', () => { renderTreino(b.dataset.t); window.scrollTo({ top:0 }); topEl.classList.remove('scrolled'); }));
+
+// ---------- abas
+function aba(n) {
+  ls.set(K.tab, n);
+  document.querySelectorAll('.tab').forEach(s => s.classList.toggle('on', s.id === 'tab-' + n));
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === n));
+  window.scrollTo({ top:0 }); topEl.classList.remove('scrolled');
+  if (n === 'progresso') draw();
+}
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => aba(b.dataset.tab)));
+
+// ---------- topo encolhe
+const topEl = $('top');
+// O topo é fixo e a página reserva a altura dele aberto: encolher não muda o tamanho da página,
+// então a rolagem não dá tranco. Liga com 40 px e desliga com 8 px para não ficar piscando.
+let topAberto = 0;
+function medirTopo() {
+  if (topEl.classList.contains('scrolled')) return;
+  const h = topEl.offsetHeight;
+  if (h && h !== topAberto) { topAberto = h; document.documentElement.style.setProperty('--topH', (h + 4) + 'px'); }
+}
+let rolTick = false;
+window.addEventListener('scroll', () => {
+  if (rolTick) return; rolTick = true;
+  requestAnimationFrame(() => {
+    rolTick = false;
+    const y = window.scrollY, on = topEl.classList.contains('scrolled');
+    if (!on && y > 40) topEl.classList.add('scrolled');
+    else if (on && y < 8) topEl.classList.remove('scrolled');
+  });
+}, { passive:true });
+new ResizeObserver(medirTopo).observe(topEl);
+window.addEventListener('resize', medirTopo);
+medirTopo();
+
+// ---------- olho
+function olho() { $('olhoIc').textContent = oculto ? 'visibility_off' : 'visibility'; render(); }
+$('btnOlho').addEventListener('click', () => { oculto = !oculto; ls.set(K.eye, oculto); olho(); });
+
+// ---------- medição (tela cheia)
+let editId = null;
+function abrirReg(id) {
+  editId = id || null;
+  const r = id ? regs.find(x => x.id === id) : null;
+  $('regTitle').textContent = r ? 'Editar medição' : 'Nova medição';
+  $('fData').value = r ? r.data : hoje();
+  $('fPeso').value = r && r.peso != null ? fmt(r.peso) : '';
+  $('fCint').value = r && r.cintura != null ? fmt(r.cintura, 0) : '';
+  $('fObs').value = r ? (r.obs || '') : '';
+  $('regDel').style.display = r ? '' : 'none';
+  $('regMsg').textContent = '';
+  $('shReg').classList.add('open'); document.documentElement.classList.add('sheet-on');
+}
+const fecharReg = () => { $('shReg').classList.remove('open'); document.documentElement.classList.remove('sheet-on'); document.activeElement && document.activeElement.blur(); };
+$('btnAdd').addEventListener('click', () => abrirReg());
+$('lista').addEventListener('click', (e) => { const b = e.target.closest('.reg'); if (b) abrirReg(b.dataset.id); });
+$('regCancel').addEventListener('click', fecharReg);
+function salvarReg(e) {
+  if (e) e.preventDefault();
+  const data = $('fData').value, peso = num($('fPeso').value), cintura = num($('fCint').value), obs = $('fObs').value.trim();
+  if (!data) { $('regMsg').textContent = 'Informe a data.'; return; }
+  if (peso == null && cintura == null) { $('regMsg').textContent = 'Informe o peso ou a cintura.'; return; }
+  if (peso != null && (peso < 40 || peso > 250)) { $('regMsg').textContent = 'Confira o peso.'; return; }
+  if (cintura != null && (cintura < 50 || cintura > 200)) { $('regMsg').textContent = 'Confira a cintura.'; return; }
+  if (editId) Object.assign(regs.find(x => x.id === editId), { data, peso, cintura, obs });
+  else regs.push({ id:'r' + Date.now().toString(36), data, peso, cintura, obs });
+  save(); render(); fecharReg(); toast('Medição salva');
+}
+$('regSave').addEventListener('click', salvarReg);
+$('regForm').addEventListener('submit', salvarReg);
+let delArm = false;
+$('regDel').addEventListener('click', () => {
+  if (!delArm) { delArm = true; $('regDel').lastChild.textContent = 'Toque de novo para excluir'; setTimeout(() => { delArm = false; $('regDel').lastChild.textContent = 'Excluir medição'; }, 3000); return; }
+  delArm = false; $('regDel').lastChild.textContent = 'Excluir medição';
+  regs = regs.filter(x => x.id !== editId); save(); render(); fecharReg(); toast('Medição excluída');
+});
+
+// ---------- ajustes
+function temaAtual() { let t = null; try { t = localStorage.getItem('app_tema'); } catch (e) {} return t === 'light' || t === 'dark' ? t : ''; }
+function aplicaTema(v) {
+  try { v ? localStorage.setItem('app_tema', v) : localStorage.removeItem('app_tema'); } catch (e) {}
+  const t = v || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', t);
+  document.querySelectorAll('#segTema button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+}
+document.querySelectorAll('#segTema button').forEach(b => b.addEventListener('click', () => aplicaTema(b.dataset.v)));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!temaAtual()) aplicaTema(''); });
+$('btnAjustes').addEventListener('click', () => {
+  aplicaTema(temaAtual());
+  $('aIni').value = cfg.ini == null ? '' : fmt(cfg.ini); $('aMeta').value = fmt(cfg.meta, 0); $('bkTxt').value = ''; $('ajMsg').textContent = '';
+  $('shAj').classList.add('open'); document.documentElement.classList.add('sheet-on');
+});
+const fecharAj = () => { $('shAj').classList.remove('open'); document.documentElement.classList.remove('sheet-on'); document.activeElement && document.activeElement.blur(); };
+$('ajClose').addEventListener('click', fecharAj);
+$('ajSave').addEventListener('click', () => {
+  const ini = num($('aIni').value), meta = num($('aMeta').value);
+  if (meta == null || ($('aIni').value.trim() && ini == null)) { $('ajMsg').textContent = 'Confira os valores das metas.'; return; }
+  cfg.ini = ini; cfg.meta = meta; ls.set(K.cfg, cfg); render(); fecharAj(); toast('Ajustes salvos');
+});
+$('bkCopy').addEventListener('click', async () => {
+  const txt = JSON.stringify({ app:'barriga', v:1, cfg, regs });
+  try { await navigator.clipboard.writeText(txt); $('ajMsg').textContent = 'Backup copiado. Cole nas Notas para guardar.'; }
+  catch (e) { $('bkTxt').value = txt; $('bkTxt').select(); $('ajMsg').textContent = 'Não deu para copiar sozinho: o texto está no campo abaixo, copie manualmente.'; }
+});
+$('bkRest').addEventListener('click', () => {
+  try {
+    const o = JSON.parse($('bkTxt').value);
+    if (!o || o.app !== 'barriga' || !Array.isArray(o.regs)) throw 0;
+    regs = o.regs.filter(r => r && typeof r.data === 'string').map(r => ({ id:String(r.id || 'r' + Math.random().toString(36).slice(2)), data:r.data, peso:num(r.peso), cintura:num(r.cintura), obs:String(r.obs || '') }));
+    if (o.cfg) { cfg.ini = num(o.cfg.ini) ?? cfg.ini; cfg.meta = num(o.cfg.meta) || cfg.meta; ls.set(K.cfg, cfg); }
+    save(); render(); $('aIni').value = cfg.ini == null ? '' : fmt(cfg.ini); $('aMeta').value = fmt(cfg.meta, 0);
+    $('ajMsg').textContent = 'Backup restaurado: ' + regs.length + ' medições.';
+  } catch (e) { $('ajMsg').textContent = 'Texto de backup inválido.'; }
+});
+
+// ---------- conta (login obrigatório pelo portao.js)
+function ligarConta() {
+  const cs = window.CloudSync;
+  if (!cs) return false;
+  cs.onAuthStateChanged((u) => { $('contaEmail').textContent = u && u.email ? u.email : '—'; });
+  return true;
+}
+if (!ligarConta()) window.addEventListener('cloudsync-pronto', ligarConta, { once:true });
+$('btnSair').addEventListener('click', async () => {
+  fecharAj();
+  if (window.CloudSync) { try { await window.CloudSync.logout(); } catch (e) {} }
+  else if (window.Portao) window.Portao.mostrar('');
+});
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+
+// ---------- início
+renderTreino(ls.get(K.ab, 'A') === 'B' ? 'B' : 'A');
+const abaIni = ls.get(K.tab, 'progresso');
+aba(['progresso','dieta','treino','cuidados'].includes(abaIni) ? abaIni : 'progresso');
+olho();
+}
+</script>
+<script type="module" src="firebase-sync.js"></script>
+</body>
+</html>
