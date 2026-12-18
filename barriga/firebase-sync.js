@@ -50,8 +50,7 @@ try {
 let pararDeOuvirSnapshot = null;
 
 // Gaveta própria do app Em Forma: barriga_usuarios/{uid}.
-// Por enquanto o app só usa o login; as funções de nuvem abaixo ficam prontas
-// para a etapa de sincronização (ainda não são chamadas pelo index.html).
+// O index.html usa login + buscarDaNuvem/salvarNaNuvem/ouvirMudancas.
 function referenciaDoUsuario(uid) {
   return doc(db, "barriga_usuarios", uid);
 }
