@@ -1,6 +1,6 @@
 {
-  "name": "Barriga — Dieta e Treino",
-  "short_name": "Barriga",
+  "name": "Em Forma — Dieta e Treino",
+  "short_name": "Em Forma",
   "description": "Plano de alimentação, treino e acompanhamento de peso e cintura.",
   "start_url": "./index.html",
   "scope": "./",

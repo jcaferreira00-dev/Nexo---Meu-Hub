@@ -49,7 +49,7 @@ try {
 
 let pararDeOuvirSnapshot = null;
 
-// Gaveta própria do app Barriga: barriga_usuarios/{uid}.
+// Gaveta própria do app Em Forma: barriga_usuarios/{uid}.
 // Por enquanto o app só usa o login; as funções de nuvem abaixo ficam prontas
 // para a etapa de sincronização (ainda não são chamadas pelo index.html).
 function referenciaDoUsuario(uid) {
