@@ -345,8 +345,12 @@
       <label class="fld"><span>Meta de cintura</span><div class="unit"><input type="text" inputmode="decimal" id="aMeta"><em>cm</em></div></label>
     </div>
     <h2>Backup</h2>
-    <p class="note" style="margin:0 2px 10px">Por enquanto as medições ficam só neste aparelho. Copie o backup de vez em quando e guarde nas Notas. Para trazer os dados de outra versão do app, cole o backup dela abaixo.</p>
-    <button class="btn" id="bkCopy"><span class="material-symbols-outlined">content_copy</span>Copiar backup</button>
+    <p class="note" style="margin:0 2px 10px">Por enquanto as medições ficam só neste aparelho. Copie o backup de vez em quando e guarde nas Notas. Para trazer os dados, toque em Importar .json e escolha o arquivo, ou cole o texto abaixo.</p>
+    <div class="row2">
+      <button class="btn" id="bkCopy"><span class="material-symbols-outlined">content_copy</span>Copiar backup</button>
+      <button class="btn acc" id="bkImp"><span class="material-symbols-outlined">upload_file</span>Importar .json</button>
+    </div>
+    <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <label class="fld" style="margin-top:14px"><span>Restaurar backup (cole o texto aqui)</span><textarea id="bkTxt"></textarea></label>
     <button class="btn" id="bkRest"><span class="material-symbols-outlined">restore</span>Restaurar</button>
     <div class="msg" id="ajMsg"></div>
@@ -579,15 +583,26 @@ $('bkCopy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(txt); $('ajMsg').textContent = 'Backup copiado. Cole nas Notas para guardar.'; }
   catch (e) { $('bkTxt').value = txt; $('bkTxt').select(); $('ajMsg').textContent = 'Não deu para copiar sozinho: o texto está no campo abaixo, copie manualmente.'; }
 });
-$('bkRest').addEventListener('click', () => {
+function restaurar(txt, origem) {
   try {
-    const o = JSON.parse($('bkTxt').value);
+    const o = JSON.parse(txt);
     if (!o || o.app !== 'barriga' || !Array.isArray(o.regs)) throw 0;
     regs = o.regs.filter(r => r && typeof r.data === 'string').map(r => ({ id:String(r.id || 'r' + Math.random().toString(36).slice(2)), data:r.data, peso:num(r.peso), cintura:num(r.cintura), obs:String(r.obs || '') }));
     if (o.cfg) { cfg.ini = num(o.cfg.ini) ?? cfg.ini; cfg.meta = num(o.cfg.meta) || cfg.meta; ls.set(K.cfg, cfg); }
     save(); render(); $('aIni').value = cfg.ini == null ? '' : fmt(cfg.ini); $('aMeta').value = fmt(cfg.meta, 0);
-    $('ajMsg').textContent = 'Backup restaurado: ' + regs.length + ' medições.';
-  } catch (e) { $('ajMsg').textContent = 'Texto de backup inválido.'; }
+    $('ajMsg').textContent = 'Backup restaurado: ' + regs.length + (regs.length === 1 ? ' medição.' : ' medições.');
+    toast('Backup importado');
+  } catch (e) { $('ajMsg').textContent = origem === 'arquivo' ? 'Arquivo de backup inválido.' : 'Texto de backup inválido.'; }
+}
+$('bkRest').addEventListener('click', () => restaurar($('bkTxt').value, 'texto'));
+$('bkImp').addEventListener('click', () => { $('bkFile').value = ''; $('bkFile').click(); });
+$('bkFile').addEventListener('change', () => {
+  const f = $('bkFile').files && $('bkFile').files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => restaurar(String(rd.result || ''), 'arquivo');
+  rd.onerror = () => { $('ajMsg').textContent = 'Não consegui ler o arquivo.'; };
+  rd.readAsText(f);
 });
 
 // ---------- conta (login obrigatório pelo portao.js)
