@@ -1,5 +1,5 @@
 // bump this whenever the offline app-shell list below changes
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
 const CACHE_NAME = `barriga-${CACHE_VERSION}`;
 
 const APP_SHELL = [
@@ -10,7 +10,41 @@ const APP_SHELL = [
   './apple-touch-icon.png',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './img/desenvolvimento-a.webp',
+  './img/desenvolvimento-b.webp',
+  './img/esteira-a.webp',
+  './img/esteira-b.webp',
+  './img/extensora-a.webp',
+  './img/extensora-b.webp',
+  './img/flexora-a.webp',
+  './img/flexora-b.webp',
+  './img/gluteo.webp',
+  './img/inclinado-a.webp',
+  './img/inclinado-b.webp',
+  './img/lateral-a.webp',
+  './img/lateral-b.webp',
+  './img/leg-press-a.webp',
+  './img/leg-press-b.webp',
+  './img/panturrilha.webp',
+  './img/peitoral.webp',
+  './img/pelvica-a.webp',
+  './img/pelvica-b.webp',
+  './img/perdigueiro-a.webp',
+  './img/perdigueiro-b.webp',
+  './img/posterior.webp',
+  './img/prancha-a.webp',
+  './img/prancha-b.webp',
+  './img/prancha-lateral-a.webp',
+  './img/prancha-lateral-b.webp',
+  './img/puxada-a.webp',
+  './img/puxada-b.webp',
+  './img/quadriceps.webp',
+  './img/quadril.webp',
+  './img/remada-a.webp',
+  './img/remada-b.webp',
+  './img/supino-a.webp',
+  './img/supino-b.webp'
 ];
 
 self.addEventListener('install', (event) => {
