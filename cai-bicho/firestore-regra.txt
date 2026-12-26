@@ -1,0 +1,17 @@
+// Ranking do Cai Bicho. Cole DENTRO de "match /databases/{database}/documents { ... }",
+// sem apagar nada do que já está lá. Vale só para a gaveta caibicho_ranking.
+match /caibicho_ranking/{familia}/placar/{aparelho} {
+  function placarOk() {
+    let d = request.resource.data;
+    return familia.matches('^[a-z0-9]{10}$')
+      && aparelho.matches('^[a-z0-9]{20}$')
+      && d.keys().hasOnly(['nome', 'pontos', 'linhas', 'nivel', 'em'])
+      && d.keys().hasAll(['nome', 'pontos', 'em'])
+      && d.nome is string && d.nome.size() >= 1 && d.nome.size() <= 14
+      && d.pontos is int && d.pontos >= 0 && d.pontos <= 9999999
+      && d.linhas is int && d.nivel is int && d.em is int;
+  }
+  allow read: if familia.matches('^[a-z0-9]{10}$');
+  allow create: if placarOk();
+  allow update: if placarOk() && request.resource.data.pontos >= resource.data.pontos;
+}

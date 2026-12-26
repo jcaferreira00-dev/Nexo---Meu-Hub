@@ -1031,15 +1031,32 @@
     });
     loadFavorites();
   }
+  // Jogos (26/12/2026): põe os atalhos uma única vez. A marca vai junto na nuvem,
+  // então, se você apagar um atalho, ele não volta.
+  let jogosPostos = false;
+  function porJogos() {
+    if (jogosPostos) return false;
+    jogosPostos = true;
+    const base = 'https://jcaferreira00-dev.github.io/Nexo---Meu-Hub/';
+    [
+      { name: 'Cai Bicho', sub: 'Jogo de blocos com desafios e ranking', url: base + 'cai-bicho/', icon: 'extension', color: '#F97316', status: 'online' },
+      { name: 'Corre Bicho', sub: 'Corrida 3D em três pistas', url: base + 'corre-bicho/', icon: 'directions_run', color: '#0EA5E9', status: 'online' }
+    ].forEach((j) => {
+      const pasta = j.url.split('/').slice(-2)[0];
+      if (!WS_KEYS.some((ws) => workspaces[ws].apps.some((a) => (a.url || '').includes('/' + pasta)))) workspaces.pessoal.apps.push(j);
+    });
+    return true;
+  }
   async function loadCloudData() {
     if (!cloudReady || !currentUser) return;
     try {
       const doc = await window.CloudSync.buscarDaNuvem(currentUser.uid);
-      if (doc && doc.nexoHub && doc.nexoHub.workspaces) { mergeWorkspacesData(doc.nexoHub.workspaces); lsSet(LOCAL_DATA_KEY, JSON.stringify(workspaces)); return; }
+      if (doc && doc.nexoHub && doc.nexoHub.workspaces) { mergeWorkspacesData(doc.nexoHub.workspaces); jogosPostos = !!doc.nexoHub.jogosPostos; lsSet(LOCAL_DATA_KEY, JSON.stringify(workspaces)); if (porJogos()) await persistData(); return; }
       // gaveta nova ainda vazia: traz o que estava no documento antigo, se der para ler
       let antigo = null;
       try { antigo = await window.CloudSync.buscarLegado(currentUser.uid); } catch (e) { console.warn('Sem acesso ao documento antigo:', e); }
       if (antigo && antigo.nexoHub && antigo.nexoHub.workspaces) mergeWorkspacesData(antigo.nexoHub.workspaces);
+      porJogos();
       await persistData(); // cria a gaveta com o estado atual
     } catch (e) { console.warn('Falha ao carregar dados da nuvem:', e); }
   }
@@ -1047,7 +1064,7 @@
     lsSet(LOCAL_DATA_KEY, JSON.stringify(workspaces)); // cópia no aparelho sempre
     if (cloudReady && currentUser) {
       try {
-        await window.CloudSync.salvarNaNuvem(currentUser.uid, { nexoHub: { workspaces, updatedAt: Date.now() } });
+        await window.CloudSync.salvarNaNuvem(currentUser.uid, { nexoHub: { workspaces, jogosPostos, updatedAt: Date.now() } });
       } catch (e) { console.warn('Falha ao sincronizar com a nuvem:', e); toast('Não consegui sincronizar — tente de novo'); }
     }
   }
