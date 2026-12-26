@@ -1,19 +1,19 @@
 /* Lume: jogo. Controle, câmera, magias, vigias, combate, roteiro e finais */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss} from './escultor.js?v=2';
-import {U,Filme} from './render.js?v=2';
-import {criaNim} from './nim.js?v=2';
-import {criaMagia,CORES} from './magia.js?v=2';
-import {criaForma} from './formas.js?v=2';
-import {mundo,H,cz,lw,AGUA} from './mundo.js?v=2';
-import {Som} from './som.js?v=2';
+import {v3,lim,mix,ss} from './escultor.js?v=3';
+import {U,Filme} from './render.js?v=3';
+import {criaNim} from './nim.js?v=3';
+import {criaMagia,CORES} from './magia.js?v=3';
+import {criaForma} from './formas.js?v=3';
+import {mundo,H,cz,lw,AGUA} from './mundo.js?v=3';
+import {Som} from './som.js?v=3';
 const $=q=>document.querySelector(q),PI=Math.PI,S=Math.sin,C=Math.cos,R=Math.random,ang=(a,b)=>Math.atan2(S(a-b),C(a-b));
 const le=(k,d)=>{try{const v=localStorage.getItem('lume_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},gr=(k,v)=>{try{localStorage.setItem('lume_'+k,JSON.stringify(v))}catch(e){}};
 const toque=matchMedia('(pointer:coarse)').matches;if(toque)document.body.classList.add('tq');
 const NQ=['Leve','Média','Alta','Máxima'],QS=[
 {pv:9,ev:.25,df:2,msaa:0,ter:.62,arv:60,gal:1,cap:900,sam:70,pedr:120,gig:.52,pelo:4,nim:.0155,fo:.026,pe:0,som:1024,pt:0,sp:0,pr:1.0,chuva:260},
 {pv:16,ev:.3,df:9,msaa:0,ter:.45,arv:110,gal:2,cap:2600,sam:170,pedr:170,gig:.40,pelo:6,nim:.0125,fo:.020,pe:2,som:2048,pt:0,sp:512,pr:1.1,chuva:500},
-{pv:26,ev:.5,df:16,msaa:4,ter:.36,arv:150,gal:2,cap:5200,sam:300,pedr:210,gig:.32,pelo:10,nim:.0105,fo:.016,pe:5,som:2048,pt:512,sp:1024,pr:1.25,chuva:800},
+{pv:26,ev:.5,df:16,msaa:4,ter:.36,arv:150,gal:2,cap:5200,sam:300,pedr:210,gig:.32,pelo:10,nim:.0105,fo:.016,pe:5,som:2048,pt:0,sp:512,pr:1.1,chuva:800},
 {pv:36,ev:.5,df:22,msaa:4,ter:.32,arv:190,gal:2,cap:9000,sam:420,pedr:240,gig:.28,pelo:14,nim:.0095,fo:.013,pe:7,som:4096,pt:512,sp:1024,pr:1.6,chuva:1100}];
 const placa=()=>{try{const g=document.createElement('canvas').getContext('webgl2'),e=g.getExtension('WEBGL_debug_renderer_info');return g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)}catch(e){return''}};
 const uq=new URLSearchParams(location.search).get('q');let iq=uq!==null?+uq:le('q',null);const autoQ=iq===null;if(autoQ)iq=le('qa',toque?0:/RTX|GTX 1[06]|RX \d|Apple M/i.test(placa())?2:/Intel|UHD|Vega|Mali|Adreno/i.test(placa())?1:2);iq=lim(iq|0,0,3);const Q=QS[iq];
