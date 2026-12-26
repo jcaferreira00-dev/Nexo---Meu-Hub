@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Bicho nas Sombras</title>
-<meta name="claude:search" content="Jogo 3D de ação furtiva para celular. A pessoa escala casas, corre pelos telhados, se esconde no feno e evita o campo de visão dos guardas para cumprir seis missões numa cidade em miniatura. Tem ataque aéreo, bomba de fumaça, mirantes e penas escondidas. Também conhecido como stealth e parkour.">
+<meta name="claude:search" content="Jogo 3D de ação furtiva para celular. A pessoa escala casas, corre pelos telhados, se esconde no feno e evita o campo de visão dos guardas para cumprir seis missões numa cidade em miniatura. Tem ataque aéreo, bomba de fumaça, mirantes e seis personagens encapuzados para escolher. Também conhecido como stealth e parkour.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;touch-action
 #card{width:min(100%,380px);max-height:100%;background:#fff;border-radius:28px;padding:20px 18px 24px;text-align:center;box-shadow:0 8px 0 var(--ink);animation:up .35s cubic-bezier(.3,1.500,.5,1)}@keyframes up{from{transform:translateY(50px)}to{transform:none}}
 h1{font:400 34px/1 var(--L);margin:0 0 6px}#card p{margin:0 0 8px}
 .bt{display:grid;place-items:center;width:100%;min-height:50px;border-radius:17px;background:var(--pop);font:400 20px/1.050 var(--L);box-shadow:0 5px 0 var(--ink);margin-top:11px;padding:4px 8px}.bt.w{background:#fff;box-shadow:inset 0 0 0 3px var(--ink)}.bt:disabled{background:#e5e2ee;color:#968fae;box-shadow:none}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pk{display:grid;grid-template-columns:52px 1fr 52px;gap:10px;align-items:center;margin-bottom:4px}.pk .bt{margin:0}.pk b{display:block;font:400 25px/1.100 var(--L)}
 .ms{display:grid;gap:8px;margin:6px 0 0}.ms button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border-radius:16px;background:#f0eef8;padding:7px 11px 7px 7px;min-height:52px}.ms button:disabled{opacity:.4}.ms u{text-decoration:none;width:44px;height:40px;border-radius:12px;display:grid;place-items:center;font:400 21px/1 var(--L);color:#fff}.ms b{font:400 17px/1.100 var(--L)}
 .es{display:flex;gap:2px}.es svg{width:17px;fill:#d5d0e6}.es .on{fill:#ffb71f}
 .ck{display:grid;gap:6px;text-align:left;margin:8px 0 2px}.ck div{display:grid;grid-template-columns:30px 1fr;gap:9px;align-items:center;font-weight:900}.ck svg{width:30px;fill:#d5d0e6}.ck .on svg{fill:#ffb71f}
@@ -49,7 +50,8 @@ h1{font:400 34px/1 var(--L);margin:0 0 6px}#card p{margin:0 0 8px}
 <div id="bt" hidden><button id="fu" aria-label="Bomba de fumaça"><svg viewBox="0 0 28 28"><circle cx="9" cy="17" r="7" fill="#8f88b5"/><circle cx="18" cy="18" r="6.500" fill="#b1abd0"/><circle cx="14" cy="10" r="7" fill="#cbc6e2"/></svg><b></b></button><button id="pu">Pular</button><button id="ac"><i></i><span></span></button></div>
 <div id="ov"><div id="card" hidden></div></div>
 <script src="../corre-bicho/three.min.js"></script>
-<script src="missoes.js"></script>
-<script src="jogo.js"></script>
+<script src="bichos.js?v=2"></script>
+<script src="missoes.js?v=2"></script>
+<script src="jogo.js?v=2"></script>
 </body>
 </html>
