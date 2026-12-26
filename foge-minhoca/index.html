@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Foge Minhoca</title>
+<meta name="claude:search" content="Quebra-cabeça de tirar minhocas da terra tocando na ordem certa. Cada minhoca sai na direção da cabeça, se o caminho estiver livre. Fases sem fim, em formatos como coração e estrela. Também conhecido como jogo das setas, arrows puzzle ou escape.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#a9dd58">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Foge Minhoca">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
+<style>
+:root{color-scheme:only light;--ink:#2b1a14;--pop:#ffd23f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
+body{margin:0;background:#a9dd58;color:var(--ink);font:700 16px/1.35 Nunito,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;touch-action:none}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:fixed;inset:0 0 auto;max-width:620px;margin:auto;padding:12px 14px;display:flex;gap:8px;align-items:center;pointer-events:none}
+#hud .t{flex:1}#fase{display:block;font:400 28px/1 "Lilita One",Nunito,sans-serif}
+#vid{display:flex;gap:3px;margin-top:4px}#vid svg{width:22px;height:20px;fill:#f0433a;transition:.3s}#vid .x{fill:#2b1a1433;transform:scale(.8)}
+.ic{height:44px;min-width:44px;border-radius:14px;background:var(--ink);color:#fff;display:flex;gap:5px;align-items:center;justify-content:center;pointer-events:auto;padding:0 10px;font:400 19px "Lilita One",Nunito,sans-serif}.ic svg{width:22px;height:22px}.ic:disabled{opacity:.45}
+#ov{position:fixed;inset:0;display:grid;place-items:center;padding:18px;background:#2b1a1480}#ov[hidden]{display:none}
+#card{width:min(100%,340px);background:#fff;border-radius:28px;padding:22px 20px 26px;text-align:center;box-shadow:0 9px 0 var(--ink);animation:pop .35s cubic-bezier(.3,1.5,.5,1)}@keyframes pop{from{transform:scale(.7)}to{transform:none}}
+h1{font:400 40px/1 "Lilita One",Nunito,sans-serif;margin:0 0 8px}#card p{margin:0 0 8px}
+#card button{display:grid;place-items:center;width:100%;min-height:52px;border-radius:18px;background:var(--pop);font:400 21px/1.1 "Lilita One",Nunito,sans-serif;box-shadow:0 5px 0 var(--ink);margin-top:13px}
+#card .w{background:#fff;box-shadow:inset 0 0 0 3px var(--ink)}#card button:disabled{background:#e9e4dd;color:#a3978b;box-shadow:none}
+.pk{display:grid;grid-template-columns:52px 1fr 52px;gap:10px;align-items:center;margin-top:8px}#card .pk button{margin:0}.pk b{font:400 26px/1.1 "Lilita One",Nunito,sans-serif}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="sky" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="330" cy="70" r="80" fill="#ffe98a"/><path d="M0 130C80 80 150 140 230 110S350 90 400 130V800H0Z" fill="#94ce43"/><path d="M0 690C90 640 160 700 240 680S360 650 400 690V800H0Z" fill="#7dba34"/><g id="flo"></g></svg>
+<canvas id="c" aria-label="Terra com minhocas"></canvas>
+<div id="hud"><div class="t"><span id="fase"></span><div id="vid" aria-label="Vidas"></div></div>
+<button class="ic" id="dica" aria-label="Dica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M8.5 15c-1.800-1.300-3-3.200-3-5.500a6.500 6.500 0 0 1 13 0c0 2.300-1.200 4.200-3 5.500z"/></svg><span id="nd">3</span></button>
+<button class="ic" id="snd" aria-label="Som"></button><button class="ic" id="men" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+<div id="ov"><div id="card"></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COL=['#ff6f91','#ffb52e','#3fc8f0','#a98bff','#ff7b45','#6fdc7a','#ffe14d'],DIR=[[1,0],[0,1],[-1,0],[0,-1]];
+let sv={max:1,mute:false,at:1};try{sv=Object.assign(sv,JSON.parse(localStorage.getItem('fogeminhoca')||'{}'))}catch(e){}
+const keep=()=>{try{localStorage.setItem('fogeminhoca',JSON.stringify(sv))}catch(e){}};
+
+/* ---------- gerador de fases ----------
+   As minhocas entram uma a uma, sempre com a saída livre das que já estavam.
+   Tirando na ordem inversa, toda fase tem solução. */
+const rnd=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const FORM=[['Canteiro',()=>true],['Coração',(x,y)=>{x*=1.18;y=-y*1.18+.12;return(x*x+y*y-.92)**3-x*x*y**3*1.6<=0}],['Laranja',(x,y)=>x*x+y*y<=1.08],['Pipa',(x,y)=>Math.abs(x)+Math.abs(y)<=1.12],['Flor',(x,y)=>Math.hypot(x,y)<=.78+.3*Math.cos(5*Math.atan2(x,-y))],['Janela',(x,y)=>!(Math.abs(x)<.32&&Math.abs(y)<.32)],['Cruz',(x,y)=>Math.abs(x)<.48||Math.abs(y)<.42]];
+const forma=n=>n<4||n%2?0:1+(n/2-2)%6;
+function gera(n){const W=Math.min(13,4+Math.ceil(n/2.5)+(forma(n)?2:0)),H=Math.round(W*(forma(n)?1.08:1.3)),f=FORM[forma(n)][1],R0=rnd(n*7919+13);let bom=null;
+for(let k=0;k<(n<4?1:7);k++){const L=monta(W,H,f,Math.min(12,3+Math.ceil(n/2.5)),rnd(R0()*1e9|0));const liv=L.m.filter(w=>!trava(L,w)).length/L.m.length,nota=L.cheio*2-(n>4?liv:-liv);if(!bom||nota>bom.nota)bom=Object.assign(L,{nota})}return bom}
+function monta(W,H,f,max,R){const g=Array(W*H).fill(-1),den=(x,y)=>x>=0&&y>=0&&x<W&&y<H;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!f((x+.5)/W*2-1,(y+.5)/H*2-1))g[y*W+x]=-2;
+const m=[],vz=(x,y)=>den(x,y)&&g[y*W+x]===-1,raio=(x,y,d)=>{const r=[];for(;;){x+=DIR[d][0];y+=DIR[d][1];if(!den(x,y))return r;r.push(y*W+x)}};
+for(;;){const c=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(vz(x,y))for(let d=0;d<4;d++)if(vz(x-DIR[d][0],y-DIR[d][1])){const r=raio(x,y,d);if(r.every(i=>g[i]<0))c.push([x,y,d,r,r.length+R()*W*.7])}
+if(!c.length)break;c.sort((a,b)=>b[4]-a[4]);const[x,y,d,r]=c[0],id=m.length,no=new Set(r),p=[[x,y],[x-DIR[d][0],y-DIR[d][1]]],len=2+R()*(max-1)|0;p.forEach(([a,b])=>g[b*W+a]=id);
+while(p.length<len){const[a,b]=p[p.length-1],o=DIR.map(([i,j])=>[a+i,b+j]).filter(([i,j])=>vz(i,j)&&!no.has(j*W+i)).map(q=>[q,DIR.filter(([i,j])=>vz(q[0]+i,q[1]+j)).length+R()*1.6]).sort((s,t)=>s[1]-t[1]);if(!o.length)break;const q=o[0][0];g[q[1]*W+q[0]]=id;p.push(q)}
+m.push({id,p,d,r:no})}
+/* estica caudas para tapar buracos, sem atrapalhar a saída de quem entrou depois */
+for(let mudou=1;mudou;){mudou=0;for(const w of m){if(w.p.length>=max+3)continue;const[a,b]=w.p[w.p.length-1];for(const[i,j]of DIR){const x=a+i,y=b+j,k=y*W+x;if(!vz(x,y)||m.some(o=>o.id>=w.id&&o.r.has(k)))continue;w.p.push([x,y]);g[k]=w.id;mudou=1;break}}}
+const tot=g.filter(v=>v>-2).length;m.forEach(w=>{const u=new Set();w.p.forEach(([a,b])=>DIR.forEach(([i,j])=>{if(den(a+i,b+j)){const o=m[g[(b+j)*W+a+i]];if(o&&o!==w&&o.c!==undefined)u.add(o.c)}}));const k=R()*7|0;w.c=k;for(let i=0;i<7;i++)if(!u.has((k+i)%7)){w.c=(k+i)%7;break}});return{W,H,g,m,cheio:g.filter(v=>v>=0).length/tot}}
+/* quem bloqueia a minhoca w? (null = livre) */
+function trava(L,w){let[x,y]=w.p[0],n=0;const[i,j]=DIR[w.d];for(;;){x+=i;y+=j;if(x<0||y<0||x>=L.W||y>=L.H)return null;const v=L.g[y*L.W+x];if(v>=0)return{o:L.m.find(m=>m.id===v),n};n++}}
+
+/* ---------- som ---------- */
+let ac;const wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}};
+function tom(f,t=.1,ty='triangle',v=.12,at=0,to=f){if(sv.mute||!ac)return;const o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime+at;o.type=ty;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+t);a.gain.setValueAtTime(v,n);a.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(a).connect(ac.destination);o.start(n);o.stop(n+t)}
+
+/* ---------- jogo ---------- */
+let L=null,n=1,vid=3,dic=3,modo='menu',T=0,parts=[],seq=0,sac=0,dc=null;
+const cv=$('c'),g=cv.getContext('2d');let S=20,X0=0,Y0=0,VW=0,VH=0,D=1;
+function comeca(k){n=k;sv.at=k;keep();L=gera(n);L.m.forEach(w=>{w.t=0;w.e='';w.v=0;w.nas=calm?1:-w.id*.025});vid=3;dic=3;seq=0;dc=null;parts=[];modo='joga';$('ov').hidden=true;tam();hud()}
+function hud(){$('fase').textContent='Fase '+n;$('vid').innerHTML=[0,1,2].map(i=>`<svg class="${i<vid?'':'x'}" viewBox="0 0 24 22"><path d="M12 21C-6 9 4-3 12 5c8-8 18 4 0 16z"/></svg>`).join('');$('nd').textContent=dic;$('dica').disabled=!dic}
+function toca(w){if(modo!=='joga'||!w||w.e)return;dc=null;const b=trava(L,w);if(!b){w.e='sai';w.v=4;w.p.forEach(([x,y])=>L.g[y*L.W+x]=-1);tom(330*2**(Math.min(seq,14)/12),.16,'triangle',.14,0,660*2**(Math.min(seq,14)/12));seq++;if(L.m.every(o=>o.e==='sai'))ganha()}
+else{w.e='bate';w.k=0;w.lim=b.n+.35;w.alvo=b.o;seq=0}}
+function errou(w){w.alvo.tr=1;vid--;sac=calm?0:7;tom(160,.25,'sawtooth',.13,0,70);hud();const[x,y]=w.p[0],d=DIR[w.d];poeira(x+.5+d[0]*(w.lim),y+.5+d[1]*w.lim,10,'#fff');if(vid<=0){modo='perdeu';setTimeout(()=>modo==='perdeu'&&card('<h1>Ops!</h1><p>As minhocas se embolaram.</p><button data-a="denovo">Tentar de novo</button><button data-a="menu" class="w">Menu</button>'),800)}}
+function ganha(){modo='ganhou';if(n>=sv.max){sv.max=n+1}sv.at=n+1;keep();[523,659,784,1047,1319].forEach((f,i)=>tom(f,.22,'triangle',.15,.35+i*.09));setTimeout(()=>{for(let i=0;i<(calm?0:70);i++)poeira(Math.random()*L.W,Math.random()*L.H*.6,1,COL[i%7],9)},400);
+setTimeout(()=>modo==='ganhou'&&card(`<h1>${['Livres!','Boa!','Que fuga!','Limpou tudo!'][n%4]}</h1><p>Fase ${n} completa${vid===3?' sem nenhum erro':''}.</p><button data-a="prox">Próxima fase</button><button data-a="menu" class="w">Menu</button>`),1300)}
+function poeira(x,y,k,c,f=5){for(let i=0;i<k;i++)parts.push({x,y,vx:(Math.random()-.5)*f,vy:-Math.random()*f,l:1,c,r:.08+Math.random()*.12})}
+$('dica').onclick=()=>{wake();if(modo!=='joga'||!dic)return;const o=L.m.filter(w=>!w.e&&!trava(L,w));if(!o.length)return;dic--;dc=o[0];tom(880,.15,'triangle',.12,0,1175);hud()};
+
+/* ---------- desenho ---------- */
+function tam(){const r=cv.getBoundingClientRect();D=Math.min(3,devicePixelRatio||1);VW=r.width;VH=r.height;cv.width=VW*D;cv.height=VH*D;if(!L)return;S=Math.min((Math.min(VW,760)-36)/L.W,(VH-150)/L.H,62);X0=(VW-S*L.W)/2;Y0=84+(VH-84-30-S*L.H)/2}
+/* ponto a s casas da cauda para a cabeça; passa da cabeça em linha reta */
+function pt(w,s){const N=w.p.length-1;if(s>=N){const[x,y]=w.p[0],d=DIR[w.d];return[x+d[0]*(s-N),y+d[1]*(s-N)]}const k=N-s,i=Math.floor(k),f=k-i,a=w.p[i],b=w.p[Math.min(N,i+1)];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+function minhoca(w){const N=w.p.length-1,s0=w.t,s1=w.t+N,esc=Math.max(0,Math.min(1,w.nas));if(esc<=0)return;const a=[pt(w,s0)];for(let s=Math.ceil(s0+1e-6);s<s1;s++)a.push(pt(w,s));a.push(pt(w,s1));
+const c=COL[w.c],tre=w.tr>0?Math.sin(T*50)*w.tr*.09:0,P=([x,y])=>[(x+.5+tre)*S,(y+.5)*S],lw=S*.62*esc;
+g.lineCap=g.lineJoin='round';const tr=(k,l,dy=0)=>{g.strokeStyle=k;g.lineWidth=l;g.beginPath();a.forEach((q,i)=>{const[x,y]=P(q);i?g.lineTo(x,y+dy):g.moveTo(x,y+dy)});g.stroke()};
+if(dc===w){g.globalAlpha=.55+.4*Math.sin(T*7);tr('#fff',lw+S*.24);g.globalAlpha=1}tr('#0004',lw,S*.08);tr(w.tr>0?'#ff4a3d':c,lw);tr('#ffffff38',lw*.28,-lw*.2);
+/* anéis em seta apontando a saída */
+g.strokeStyle='#2b1a1466';g.lineWidth=S*.075;for(let s=Math.floor(s0)+.5;s<s1-.6;s+=1){if(s<s0+.2)continue;const p=pt(w,s-.12),q=pt(w,s+.12),dx=q[0]-p[0],dy=q[1]-p[1],m=Math.hypot(dx,dy)||1,u=dx/m,v=dy/m,[x,y]=P(pt(w,s)),k=lw*.24;g.beginPath();g.moveTo(x-u*k*.6-v*k,y-v*k*.6+u*k);g.lineTo(x+u*k*.5,y+v*k*.5);g.lineTo(x-u*k*.6+v*k,y-v*k*.6-u*k);g.stroke()}
+const[hx,hy]=P(a[a.length-1]),d=DIR[w.d],r=S*.41*esc,px=-d[1],py=d[0];g.strokeStyle=c;g.lineWidth=S*.07;for(const k of[-1,1]){g.beginPath();g.moveTo(hx,hy);const ax=hx+d[0]*r*1.18+px*k*r*.42,ay=hy+d[1]*r*1.18+py*k*r*.42;g.lineTo(ax,ay);g.stroke();g.fillStyle=c;g.beginPath();g.arc(ax,ay,S*.07,0,7);g.fill()}
+g.fillStyle=w.tr>0?'#ff4a3d':c;g.beginPath();g.arc(hx,hy,r,0,7);g.fill();g.fillStyle='#ffffff40';g.beginPath();g.ellipse(hx-r*.2,hy-r*.55,r*.4,r*.2,-.3,0,7);g.fill();
+const pis=((T+w.id*1.7)%4.3)<.13,ex=d[0]*r*.24,ey=d[1]*r*.24;for(const k of[-1,1]){const x=hx+px*k*r*.43+ex,y=hy+py*k*r*.43+ey;if(pis){g.strokeStyle='#2b1a14';g.lineWidth=S*.05;g.beginPath();g.moveTo(x-r*.24,y);g.lineTo(x+r*.24,y);g.stroke();continue}g.fillStyle='#fff';g.beginPath();g.arc(x,y,r*.35,0,7);g.fill();g.fillStyle='#2b1a14';g.beginPath();g.arc(x+d[0]*r*.13,y+d[1]*r*.13,r*.19,0,7);g.fill()}}
+function terra(){const o=L.fundo;g.fillStyle='#2b1a14';for(const[k,c,dy]of[[.3,'#2b1a14',S*.16],[.24,'#7a4b34',0],[.1,'#5a3627',0]]){g.fillStyle=c;for(let y=0;y<L.H;y++)for(let x=0;x<L.W;x++)if(L.g[y*L.W+x]!==-2){const e=S*k+(k>.2?4:0);g.beginPath();const a=x*S-e,b=y*S-e+dy,w=S+e*2,h=S+e*2,r=S*.34;g.moveTo(a+r,b);g.arcTo(a+w,b,a+w,b+h,r);g.arcTo(a+w,b+h,a,b+h,r);g.arcTo(a,b+h,a,b,r);g.arcTo(a,b,a+w,b,r);g.fill()}}
+g.fillStyle='#48291d';for(let y=0;y<L.H;y++)for(let x=0;x<L.W;x++)if(L.g[y*L.W+x]!==-2){g.beginPath();g.arc((x+.5)*S,(y+.5)*S,S*.09,0,7);g.fill()}}
+let ult=0;function passo(dt){T+=dt;sac*=Math.exp(-dt*9);if(!L)return;for(const w of L.m){if(w.nas<1)w.nas+=dt*5;w.tr=Math.max(0,(w.tr||0)-dt*2.2);if(w.e==='sai'&&w.t<60){w.v+=dt*46;w.t+=w.v*dt}
+if(w.e==='bate'){w.k+=dt;const v=14,ti=w.lim/v;if(w.k<ti)w.t=w.k*v;else{if(!w.hit){w.hit=1;errou(w)}w.t=Math.max(0,w.lim-(w.k-ti)*9);if(w.t<=0){w.t=0;w.e='';w.hit=0}}}}
+parts=parts.filter(p=>(p.l-=dt*1.3)>0);parts.forEach(p=>{p.vy+=dt*14;p.x+=p.vx*dt;p.y+=p.vy*dt})}
+function pinta(){g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,VW,VH);if(!L)return;g.translate(X0+(Math.random()-.5)*sac,Y0+(Math.random()-.5)*sac);terra();const o=[...L.m].sort((a,b)=>(a.e==='sai')-(b.e==='sai')||(a.e==='bate')-(b.e==='bate'));o.forEach(w=>w.t<60&&minhoca(w));for(const p of parts){g.globalAlpha=Math.min(1,p.l*1.5);g.fillStyle=p.c;g.beginPath();g.arc(p.x*S,p.y*S,p.r*S,0,7);g.fill()}g.globalAlpha=1}
+function laco(t){const dt=Math.min(.05,(t-ult)/1000||.016);ult=t;passo(dt);pinta();requestAnimationFrame(laco)}
+cv.addEventListener('pointerdown',e=>{wake();if(modo!=='joga')return;const x=(e.clientX-X0)/S,y=(e.clientY-Y0)/S;let b=null,bd=.95;for(const w of L.m)if(!w.e)for(const[a,c]of w.p){const d=Math.max(Math.abs(a+.5-x),Math.abs(c+.5-y));if(d<bd){bd=d;b=w}}toca(b)});
+
+/* ---------- telas ---------- */
+let esc=1;function card(h){$('card').innerHTML=h;const o=$('ov');o.hidden=true;void o.offsetWidth;o.hidden=false}
+function menu(){modo='menu';esc=Math.min(sv.at,sv.max);const f=()=>card(`<h1>Foge Minhoca</h1><p>Toque na minhoca para ela sair pela frente. Se tiver alguém no caminho, ela bate.</p><div class="pk"><button class="w" data-a="ant" ${esc<2?'disabled':''} aria-label="Fase anterior">‹</button><div><b>Fase ${esc}</b><br>${FORM[forma(esc)][0]}</div><button class="w" data-a="seg" ${esc>=sv.max?'disabled':''} aria-label="Próxima fase">›</button></div><button data-a="joga">Jogar</button>`);menu.f=f;f()}
+const ACT={joga(){comeca(esc)},denovo(){comeca(n)},prox(){comeca(n+1)},menu(){menu()},ant(){esc=Math.max(1,esc-1);menu.f()},seg(){esc=Math.min(sv.max,esc+1);menu.f()},volta(){modo='joga';$('ov').hidden=true}};
+$('card').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){wake();tom(520,.07,'triangle',.08,0,700);ACT[b.dataset.a]()}});
+$('men').onclick=()=>{if(modo!=='joga')return;modo='pausa';card('<h1>Pausa</h1><button data-a="volta">Continuar</button><button data-a="denovo" class="w">Recomeçar a fase</button><button data-a="menu" class="w">Escolher fase</button>')};
+const ico=()=>{$('snd').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/>'+(sv.mute?'<path d="M16 9.5l5 5M21 9.5l-5 5"/>':'<path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>')+'</svg>';$('snd').setAttribute('aria-label',sv.mute?'Ligar som':'Desligar som')};$('snd').onclick=()=>{sv.mute=!sv.mute;keep();ico();wake();tom(520,.1)};
+for(const t of['gesturestart','gesturechange','dblclick','contextmenu'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});addEventListener('resize',tam);
+$('flo').innerHTML=[[34,745,'#ff6f91'],[90,770,'#fff'],[310,740,'#ffe14d'],[366,765,'#ff6f91'],[235,775,'#fff']].map(([x,y,c])=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<circle r="6" cx="0" cy="-8" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="5" fill="#ff9d2e"/></g>`).join('');
+if(window.__teste)window.__j={gera,trava,toca,comeca,ganha,passo,FORM,forma,get L(){return L},get modo(){return modo},get vid(){return vid}};
+ico();n=sv.at=Math.min(sv.at,sv.max);L=gera(n);L.m.forEach(w=>{w.t=0;w.e='';w.nas=1});hud();tam();menu();requestAnimationFrame(laco);
+}
+</script>
+</body>
+</html>

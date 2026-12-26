@@ -1031,17 +1031,22 @@
     });
     loadFavorites();
   }
-  // Jogos (26/12/2026): põe os atalhos uma única vez. A marca vai junto na nuvem,
-  // então, se você apagar um atalho, ele não volta.
-  let jogosPostos = false;
+  // Jogos (26/12/2026): põe cada leva de atalhos (campo v) uma única vez. O número da
+  // última leva vai junto na nuvem, então, se você apagar um atalho, ele não volta.
+  const LEVA_JOGOS = 2;
+  let jogosPostos = 0;
   function porJogos() {
-    if (jogosPostos) return false;
-    jogosPostos = true;
+    if (jogosPostos >= LEVA_JOGOS) return false;
+    const antes = jogosPostos;
+    jogosPostos = LEVA_JOGOS;
     const base = 'https://jcaferreira00-dev.github.io/Nexo---Meu-Hub/';
     [
-      { name: 'Cai Bicho', sub: 'Jogo de blocos com desafios e ranking', url: base + 'cai-bicho/', icon: 'extension', color: '#F97316', status: 'online' },
-      { name: 'Corre Bicho', sub: 'Corrida 3D em três pistas', url: base + 'corre-bicho/', icon: 'directions_run', color: '#0EA5E9', status: 'online' }
-    ].forEach((j) => {
+      { v: 1, name: 'Cai Bicho', sub: 'Jogo de blocos com desafios e ranking', url: base + 'cai-bicho/', icon: 'extension', color: '#F97316', status: 'online' },
+      { v: 1, name: 'Corre Bicho', sub: 'Corrida 3D em três pistas', url: base + 'corre-bicho/', icon: 'directions_run', color: '#0EA5E9', status: 'online' },
+      { v: 2, name: 'Foge Minhoca', sub: 'Tire as minhocas na ordem certa', url: base + 'foge-minhoca/', icon: 'route', color: '#65A30D', status: 'online' },
+      { v: 2, name: 'Salva Bicho', sub: 'Risque uma linha contra as abelhas', url: base + 'salva-bicho/', icon: 'draw', color: '#8B5CF6', status: 'online' }
+    ].forEach(({ v, ...j }) => {
+      if (v <= antes) return;
       const pasta = j.url.split('/').slice(-2)[0];
       if (!WS_KEYS.some((ws) => workspaces[ws].apps.some((a) => (a.url || '').includes('/' + pasta)))) workspaces.pessoal.apps.push(j);
     });
@@ -1051,7 +1056,7 @@
     if (!cloudReady || !currentUser) return;
     try {
       const doc = await window.CloudSync.buscarDaNuvem(currentUser.uid);
-      if (doc && doc.nexoHub && doc.nexoHub.workspaces) { mergeWorkspacesData(doc.nexoHub.workspaces); jogosPostos = !!doc.nexoHub.jogosPostos; lsSet(LOCAL_DATA_KEY, JSON.stringify(workspaces)); if (porJogos()) await persistData(); return; }
+      if (doc && doc.nexoHub && doc.nexoHub.workspaces) { mergeWorkspacesData(doc.nexoHub.workspaces); jogosPostos = Number(doc.nexoHub.jogosPostos) || 0; lsSet(LOCAL_DATA_KEY, JSON.stringify(workspaces)); if (porJogos()) await persistData(); return; }
       // gaveta nova ainda vazia: traz o que estava no documento antigo, se der para ler
       let antigo = null;
       try { antigo = await window.CloudSync.buscarLegado(currentUser.uid); } catch (e) { console.warn('Sem acesso ao documento antigo:', e); }
