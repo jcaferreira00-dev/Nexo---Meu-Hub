@@ -1,6 +1,6 @@
 /* Ilha: gráficos. Céu, mar, terreno, grama, árvores e pós-processamento. */
 import * as T from './three.module.min.js';
-import {TAM,N,M,CEL,sorte} from './mundo.js?v=1';
+import {TAM,N,M,CEL,sorte} from './mundo.js?v=2';
 export const v3=(x,y,z)=>new T.Vector3(x,y,z),cor=(h)=>new T.Color(h),lim=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,k)=>a+(b-a)*k;
 /* valores compartilhados por todos os materiais */
 export const U={uT:{value:0},uSol:{value:v3(0,1,0)},uSolC:{value:cor('#fff')},uZen:{value:cor('#38f')},uHor:{value:cor('#bdf')},uNeb:{value:.0016},uP:{value:v3(0,0,0)},uCob:{value:.5},uNoite:{value:0},uVento:{value:1},uMolh:{value:0},uAlt:{value:null},uNor:{value:null},uRui:{value:null},uSomb:{value:1},uLua:{value:v3(0,1,0)},uAur:{value:0},uRaio:{value:0}};
@@ -32,7 +32,7 @@ void main(){vec3 d=normalize(vD);vec3 c=ceuBase(d);float n=uNoite;
 /* estrelas e via láctea */
 if(n>.01&&d.y>-.05){vec3 q=d;float ca=cos(uT*.004),sa=sin(uT*.004);q.xz=mat2(ca,-sa,sa,ca)*q.xz;vec2 u=vec2(atan(q.z,q.x)*2.2,asin(q.y)*3.2)*26.;vec2 i=floor(u),f=fract(u)-.5;float r=h21(i);vec2 o=vec2(h21(i+7.),h21(i+13.))-.5;float s=smoothstep(.09,.0,length(f-o*.7))*step(.86,r)*(.4+.6*sin(uT*(2.+r*4.)+r*40.)*.5+.5);float via=pow(max(0.,1.-abs(dot(q,normalize(vec3(.5,.35,.8))))*2.6),2.);c+=n*(s*vec3(.9,.95,1.)*(1.+via*2.)*1.5+via*vec3(.10,.11,.2)*(texture2D(uRui,u*.018).r+.2)*1.2)*smoothstep(-.02,.2,d.y);
 /* aurora */
-if(uAur>.01){vec3 a=vec3(0.);for(int k=0;k<14;k++){float h=.9+(float(k)+fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.2)))*43758.5))*.09;vec2 p=d.xz/max(d.y+.12,.05)*h*.9;float w=texture2D(uRui,p*.035+vec2(uT*.0016,0.)).r;float w2=texture2D(uRui,p*.09-vec2(0.,uT*.003)).r;float fx=pow(1.-abs(w-.5)*3.6>0.?1.-abs(w-.5)*3.6:0.,9.)*w2;a+=mix(vec3(.05,1.,.45),vec3(.65,.15,1.),float(k)/14.)*fx*(1.-float(k)/16.);}c+=a*uAur*n*smoothstep(.02,.3,d.y)*.42;}}
+if(uAur>.01){vec3 a=vec3(0.);for(int k=0;k<14;k++){float h=.9+(float(k)+fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.2)))*43758.5))*.09;vec2 p=d.xz/max(d.y+.12,.05)*h*.9;float w=textureLod(uRui,p*.035+vec2(uT*.0016,0.),0.).r;float w2=textureLod(uRui,p*.09-vec2(0.,uT*.003),0.).r;float fx=pow(1.-abs(w-.5)*3.6>0.?1.-abs(w-.5)*3.6:0.,9.)*w2;a+=mix(vec3(.05,1.,.45),vec3(.65,.15,1.),float(k)/14.)*fx*(1.-float(k)/16.);}c+=a*uAur*n*smoothstep(.02,.3,d.y)*.42;}}
 /* sol e lua */
 float s=dot(d,uSol);c+=uSolC*smoothstep(.99955,.99985,s)*38.*smoothstep(-.06,.0,uSol.y);
 float l=dot(d,uLua);vec3 lu=cross(uLua,vec3(0.,1.,.01));float lm=smoothstep(.99915,.9993,l);float ph=smoothstep(-.018,.028,dot(d-uLua,normalize(lu)));c+=n*(lm*vec3(1.,.96,.86)*2.6*(.12+ph)*(.8+.3*texture2D(uRui,(d.xz-uLua.xz)*9.).r)+pow(max(l,0.),260.)*vec3(.25,.3,.45)*.7);

@@ -1,8 +1,8 @@
 /* Ilha Viva: laço principal, personagem, guardas, clima, câmera e telas */
 import * as T from './three.module.min.js';
-import {gera,M,sorte} from './mundo.js?v=1';
-import {U,v3,cor,lim,mix,ondaY,patch,ceu,terreno,mar,grama,floresta,Pos} from './visual.js?v=1';
-import {Solidos,constroi,barco,planador,Pos_,fauna,Som} from './vida.js?v=1';
+import {gera,M,sorte} from './mundo.js?v=2';
+import {U,v3,cor,lim,mix,ondaY,patch,ceu,terreno,mar,grama,floresta,Pos} from './visual.js?v=2';
+import {Solidos,constroi,barco,planador,Pos_,fauna,Som} from './vida.js?v=2';
 const $=q=>document.querySelector(q),PI=Math.PI,ss=(a,b,x)=>{x=lim((x-a)/(b-a),0,1);return x*x*(3-2*x)},ang=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),R=Math.random;
 const le=(k,d)=>{try{const v=localStorage.getItem('ilha_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},gr=(k,v)=>{try{localStorage.setItem('ilha_'+k,JSON.stringify(v))}catch(e){}};
 const toque=matchMedia('(pointer:coarse)').matches;if(toque)document.body.classList.add('tq');
@@ -12,14 +12,14 @@ const NQ=['Leve','Média','Alta','Máxima'],QS=[
 {passos:7,lod:[1,2,8],dl:[80,230],somb:2048,cx:44,mar:[110,90],gra:[42000,50],arv:[110,420],da:[32,100],msaa:0,raios:20,bloom:6,ao:0,aves:30,cerv:4,pont:280,chuva:1400,ref:.35,pr:1.25},
 {passos:12,lod:[1,2,4],dl:[130,320],somb:2048,cx:52,mar:[160,130],gra:[95000,66],arv:[220,800],da:[46,140],msaa:4,raios:28,bloom:6,ao:1,aves:42,cerv:5,pont:420,chuva:2400,ref:.5,pr:1.5},
 {passos:16,lod:[1,2,4],dl:[200,450],somb:4096,cx:64,mar:[220,190],gra:[190000,84],arv:[420,1500],da:[70,210],msaa:4,raios:40,bloom:7,ao:1,aves:54,cerv:6,pont:600,chuva:3600,ref:.75,pr:2}];
-const urlQ=new URLSearchParams(location.search).get('q');let iq=urlQ!==null?+urlQ:le('q',null),autoQ=iq===null;if(autoQ)iq=le('qa',toque?0:2);iq=lim(iq|0,0,3);const Q=QS[iq];
+const urlQ=new URLSearchParams(location.search).get('q');let iq=urlQ!==null?+urlQ:le('q',null),autoQ=iq===null;const placa=()=>{try{const g=document.createElement('canvas').getContext('webgl2'),e=g.getExtension('WEBGL_debug_renderer_info');return g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)}catch(e){return''}};if(autoQ)iq=le('qa',toque?0:/RTX|GTX 1[06]|RX \d|Apple M/i.test(placa())?3:/Intel|UHD|Vega|Mali|Adreno/i.test(placa())?1:2);iq=lim(iq|0,0,3);const Q=QS[iq];
 const BI=[['quati','Quati'],['gato','Gato'],['sapo','Sapo'],['lagartixa','Lagartixa'],['raposa','Raposa'],['galinha','Galinha']];let ib=lim(le('b',4)|0,0,5);
 let sem=le('sem',7);
 const carga=$('#carga'),prog=async(t,p)=>{carga.children[1].textContent=t;if(p)carga.querySelector('b').style.width=p+'%';if(!window.__teste)await new Promise(r=>setTimeout(r,20))};
 /* ---------- base ---------- */
 const rn=new T.WebGLRenderer({canvas:$('#c'),antialias:false,stencil:false,powerPreference:'high-performance'});rn.setPixelRatio(1);rn.shadowMap.enabled=true;rn.shadowMap.type=T.PCFSoftShadowMap;rn.shadowMap.autoUpdate=false;rn.setClearColor(0,0);
 const cena=new T.Scene(),cam=new T.PerspectiveCamera(60,1,.18,2600),pos=new Pos(rn,Q);
-window.THREE=T;await new Promise((ok,er)=>{const s=document.createElement('script');s.src='bichos.js?v=1';s.onload=ok;s.onerror=er;document.head.append(s)});patch(window.MAT_BICHO,{});
+window.THREE=T;await new Promise((ok,er)=>{const s=document.createElement('script');s.src='bichos.js?v=2';s.onload=ok;s.onerror=er;document.head.append(s)});patch(window.MAT_BICHO,{});
 let pp=6;const W=await gera(sem,t=>prog(t,pp=Math.min(62,pp+9)));const S=new Solidos(W);
 await prog('Acendendo o sol',68);
 const Ceu=ceu(),Ter=terreno(W,Q),Mar=mar(Q,W),Gra=grama(Q);cena.add(Ceu,Ter,Mar,Gra);

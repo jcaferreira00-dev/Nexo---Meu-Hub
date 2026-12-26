@@ -1,7 +1,7 @@
 /* Ilha: construções, animais, partículas e som */
 import * as T from './three.module.min.js';
-import {sorte} from './mundo.js?v=1';
-import {U,COMUM,patch,junta,cil,caixa,esf,cone,v3,cor,lim,mix,ondaY} from './visual.js?v=1';
+import {sorte} from './mundo.js?v=2';
+import {U,COMUM,patch,junta,cil,caixa,esf,cone,v3,cor,lim,mix,ondaY} from './visual.js?v=2';
 const PI=Math.PI;
 /* ---------- sólidos: tudo que se pisa ou escala vira altura ---------- */
 export class Solidos{constructor(W){this.W=W;this.g=new Map();this.p=new Map()}
