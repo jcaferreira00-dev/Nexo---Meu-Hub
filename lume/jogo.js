@@ -1,12 +1,12 @@
 /* Lume: jogo. Controle, câmera, magias, vigias, combate, roteiro e finais */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss} from './escultor.js?v=1';
-import {U,Filme} from './render.js?v=1';
-import {criaNim} from './nim.js?v=1';
-import {criaMagia,CORES} from './magia.js?v=1';
-import {criaForma} from './formas.js?v=1';
-import {mundo,H,cz,lw,AGUA} from './mundo.js?v=1';
-import {Som} from './som.js?v=1';
+import {v3,lim,mix,ss} from './escultor.js?v=2';
+import {U,Filme} from './render.js?v=2';
+import {criaNim} from './nim.js?v=2';
+import {criaMagia,CORES} from './magia.js?v=2';
+import {criaForma} from './formas.js?v=2';
+import {mundo,H,cz,lw,AGUA} from './mundo.js?v=2';
+import {Som} from './som.js?v=2';
 const $=q=>document.querySelector(q),PI=Math.PI,S=Math.sin,C=Math.cos,R=Math.random,ang=(a,b)=>Math.atan2(S(a-b),C(a-b));
 const le=(k,d)=>{try{const v=localStorage.getItem('lume_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},gr=(k,v)=>{try{localStorage.setItem('lume_'+k,JSON.stringify(v))}catch(e){}};
 const toque=matchMedia('(pointer:coarse)').matches;if(toque)document.body.classList.add('tq');
