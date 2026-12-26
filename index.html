@@ -1033,7 +1033,7 @@
   }
   // Jogos (26/12/2026): põe cada leva de atalhos (campo v) uma única vez. O número da
   // última leva vai junto na nuvem, então, se você apagar um atalho, ele não volta.
-  const LEVA_JOGOS = 4;
+  const LEVA_JOGOS = 5;
   let jogosPostos = 0;
   function porJogos() {
     if (jogosPostos >= LEVA_JOGOS) return false;
@@ -1047,7 +1047,8 @@
       { v: 2, name: 'Salva Bicho', sub: 'Risque uma linha contra as abelhas', url: base + 'salva-bicho/', icon: 'draw', color: '#8B5CF6', status: 'online' },
       { v: 3, name: 'Quica Bicho', sub: 'Desenhe o caminho da bolinha até a cesta', url: base + 'quica-bicho/', icon: 'sports_basketball', color: '#EC4899', status: 'online' },
       { v: 4, name: 'Defesa do Formigueiro', sub: 'Defesa de torres com chefões', url: base + 'formigueiro/', icon: 'bug_report', color: '#C2410C', status: 'online' },
-      { v: 4, name: 'Bicho nas Sombras', sub: 'Ação furtiva em 3D, seis missões', url: base + 'sombras/', icon: 'visibility_off', color: '#6D5EF0', status: 'online' }
+      { v: 4, name: 'Bicho nas Sombras', sub: 'Ação furtiva em 3D, seis missões', url: base + 'sombras/', icon: 'visibility_off', color: '#6D5EF0', status: 'online' },
+      { v: 5, name: 'Ilha Viva', sub: 'Mundo aberto em 3D: explorar, planar, navegar', url: base + 'ilha/', icon: 'landscape', color: '#2E8B6F', status: 'online' }
     ].forEach(({ v, ...j }) => {
       if (v <= antes) return;
       const pasta = j.url.split('/').slice(-2)[0];
