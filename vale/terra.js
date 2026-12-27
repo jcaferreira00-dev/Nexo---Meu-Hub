@@ -1,19 +1,19 @@
-/* Vale de Nim: o vale. Relevo, caminhos, água, céu, capim, flores, árvores e a colisão */
+/* Segunda-feira: o vale. Relevo, caminhos, água, céu, capim, flores, árvores e a colisão */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=1';
-import {patch,U,RELEVO} from './render.js?v=1';
+import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=3';
+import {patch,U,RELEVO} from './render.js?v=3';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 export const NG=257,CE=1.5,ME=192,AGUA=0;
-export const LUG={vila:[0,0],forn:[88,-34],lago:[-90,44],ilha:[-94,48],bosque:[-72,-66],campo:[34,84],serra:[8,-152],pe:[-20,-94],pier:[-52,34],casa:[-19,41],patio:[-15.4,47.6]};
+export const LUG={vila:[0,0],forn:[88,-34],lago:[-90,44],ilha:[-94,48],bosque:[-72,-66],campo:[34,84],serra:[8,-152],pe:[-20,-94],pier:[-52,34]};
 /* caminhos: polilinhas; as da serra levam a altura */
-export const VIAS=[[[6,34],[-4,36.2],[-14.2,38.4]],[[0,10],[6,34],[20,58],[34,84],[52,104]],[[8,-8],[30,-20],[52,-26],[66,-30]],[[-12,4],[-30,16],[-46,28],[-54,34]],[[-8,-12],[-14,-34],[-8,-58],[-18,-78],[-22,-94]],[[-14,-34],[-36,-46],[-58,-56],[-74,-66]]];
+export const VIAS=[[[0,10],[6,34],[20,58],[34,84],[52,104]],[[8,-8],[30,-20],[52,-26],[66,-30]],[[-12,4],[-30,16],[-46,28],[-54,34]],[[-8,-12],[-14,-34],[-8,-58],[-18,-78],[-22,-94]],[[-14,-34],[-36,-46],[-58,-56],[-74,-66]]];
 export const TRILHA=[[-22,-94,8],[-6,-102,12],[24,-104,17],[48,-108,22],[40,-119,27],[14,-119,32],[-18,-121,37],[-36,-129,42],[-22,-138,47],[2,-140,51],[8,-146,54]];
 const dSeg=(x,z,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],t=lim(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz),0,1);return[Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t),t]};
 export const dVia=(x,z)=>{let m=99;for(const v of VIAS)for(let i=0;i<v.length-1;i++)m=Math.min(m,dSeg(x,z,v[i],v[i+1])[0]);return m};
 const trilha=(x,z)=>{let m=99,y=0,sw=0;for(let i=0;i<TRILHA.length-1;i++){const a=TRILHA[i],b=TRILHA[i+1],[d,t]=dSeg(x,z,a,b),w=1/Math.pow(d+.35,3.5);sw+=w;y+=w*mix(a[2],b[2],t);m=Math.min(m,d)}return[m,y/sw]};
 const bruto=(x,z)=>{let h=5.2+fbm3(x*.011+3,1,z*.011,3)*9+fbm3(x*.045,5,z*.045,3)*1.5*ss(3,9,dVia(x,z));h=h<3?3-(3-h)*.25:h;const r=Math.hypot(x,z*.98);const q=ss(122,184,r+fbm3(x*.02,3,z*.02,3)*22);h+=q*q*(44+fbm3(x*.028,9,z*.028,4)*40);
 const dS=Math.hypot((x-6)*.80,z+158),m=ss(96,10,dS);h+=m*(34+22*m)*(1+fbm3(x*.05,2,z*.05,4)*.34*(1-m*.5));
-const fl=(c,r0,r1,y)=>{const k=ss(r1,r0,Math.hypot(x-c[0],z-c[1]));h=mix(h,y,k)};fl(LUG.vila,33,52,4);fl(LUG.forn,27,42,5.2);fl(LUG.pe,7,16,8);fl([52,104],8,18,6);fl(LUG.bosque,6,16,5.6);fl([-16.5,45],12,21,4.8);
+const fl=(c,r0,r1,y)=>{const k=ss(r1,r0,Math.hypot(x-c[0],z-c[1]));h=mix(h,y,k)};fl(LUG.vila,33,52,4);fl(LUG.forn,27,42,5.2);fl(LUG.pe,7,16,8);fl([52,104],8,18,6);fl(LUG.bosque,6,16,5.6);
 {const d=Math.hypot((x-LUG.lago[0])*.92,z-LUG.lago[1])+fbm3(x*.05,7,z*.05,2)*7;h=mix(h,1.1,ss(62,42,d));h=mix(h,-5,ss(41,25,d));const e=Math.hypot(x-LUG.ilha[0],z-LUG.ilha[1]);h=Math.max(h,e<10?1.5-(e/10)*(e/10)*2.1:-.6-(e-10)*.75)}
 {const[d,y]=trilha(x,z);h=mix(y,h,ss(2.9,7.4,d))}fl(LUG.serra,13,20,55);return h};
 const G=new Float32Array(NG*NG);export const alt=G;
@@ -41,7 +41,7 @@ export const tela=(f,w=256,h=256,fundo=[70,110,40])=>{const q=document.createEle
 export async function terra(Q,c,prog=async()=>{}){geraRelevo();const K={bal:[],props:[]},R=sorte(31),Z=K.Z=new Solidos();
 /* ---------- máscara: caminho, capim, flor, sombra da copa ---------- */
 const arvs=[],MK=new Uint8Array(NG*NG*4);
-const livre=(x,z,m=0)=>Math.hypot(x,z)>36+m&&Math.hypot(x-LUG.forn[0],z-LUG.forn[1])>29+m&&dVia(x,z)>3.4+m&&trilha(x,z)[0]>4+m&&Math.hypot(x-LUG.pe[0],z-LUG.pe[1])>15&&Math.hypot(x+16.5,z-45)>13+m*2&&Math.hypot(x-LUG.serra[0],z-LUG.serra[1])>17;K.livre=livre;
+const livre=(x,z,m=0)=>Math.hypot(x,z)>36+m&&Math.hypot(x-LUG.forn[0],z-LUG.forn[1])>29+m&&dVia(x,z)>3.4+m&&trilha(x,z)[0]>4+m&&Math.hypot(x-LUG.pe[0],z-LUG.pe[1])>15&&Math.hypot(x-LUG.serra[0],z-LUG.serra[1])>17;K.livre=livre;
 const incl=(x,z)=>Math.hypot(H(x+1,z)-H(x-1,z),H(x,z+1)-H(x,z-1))/2;
 /* árvores: 0 copa redonda, 1 ipê, 2 araucária */
 {let t=0;const poe=(n,fx,tp,sep)=>{let k=0,q=0;while(k<n&&q++<n*60){const[x,z]=fx(),y=H(x,z);if(Math.abs(x)>176||Math.abs(z)>176||y<1.5||incl(x,z)>.85||!livre(x,z,1)||arvs.some(a=>Math.hypot(a.x-x,a.z-z)<sep))continue;arvs.push({x,z,y,t:tp(x,z,y),s:.8+R()*.55,a:R()*6.28});k++}};
@@ -49,7 +49,7 @@ const b=LUG.bosque;poe(Q.arv*.34|0,()=>{const a=R()*6.28,r=Math.sqrt(R())*36;ret
 poe(Q.arv*.34|0,()=>{const a=R()*6.28,r=112+R()*60;return[C(a)*r,S(a)*r]},(x,z,y)=>y>14||z<-90?2:R()<.7?0:1,5);
 poe(Q.arv*.32|0,()=>[R()*230-115,R()*230-115],(x,z)=>{const q=R();return q<.55?0:q<.85?1:2},9)}
 /* nenhuma copa por dentro do balanço, das placas ou das casas de fora */{const L=[[-80,-70,5.4],[-90,-74,3],[-9.5,-60,3],[48,99,3],...[[38,78],[44,86],[30,90],[24,72],[46,70],[12,62],[-20,52],[-36,-30],[40,8],[-40,10],[62,58],[20,104]].map(q=>[...q,3.6]),[27,-10,5],[-28,8,5],[14,44,5],[60,-36,5],...[[36,37],[150,38],[240,37],[4,36],[265,38]].map(([g,r])=>[C(g*PI/180)*r,S(g*PI/180)*r,6])];for(let i=arvs.length-1;i>=0;i--)if(L.some(q=>Math.hypot(arvs[i].x-q[0],arvs[i].z-q[1])<q[2]))arvs.splice(i,1)}
-for(let j=0;j<NG;j++)for(let i=0;i<NG;i++){const x=i*CE-ME,z=j*CE-ME,k=(j*NG+i)*4,h=G[j*NG+i],v=dVia(x,z),[tr]=trilha(x,z),dv=Math.hypot(x,z),df=Math.hypot(x-LUG.forn[0],z-LUG.forn[1]);let p=Math.max(ss(2.9,1.5,v),ss(2.9,1.6,tr),ss(12.5,11,dv),ss(4.9,4.2,Math.hypot(x-LUG.casa[0],z-LUG.casa[1])),ss(2.2,1.2,Math.hypot((x-LUG.patio[0])*1.2,z-LUG.patio[1]+1.6)),ss(25,22,df),ss(7,5,Math.hypot(x-LUG.pe[0],z-LUG.pe[1])),ss(13,11,Math.hypot(x-LUG.serra[0],z-LUG.serra[1])));const s=incl(x,z);const g=(1-p)*ss(.9,.5,s)*ss(.7,1.7,h)*ss(46,34,h);const f=g*ss(.05,.35,fbm3(x*.03,4,z*.03,2)+.25*ss(60,20,Math.hypot(x-LUG.campo[0],z-LUG.campo[1])));MK[k]=p*255;MK[k+1]=g*255*mix(.50,1,ss(6.5,9,Math.hypot(x-LUG.patio[0],z-LUG.patio[1])));MK[k+2]=f*255;MK[k+3]=255}
+for(let j=0;j<NG;j++)for(let i=0;i<NG;i++){const x=i*CE-ME,z=j*CE-ME,k=(j*NG+i)*4,h=G[j*NG+i],v=dVia(x,z),[tr]=trilha(x,z),dv=Math.hypot(x,z),df=Math.hypot(x-LUG.forn[0],z-LUG.forn[1]);let p=Math.max(ss(2.9,1.5,v),ss(2.9,1.6,tr),ss(12.5,11,dv),ss(25,22,df),ss(7,5,Math.hypot(x-LUG.pe[0],z-LUG.pe[1])),ss(13,11,Math.hypot(x-LUG.serra[0],z-LUG.serra[1])));const s=incl(x,z);const g=(1-p)*ss(.9,.5,s)*ss(.7,1.7,h)*ss(46,34,h);const f=g*ss(.05,.35,fbm3(x*.03,4,z*.03,2)+.25*ss(60,20,Math.hypot(x-LUG.campo[0],z-LUG.campo[1])));MK[k]=p*255;MK[k+1]=g*255;MK[k+2]=f*255;MK[k+3]=255}
 for(const a of arvs){const r=(a.t===2?3.4:3.8)*a.s;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const X=Math.round((a.x+ME)/CE)+i,Y=Math.round((a.z+ME)/CE)+j;if(X<0||Y<0||X>=NG||Y>=NG)continue;const d=Math.hypot(X*CE-ME-a.x,Y*CE-ME-a.z),k=(Y*NG+X)*4+3;MK[k]*=mix(.52,1,ss(r*.35,r*1.25,d))}}
 K.som_=(x,z,r,f=.55)=>{const n=Math.ceil(r*1.4/CE);for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const X=Math.round((x+ME)/CE)+i,Y=Math.round((z+ME)/CE)+j;if(X<0||Y<0||X>=NG||Y>=NG)continue;const d=Math.hypot(X*CE-ME-x,Y*CE-ME-z),k=(Y*NG+X)*4;MK[k+3]*=mix(f,1,ss(r*.5,r*1.35,d));if(d<r)MK[k+1]*=ss(r*.75,r,d)}mk.needsUpdate=true};
 const mk=new T.DataTexture(MK,NG,NG,T.RGBAFormat);mk.magFilter=mk.minFilter=T.LinearFilter;mk.needsUpdate=true;U.uMas.value=mk;K.mk=MK;
