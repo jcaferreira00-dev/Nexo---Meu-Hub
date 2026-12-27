@@ -1,6 +1,6 @@
 /* Nim: Lado de Fora. Os quatorze casos */
 import * as T from './three.module.min.js';
-import {H,LUG} from './terra.js?v=10';
+import {H,LUG} from './terra.js?v=11';
 const S_=Math.sin,C_=Math.cos,R=Math.random,PI=Math.PI;
 export function casos(A,X){const{J,P,G,V,W,Z,OE,Cm,INT,FALA,ALV,giro,som,Mg,cena,toque,esco,conversa,nota,cartao,bark,salva,poe,tiraG,vai,plano,camLivre,fade,espera,nimVai,leva,cron,empurra,v3,lim,mix,ss,poeira,escolhe}=A,{M,f,I,IC,tiraI,setT,LR,qt,at,porta,casa,bilhete,OP,chk,S,MQ,CI,SL,Zs,zC,LUZ,sala,fora,pista,temP,mostra,quadro,pensa,segue,rua,vila,cidade,alvo,dica,tecla,onda,fecha,titulo,passa,passaPorta,pegadas,moM,PISTA,poeBola,bo,limpa,cxM}=X;
 const Y=4.06,cam=(p,a,fv=44,o)=>plano(p,a,fv,o),perto=(id,d=2.6,l=1.2,h=1.3,fv=42)=>{const g=G[id],F=[C_(g.yaw),-S_(g.yaw)];cam(...camLivre([g.x+F[0]*d-F[1]*l,g.y+h,g.z+F[1]*d+F[0]*l],[g.x,g.y+g.alt*.72,g.z],[g.x,g.y+g.alt*.7,g.z]),fv)};

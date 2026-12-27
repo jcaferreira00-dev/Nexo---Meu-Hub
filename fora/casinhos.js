@@ -1,10 +1,10 @@
 /* Nim: Lado de Fora. Os casos pequenos. Nenhum trava a história. Quem é ajudado aparece no leilão */
 import * as T from './three.module.min.js';
-import {PES} from './textos.js?v=10';
+import {PES} from './textos.js?v=11';
 const PI=Math.PI,C_=Math.cos,S_=Math.sin,R=Math.random;
 export function casinhos(A,X){const{J,P,G,V,H,Z,INT,FALA,som,Mg,cena,esco,nota,poe,plano,camLivre,espera,leva,conversa,v3,hal,bark,giro,vai}=A,{f,I,IC,tiraI,setT,S,CI,bilhete}=X,Y=4.06;
 const az=()=>S().az||(S().az={}),ACH=[];
-const item=(x,z,cor,rot,fn)=>{const h=Z.chao(x,z,H(x,z)+1.5)[0],m=new T.Mesh(new T.OctahedronGeometry(.22,0),new T.MeshLambertMaterial({color:cor})),a=hal('#7cc8ff',1.7);m.add(a);m.position.set(x,h+.55,z);m.castShadow=true;cena.add(m);ACH.push(m);const i=I(x,z,1.7,rot,()=>{tiraI(i);cena.remove(m);som.pega();Mg.solta2(v3(x,h+.6,z),16,'#bfe8ff',2);fn()});i.marca=[x,z,h+1.6];return i};
+const item=(x,z,cor,rot,fn)=>{const h=Z.chao(x,z,Math.max(H(x,z),1.2)+1.5)[0],m=new T.Mesh(new T.OctahedronGeometry(.22,0),new T.MeshLambertMaterial({color:cor})),a=hal('#7cc8ff',1.7);m.add(a);m.position.set(x,h+.55,z);m.castShadow=true;cena.add(m);ACH.push(m);const i=I(x,z,1.7,rot,()=>{tiraI(i);cena.remove(m);som.pega();Mg.solta2(v3(x,h+.6,z),16,'#bfe8ff',2);fn()});i.marca=[x,z,h+1.6];return i};
 const pronto=async(id,t)=>{az()[id]=9;som.sino(.35);await f('o '+t);A.salva();nota(`Casos pequenos: ${feitos()} de ${L.length}`,null,3)};
 const GD={roleta:'a última ficha do Ramiro',sopa:'uma concha da Dona Jurema',mil:'uma foto da Vivi sem filtro',quebra:'a peça que só servia para quebrar',aceito:'a cadeira do Doutor Vasco, de volta',luz:'a pergunta que o Bento não respondeu',senha:'a senha 412',mar:'um pote de mar, do Seu Quirino',irma:'meio pão, da Sol'};
 const L=[
