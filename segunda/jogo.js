@@ -1,21 +1,21 @@
 /* Segunda-feira: núcleo. Controle, câmera, conversas, caderno, mapa, magia, quem apagou, vigias e o laço */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss} from './escultor.js?v=9';
-import {U,Filme} from './render.js?v=9';
-import {criaNim} from './nim.js?v=9';
-import {criaMagia,CORES} from './magia.js?v=9';
-import {criaForma} from './formas.js?v=9';
-import {terra,H,LUG,VIAS,TRILHA,AGUA,ME,NG,alt} from './terra.js?v=9';
-import {vila,giro,halo} from './vila.js?v=9';
-import {fontes} from './placas.js?v=9';
-import {Gente,geoGente} from './gente.js?v=9';
-import {criaClima} from './clima.js?v=9';
-import {Som} from './som.js?v=9';
-import {roteiro,PES} from './roteiro.js?v=9';
+import {v3,lim,mix,ss} from './escultor.js?v=10';
+import {U,Filme} from './render.js?v=10';
+import {criaNim} from './nim.js?v=10';
+import {criaMagia,CORES} from './magia.js?v=10';
+import {criaForma} from './formas.js?v=10';
+import {terra,H,LUG,VIAS,TRILHA,AGUA,ME,NG,alt} from './terra.js?v=10';
+import {vila,giro,halo} from './vila.js?v=10';
+import {fontes} from './placas.js?v=10';
+import {Gente,geoGente} from './gente.js?v=10';
+import {criaClima} from './clima.js?v=10';
+import {Som} from './som.js?v=10';
+import {roteiro,PES} from './roteiro.js?v=10';
 const $=q=>document.querySelector(q),PI=Math.PI,S=Math.sin,C=Math.cos,R=Math.random,ang=(a,b)=>Math.atan2(S(a-b),C(a-b));
 const le=(k,d)=>{try{const v=localStorage.getItem('seg_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},gr=(k,v)=>{try{localStorage.setItem('seg_'+k,JSON.stringify(v))}catch(e){}};
 const toque=matchMedia('(pointer:coarse)').matches;if(toque)document.body.classList.add('tq');
-let TW=innerWidth,rot=false,VL=innerWidth,VA=innerHeight;const soApp=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;const raiz=document.documentElement,ios='standalone'in navigator||!!window.__ios,lv=document.createElement('i');lv.style.cssText='position:absolute;left:0;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';if(ios)raiz.appendChild(lv);let cenL=innerWidth,cenA=innerHeight,faixa=false;/* VL x VA: janela, onde ficam os botões. cenL x cenA: cenário, que passa da janela quando o iPhone guarda uma faixa da tela */const ajusta=()=>{const w=innerWidth,h=innerHeight;let H=h;if(toque&&ios){if(soApp){const a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),e=(h>w?b:a)-h;if(e>0&&e<130)H=h+e}else{const e=lv.offsetHeight-h;if(e>0&&e<200)H=h+e}}const r=toque&&h>w,b=document.body,x=r?H-h:0,y=r?0:H-h;rot=r;faixa=soApp&&!r&&y>20;VL=r?h:w;VA=r?w:h;cenL=VL+x;cenA=VA+y;b.classList.toggle('rot',r);b.classList.toggle('bx',VA<470);TW=w;raiz.classList.toggle('mais',H>h);raiz.style.height=H>h?H+'px':'';b.style.width=r||H>h?VL+'px':'';b.style.height=r||H>h?VA+'px':'';b.style.left=r?w+'px':'';b.style.right=b.style.bottom=r?'auto':'';b.style.setProperty('--fx',x+'px');b.style.setProperty('--fy',y+'px');if(H>h&&(scrollX||scrollY))scrollTo(0,0);$('#gira').classList.toggle('off',!faixa)};ajusta();const px=t=>rot?t.clientY:t.clientX,py=t=>rot?TW-t.clientX:t.clientY;
+let TW=innerWidth,rot=false,VL=innerWidth,VA=innerHeight;const soApp=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;const raiz=document.documentElement,ios='standalone'in navigator||!!window.__ios,lv=document.createElement('i');lv.style.cssText='position:absolute;left:0;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';if(ios)raiz.appendChild(lv);let cenL=innerWidth,cenA=innerHeight,faixa=false;/* VL x VA: janela, onde ficam os botões. cenL x cenA: cenário, que passa da janela quando o iPhone guarda uma faixa da tela *//* No iPhone a página nunca fica presa (position:fixed) e tem sempre a altura da tela: é isso que faz o iOS entregar a tela inteira. Não volta atrás depois de ligado: se voltar, a borda pisca. */const solto=ios&&toque;let etapa=0,curta=0;const ajusta=()=>{const w=innerWidth,h=innerHeight,r=toque&&h>w,b=document.body;let H=h;if(solto){const e=(soApp?(r?Math.max:Math.min)(screen.width,screen.height):lv.offsetHeight)-h;if(e>0&&e<(soApp?130:200))H=h+e;const ag=performance.now();if(!(soApp&&H-h>20))curta=0;else if(!curta)curta=ag;else if(!etapa&&ag-curta>600)etapa=1;faixa=!!curta&&!r&&etapa===1&&ag-curta>2200;raiz.classList.add('mais');raiz.style.height=H+(etapa?64:0)+'px';if(scrollX||scrollY)scrollTo(0,0)}const x=r?H-h:0,y=r?0:H-h;rot=r;VL=r?h:w;VA=r?w:h;cenL=VL+x;cenA=VA+y;b.classList.toggle('rot',r);b.classList.toggle('bx',VA<470);b.classList.toggle('cur',H>h);TW=w;b.style.width=r||solto?VL+'px':'';b.style.height=r||solto?VA+'px':'';b.style.left=r?w+'px':'';b.style.right=b.style.bottom=r?'auto':'';b.style.setProperty('--fx',x+'px');b.style.setProperty('--fy',y+'px');$('#gira').classList.toggle('off',!faixa)};ajusta();const px=t=>rot?t.clientY:t.clientX,py=t=>rot?TW-t.clientX:t.clientY;
 const NQ=['Leve','Média','Alta','Máxima'],QS=[
 {arv:110,car:5,nuv:.60,nnu:9,ped:.22,npe:46,casa:.30,cap:2400,capL:32,lam:5,flo:320,som:1024,somA:22,msaa:0,gen:.052,pg:3,pelo:4,nim:.0155,pr:1,npv:5},
 {arv:165,car:6,nuv:.48,nnu:13,ped:.16,npe:60,casa:.25,cap:5200,capL:38,lam:6,flo:700,som:2048,somA:26,msaa:0,gen:.044,pg:4,pelo:6,nim:.0125,pr:1.1,npv:6},
@@ -270,7 +270,7 @@ if(m==='jogo'){if(J.tur)passaTurno(dt);else if(J.emp){passaEmp(dt);sozinho(dt)}e
 for(const k in A_)A_[k]=0;rot_.passo(dt);moradores(dt);apagados(dt);vigias(dt);corpo(dt);coisas(dt);camera(dt);clima(dt);hud(dt);
 som.passa({vento:J.ven*.35+(P.plana?.7:0)+(P.y>30?.35:0),agua:J.dentro?0:lim(1-(Math.hypot(P.x+90,P.z-44)-30)/30,0,1),maquina:J.dentro&&!J.vig?.8:J.dentro?.2:lim(1-(Math.hypot(P.x-96,P.z+37)-14)/34,0,1)*(J.fumaca===0?0:.6),fogo:J.dentro&&!J.vig?.4:0,noite:U.uNoite.value,dentro:J.dentro,clima:J.clima})}
 /* ---------- desenho ---------- */
-let esc=1;const tam=()=>{ajusta();const b={width:cv.clientWidth,height:cv.clientHeight},pr=Math.min(devicePixelRatio||1,Q.pr)*esc,w=Math.max(64,b.width*pr|0),h=Math.max(64,b.height*pr|0);if(cv.width!==w||cv.height!==h)rn.setSize(w,h,false);cam.aspect=w/h;fi.tam(w,h);Mg.pontos.material.uniforms.h.value=h*1.1};{let an=faixa;const g=()=>{tam();if(faixa&&!an&&J.modo==='jogo')nota('Para usar a tela toda, ponha o iPhone em pé e deite de novo',null,5);an=faixa},f=()=>{tam();setTimeout(tam,250);setTimeout(g,900)};for(const e of['resize','orientationchange','pageshow'])addEventListener(e,f);document.addEventListener('visibilitychange',()=>document.hidden||f());addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)})}
+let esc=1;const tam=()=>{ajusta();const b={width:cv.clientWidth,height:cv.clientHeight},pr=Math.min(devicePixelRatio||1,Q.pr)*esc,w=Math.max(64,b.width*pr|0),h=Math.max(64,b.height*pr|0);if(cv.width!==w||cv.height!==h)rn.setSize(w,h,false);cam.aspect=w/h;fi.tam(w,h);Mg.pontos.material.uniforms.h.value=h*1.1};{let an=faixa;const g=()=>{tam();if(faixa&&!an&&J.modo==='jogo')nota('Para usar a tela toda, ponha o iPhone em pé e deite de novo',null,5);an=faixa},f=()=>{tam();for(const t of[250,900])setTimeout(tam,t);setTimeout(g,3200)};setTimeout(tam,900);setTimeout(g,3200);for(const e of['resize','orientationchange','pageshow'])addEventListener(e,f);document.addEventListener('visibilitychange',()=>document.hidden||f());addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)})}
 /* dentro da Fornalha, o vale inteiro fica apagado (e vice-versa) */
 const FORA=[...W.ter,W.capim,W.flor,W.agua,W.ceu,...W.nuv,V.malha,V.fmalha,V.cmalha];cena.traverse(o=>{if(o.isInstancedMesh&&o!==lzM&&o.parent===cena&&!FORA.includes(o))FORA.push(o)});let foi=null;
 /* o que sobrar em volta do jogo (barra do Safari, cantos do iPhone) acompanha a imagem: lê a coluna da borda sem travar a placa de vídeo */
