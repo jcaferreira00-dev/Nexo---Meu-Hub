@@ -1,6 +1,6 @@
 /* Segunda-feira: a história. (Se você é o João: pare aqui e vá jogar.) */
 import * as T from '../lume/three.module.min.js';
-import {favores,IGUAL,APOIO} from './favores.js?v=4';
+import {favores,IGUAL,APOIO} from './favores.js?v=5';
 const S_=Math.sin,C_=Math.cos,R=Math.random;
 const NOMES=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado','Segunda-feira'];
 const COR=[['VERDE','#2f9a55'],['AZUL','#2b5fe0'],['AMARELO','#f2b410'],['ROXO','#8436c8']],MODA=[0,1,1,2,2,3,3,3];
@@ -241,7 +241,7 @@ if(W.bal.some(b=>Math.hypot(b.m.position.x-P.x,b.m.position.z-P.z)<4))dica('flor
 if(!J.dentro&&Math.hypot(P.x-A.LUG.lago[0],P.z-A.LUG.lago[1])<46&&y<1.4)dica('gelo','Magia azul na água vira gelo para pisar');
 /* escolta do Quirino */if(J.esc){const g=G.quirino,e=J.esc,D=Math.hypot(g.x-P.x,g.z-P.z),L=Math.hypot(g.x-V.pier.x,g.z-V.pier.z);e.t+=dt;if(D>9&&!(e.av>0)){e.av=9;bark('quirino','Pode ir. Eu tava só respirando.')}e.av=(e.av||0)-dt;const l=[[44,'Eu passava aqui todo dia. De cabeça baixa. As pedras eu conheço bem.'],[32,'Aquela árvore fui eu que plantei. Achei que ia ver crescer.'],[21,'Sabe o que eu vou fazer quando chegar?'],[15,'…Não pensei. Nunca precisei pensar até aqui.']];const c=casa('quirino');if(e.i<4&&L<l[e.i][0]&&D<9){bark('quirino',l[e.i][1],5);e.i++}if(L<4.2&&D<8){J.esc=null;g.segue=0;chegouLago()}}
 /* a fila da segunda some para dentro */
-if(s.d===3){if(s.p===2){const d=Math.hypot(P.x+62,P.z+59);if(d<17&&!J.apI){J.apI=1;const c=CZ.find(c=>c.on);if(c)bark(c.g,'Tenho que entregar… tenho que…',4);dica('ap','Magia vermelha acende. A azul segura. Esquivar também vale',6)}if(CZ.filter(c=>c.on&&c.e!=='volta').length&&s.ch<1)dica('ch2','Sem chama? As luzinhas do mato devolvem',5)}
+if(s.d===3){if(s.p===2){const d=Math.hypot(P.x+62,P.z+59);if(d<17&&!J.apI){J.apI=1;const c=CZ.find(c=>c.on);if(c)bark(c.g,'Tenho que entregar… tenho que…',4);dica('ap','Magia vermelha acende. A azul segura. Esquivar também vale',6)}if(CZ.filter(c=>c.on&&c.e!=='volta').length&&s.ch<1)dica('ch2','Sem fogo nem gelo? As luzinhas do mato devolvem',5)}
 if(s.p===4){const c=casa('marta');if(Math.hypot(P.x-c.px,P.z-c.pz)<5)emCasa()}}
 if(s.d===6&&s.p===1){/* a subida: a tarde cai junto */const k=ss(10,52,P.y);J.hA=mix(14,18.4,k);J.hv=.5;J.nub=mix(.25,.05,k);if(P.y>24&&!s.fl.v24){s.fl.v24=1;fala1('Daqui não dá para saber que dia é.')}if(P.y>40&&!s.fl.v40){s.fl.v40=1;fala1('Ele fez isso todo dia.')}
 /* cacos caindo na trilha */J.pred-=dt;if(P.y>13&&P.y<51&&J.pred<=0){J.pred=1.7+R()*1.5;const q=pcs.find(q=>q.t<0);if(q){q.t=0;const a=R()*6.28,r=R()*2.2;q.x=P.x+P.vx*.8+C_(a)*r;q.z=P.z+P.vz*.8+S_(a)*r;q.y=Z.chao(q.x,q.z,P.y+3)[0]}}if(Math.hypot(P.x-TOPO.x,P.z-TOPO.z)<15&&P.y>52)encontro()}

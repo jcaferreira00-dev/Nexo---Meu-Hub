@@ -1,7 +1,7 @@
 /* Segunda-feira: a hora do dia pinta tudo */
 import * as T from '../lume/three.module.min.js';
-import {v3,lim,mix,ss} from './escultor.js?v=4';
-import {U} from './render.js?v=4';
+import {v3,lim,mix,ss} from './escultor.js?v=5';
+import {U} from './render.js?v=5';
 const K=[/* altura do sol, horizonte, lado do sol, luz, força, céu ambiente, chão ambiente, força amb, exposição, névoa, noite */
 [-.30,[.030,.055,.125],[.040,.065,.14],[.42,.58,1],.85,[.15,.24,.50],[.05,.07,.12],1.25,1.30,.0046,1],
 [-.10,[.16,.13,.24],[.62,.24,.20],[.50,.50,.90],.45,[.28,.27,.50],[.12,.10,.14],1.25,1.22,.0038,.72],
