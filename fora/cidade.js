@@ -1,9 +1,9 @@
 /* Lado de Fora: a cidade. Ruas retas, placas demais, um prédio com três portas e um mar no fim */
 import * as T from './three.module.min.js';
-import {v3,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3} from './escultor.js?v=11';
-import {patch,U} from './render.js?v=11';
-import {H,LUG} from './terra.js?v=11';
-import {Obra,box,cil,esf,tor,giro,halo} from './vila.js?v=11';
+import {v3,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3} from './escultor.js?v=12';
+import {patch,U} from './render.js?v=12';
+import {H,LUG} from './terra.js?v=12';
+import {Obra,box,cil,esf,tor,giro,halo} from './vila.js?v=12';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 export const Zs={templo:2000,setor:2100,stand:2200,lia:2300,cofre:2400,sala3:2500};
 /* bloco de cantos macios, com a base no chão */
@@ -42,7 +42,7 @@ CI.palco=[49.5,155.2];o.em(49.5,Y,155.2,0).p(bl(5.5,.7,7,.3),'#8a5f3c').p(box(.1
 /* o lado: Doutor Prazo */const w=P.w/2;o.em(P.x,Y,P.z,P.g).p(box(4.8,2.5,.16),'#23405c',[1,1.45,w+.02]).p(box(3.9,1.7,.10),'#bfe0ea',[1,1.65,w+.09],1,[0,0,0],1).p(box(1.2,2.3,.2),'#5a4636',[-2.8,1.15,w+.03]);{const[x,z]=P.f(-.4,w+.24),m=placa(c,{f:['#2f6ea8','#173f68'],b:'#ffe27a',ls:[['DOUTOR PRAZO',.44,'#fff6e2',{ct:'#0f2a48'}],['dinheiro na hora. a hora, a gente cobra.',.17,'#ffe27a',{txt:1}]]},6.2,.98,{e:80});m.position.set(x,Y+3.4,z);m.rotation.y=P.g;CI.prazo=P.f(1,w+1.7)}
 /* os fundos: Domo Premium */{o.em(P.x,Y,P.z,P.g).p(box(.14,2.9,7.4),'#bff0f4',[-a-.02,1.6,0],1,[0,0,0],1.2).p(box(.22,2.6,1.5),'#ffffff',[-a-.05,1.3,2.6]).p(new T.SphereGeometry(1.5,24,12,0,PI*2,0,PI/2),'#9fe6ee',[-a-1.2,3.3,-1.2],[1,.9,1]).p(cil(1.6,1.6,.16,26),'#ffffff',[-a-1.2,3.25,-1.2]);const[x,z]=P.f(-a-.26,1.4),m=placa(c,{f:['#5fd0dc','#2a8a9c'],b:'#ffffff',bl:'#1a5a68',pf:0,ls:[['DOMO PREMIUM',.46,'#ffffff',{ct:'#14505c'}],['o sol na hora certa',.22,'#eafcff',{txt:1}]]},4.6,1.0,{e:80});m.position.set(x,Y+3.9,z);m.rotation.y=P.g-PI/2;CI.fundos=P.f(-a-1.7,2.6)}}
 /* sopa da Jurema, na calçada ao lado do templo */
-{const x=68,z=156.4;CI.sopa=[x,z];o.em(x,Y,z,PI).p(box(.9,.85,2.4),'#8a5f3c',[0,.42,0]).p(cil(.55,.46,.75,20),'#4a4e54',[0,1.2,-.3]).p(tor(.55,.05,8,24),'#6a6f74',[0,1.56,-.3],1,[PI/2,0,0]).p(cil(.49,.49,.03,20),'#e0913a',[0,1.5,-.3]);for(let k=0;k<4;k++)o.p(cil(.13,.09,.12,12),'#fff4e4',[.1,.91,.45+k*.05],1);Z.cx(x,z,.5,1.25,3,Y+.9);CI.faixa=pl(x-.9,Y+2.6,z,PI,{f:['#fff6d8','#ffe08a'],b:'#c8902a',ls:[['SOPA DA LUZ PLENA',.26,'#8a5a1a'],['oferecimento: Irmão Áureo',.17,'#a8741a',{txt:1}]]},3.0,.72);o.p(cil(.04,.05,2.6,6),'#8a5a38',[.7,1.3,-1.4]).p(cil(.04,.05,2.6,6),'#8a5a38',[.7,1.3,1.4])}
+{const x=68,z=156.4;CI.sopa=[x,z];o.em(x,Y,z,PI).p(box(.9,.85,2.4),'#8a5f3c',[0,.42,0]).p(cil(.55,.46,.75,20),'#4a4e54',[0,1.2,-.3]).p(tor(.55,.05,8,24),'#6a6f74',[0,1.56,-.3],1,[PI/2,0,0]).p(cil(.49,.49,.03,20),'#e0913a',[0,1.5,-.3]);for(let k=0;k<4;k++)o.p(cil(.13,.09,.12,12),'#fff4e4',[.1,.91,.45+k*.05],1);Z.cx(x,z,.5,1.25,3,Y+.9);Z.cil(x,z+.3,.60,3,Y+1.7,{passa:1});Z.cx(x-.9,z,.12,1.55,Y+2.1,Y+3.1,0,{passa:1});CI.faixa=pl(x-.9,Y+2.6,z,PI,{f:['#fff6d8','#ffe08a'],b:'#c8902a',ls:[['SOPA DA LUZ PLENA',.26,'#8a5a1a'],['oferecimento: Irmão Áureo',.17,'#a8741a',{txt:1}]]},3.0,.72);o.p(cil(.04,.05,2.6,6),'#8a5a38',[.7,1.3,-1.4]).p(cil(.04,.05,2.6,6),'#8a5a38',[.7,1.3,1.4])}
 /* postes e fios */
 {const po=(x,z)=>{o.em(x,Y,z).p(cil(.07,.11,4.6,8),'#4a4e54',[0,2.3,0]).p(cil(.05,.05,1.3,6),'#4a4e54',[.5,4.55,0],1,[0,0,PI/2-.15]).p(bl(.7,.14,.28,.1,.04),'#4a4e54',[1.1,4.6,0]).p(box(.5,.05,.2),'#fff0c0',[1.1,4.57,0],1,[0,0,0],1.4);Z.cil(x,z,.14,3,Y+4.6,{fino:1});V.post.push({x:x+1.1,y:Y+4.5,z})};for(const z of[98,112,137,150])po(54.2,z);for(const x of[72,86])po(x,134.2);po(40,121.8);po(30,134.4);
 const tq=[[25,90,8.2],[25,122.9,8.2],[55.2,122.9,8.6],[95,122.9,8.4],[55.2,133.2,8.6],[55.2,160,8.4]];for(const[x,z,h]of tq){o.em(x,3.9,z).p(cil(.12,.17,h,8),'#6e5a48',[0,h/2,0]).p(box(.12,.12,2.2),'#6e5a48',[0,h-.5,0]).p(cil(.24,.24,.7,10),'#8d9498',[.3,h-1.4,0]);Z.cil(x,z,.2,3,12,{fino:1})}const fio=(a,b)=>{for(const s of[-.8,0,.8]){const p=[];for(let k=0;k<=10;k++){const u=k/10;p.push(v3(mix(a[0],b[0],u),3.9+mix(a[2],b[2],u)-.4-S(u*PI)*1.1,mix(a[1],b[1],u)+s))}o.em(0,0,0).p(tubo(p,Array(11).fill(.022),4),'#26262a')}};fio(tq[0],tq[1]);fio(tq[1],tq[2]);fio(tq[2],tq[3]);fio(tq[2],tq[4]);fio(tq[4],tq[5])}

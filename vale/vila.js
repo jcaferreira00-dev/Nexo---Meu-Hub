@@ -1,10 +1,10 @@
 /* Segunda-feira: o que foi construído. Vila, Fornalha, lago, serra e os interiores */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=10';
-import {patch,U,RELEVO} from './render.js?v=10';
-import {H,LUG,TRILHA,AGUA} from './terra.js?v=10';
-import {placa} from './placas.js?v=10';
-import {lugares} from './lugares.js?v=10';
+import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=11';
+import {patch,U,RELEVO} from './render.js?v=11';
+import {H,LUG,TRILHA,AGUA} from './terra.js?v=11';
+import {placa} from './placas.js?v=11';
+import {lugares} from './lugares.js?v=11';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 export const giro=(dx,dz)=>Math.atan2(-dz,dx);
 const M4=new T.Matrix4(),Q4=new T.Quaternion(),E4=new T.Euler();
@@ -134,5 +134,6 @@ const pd=placa(c,{f:['#5a3a4a','#33202c'],b:'#e9b44c',bl:'#a87a28',fio:'#c8963a'
 par(41.7,1002.4,.3,1.6,6,'#5e4a5a','#3f3344');par(41.7,1007.6,.3,1.6,6,'#5e4a5a','#3f3344');piso(42,70,995,1015,'#8a8478','#7a7468');par(42.0,997.6,.3,3.2,6,'#8a9a94','#4a5a58');par(42.0,1012.2,.3,3.2,6,'#8a9a94','#4a5a58');par(70.3,1005,.3,10.3,6,'#8a9a94','#4a5a58');par(56,994.7,14.4,.3,6,'#8a9a94','#4a5a58');par(56,1015.3,14.4,.3,6,'#8a9a94','#4a5a58');
 for(let i=0;i<4;i++)for(const s of[-1,1]){const x=47+i*5.4,z=1005+s*5.4;o.em(x,0,z).p(box(1.1,4.2,5.6),'#a88a62',[0,2.1,0]);for(let a=0;a<5;a++)for(let b=0;b<7;b++)for(const l of[-1,1])o.p(box(.06,.66,.70),(a*7+b+i)%5?'#c4a676':'#b89462',[l*.56,.46+a*.80,(b-3)*.78]).p(box(.05,.06,.16),'#4a3a2a',[l*.61,.42+a*.80,(b-3)*.78]);Z.cx(x,z,.6,2.8,-1,4.2)}
 o.em(66.5,0,1005).p(box(1.2,.10,2.4),'#8a5f3c',[0,.95,0]).p(box(1.0,.9,.12),'#6e4a2e',[0,.45,1]).p(box(1.0,.9,.12),'#6e4a2e',[0,.45,-1]).p(cil(.16,.20,.08,12),'#46505a',[.2,1.04,.8]).p(cil(.02,.02,.5,6),'#46505a',[.2,1.3,.8]).p(new T.ConeGeometry(.24,.24,14,1,true),'#3f8a6a',[.2,1.6,.8]).p(avesso(new T.ConeGeometry(.235,.235,14,1,true)),'#dcefe2',[.2,1.598,.8]).p(esf(.08,8,6),'#ffd58a',[.2,1.5,.8],1,[0,0,0],2).p(box(.5,.05,.7),'#f6ecd6',[-.1,1.02,-.2],1,[0,.2,0]);Z.cx(66.5,1005,.6,1.2,-1,1);D.ficha=[65,1005];
+/* as duas vagas da madrugada: o armário do Oto e o da vó */for(const[z,q]of[[1002.2,1],[1003.6,0]]){o.em(69.55,0,z).p(box(.8,2.3,1.24),q?'#7f8f8a':'#6f9a94',[0,1.15,0]).p(box(.05,2.0,1.04),q?'#94a39d':'#86b3ab',[-.41,1.16,0]).p(esf(.05),'#e9b44c',[-.47,1.05,.40]);for(let k=0;k<3;k++)o.p(box(.03,.03,.5),'#46505a',[-.44,.42+k*.09,0]);if(q){for(let k=0;k<5;k++)o.p(esf(.055),'#ff8ab8',[-.455,1.34+S(k*1.257)*.075,C(k*1.257)*.075],[.4,1,1]);o.p(esf(.045),'#ffd23f',[-.47,1.34,0],[.6,1,1])}const pl_=placa(c,{f:['#fff6e0','#f0e0bc'],b:'#8a6a3a',bl:'#6a4a24',ls:[[q?'DORA':'OTO',.185,'#5a3a1a'],[q?'vaga 1 de 2':'vaga 2 de 2',.075,'#8a5a2a',{txt:1}]]},.74,.36,{br:'.3'});pl_.position.set(69.10,1.78,z);pl_.rotation.y=-PI/2}Z.cx(69.55,1002.9,.42,1.35,-1,2.3);
 /* forro */o.em(0,8.05,Y).p(box(41,.1,23),'#4a4038').p(box(41,.3,.5),'#6e4a2e',[0,-.2,-5]).p(box(41,.3,.5),'#6e4a2e',[0,-.2,5]);o.em(31,6.05,1005).p(box(22,.1,9.4),'#2f2638');o.em(56,6.05,1005).p(box(29,.1,21.4),'#3a423f');o.em(25,-.12,1005).p(box(95,.1,24),'#4a4038');D.luzArq=v3(66.6,2.2,1005.6);D.luzEsc=v3(35.5,3.4,1005);D.malha=o.malha(c,M.arq,false);
 /* lamparinas que passam pela esteira */const lg=new Obra().em(0,0,0).p(cil(.17,.20,.10,10),'#8a5a3a',[0,.05,0]).p(cil(.17,.17,.08,10),'#8a5a3a',[0,.50,0]).p(tor(.10,.02,6,12),'#8a5a3a',[0,.60,0]);for(let k=0;k<4;k++)lg.p(box(.025,.4,.025),'#8a5a3a',[C(k*1.571)*.15,.28,S(k*1.571)*.15]);D.lamp=[...Array(10)].map(()=>{const g=new T.Group(),a=lg.malha(g,M.arq,false),v=new T.Mesh(esf(.13,10,8),new T.MeshBasicMaterial({color:'#2a3438'}));v.position.y=.28;v.scale.y=1.25;g.add(v);g.visible=false;c.add(g);return{g,v,x:0,ok:0}})}

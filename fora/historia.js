@@ -1,11 +1,11 @@
 /* Nim: Lado de Fora. A história inteira. (João: pare aqui e vá jogar.) */
 import * as T from './three.module.min.js';
-import {maquinas} from './maquinas.js?v=11';
-import {casinhos} from './casinhos.js?v=11';
-import {casos} from './casos.js?v=11';
-import {Z0} from './lugares.js?v=11';
-import {Zs} from './cidade.js?v=11';
-import {PES,PADR,PISTA,CAPS} from './textos.js?v=11';
+import {maquinas} from './maquinas.js?v=12';
+import {casinhos} from './casinhos.js?v=12';
+import {casos} from './casos.js?v=12';
+import {Z0} from './lugares.js?v=12';
+import {Zs} from './cidade.js?v=12';
+import {PES,PADR,PISTA,CAPS} from './textos.js?v=12';
 export {PES};
 const S_=Math.sin,C_=Math.cos,R=Math.random,PI=Math.PI;
 export function roteiro(A){const{J,P,G,V,W,Z,H,OE,N,Cm,INT,FALA,ALV,LUG,giro,som,Mg,U,cena,toque,diz,esco,conversa,nota,conhece,obj,cartao,capa,bark,salva,poe,tiraG,vai,plano,camLivre,fade,espera,nimVai,leva,cron,empurra,v3,lim,mix,ss,poeira,hal}=A,S=()=>A.S(),$=A.sel;
@@ -39,7 +39,7 @@ const LT=[];let caiu=0;const lata=p=>{const m=V.lata();m.position.set(...p);cons
 const bo={v:v3(),r:.20},poeBola=()=>{V.bola.position.set(...qt(1,6.6,.2));bo.v.set(0,0,0)};
 /* ---------- limpar e montar ---------- */
 let MUR=[],mt_=4,SG=null;const G0=()=>Object.keys(G);
-const limpa=()=>{J.tok=(J.tok||0)+1;J.passoF=null;J.bate2=null;J.quin=0;MQ.limpa();J.preso_=null;J.some_=0;J.freio=1;J.vmax=0;J.quemX=null;J.perde=perde;J.aoCair=null;SG=null;tiraLatas();tiraG(...G0());for(const k in G){const g=G[k];g.semOlhar=0;g.semLenco=k[0]==='x'?1:1;g.mudo=0;g.y1=undefined;g.passa=0;g.fixo=0;g.braco=0;g.senta=0;g.esp=0;g.segue=0;g.muda=0}INT.length=0;for(const k in FALA)delete FALA[k];ALV.length=0;MUR=[];J.nub=0;J.ven=1;J.vig=false;J.bate=golpe;J.quente=0;J.nev=.85;J.sat=1.12;J.fumaca=1;J.cine=null;J.exM=1;J.chuva=0;J.leva=null;P.preso=0;P.senta=0;P.dorme=0;P.cara=null;P.olha=null;P.oc=0;OE.vis=false;OE.solo=()=>OE.y;OE.magia=undefined;OE.sobe=0;P.empu=false;V.solO.visible=false;V.band.visible=false;V.trLuz.visible=false;V.marmita.visible=false;V.bola.visible=false;cxM.visible=moM.visible=false;pegadas(null);CI.zecaC.visible=false;CI.palcoP.visible=false;CI.faixa.visible=S().d>3;V.salas.casa.caixa.visible=false;cron(0);J.alvo=null;V.porSo.on=true;V.den.porta.m.visible=true;dica('');J.rac=0;const s=S();const ab=s.d>1||s.d===1&&s.p>0;CI.braco.rotation.x=ab?-1.25:0;CI.cancS.on=!ab;SL.templo.lam.color.setRGB(.35,.32,.26);J.sujo=s.d===7&&!s.fl.limpo?.62:0;if(J.sujo&&!s.p)sujo.material.opacity=.62;CI.domoS.on=!(s.d===13);V.redeM.visible=s.d<4||s.d>6};
+const limpa=()=>{J.tok=(J.tok||0)+1;J.passoF=null;J.bate2=null;J.quin=0;MQ.limpa();J.preso_=null;J.some_=0;J.freio=1;J.vmax=0;J.quemX=null;J.perde=perde;J.aoCair=null;SG=null;tiraLatas();tiraG(...G0());for(const k in G){const g=G[k];g.semOlhar=0;g.semLenco=k[0]==='x'?1:1;g.mudo=0;g.y1=undefined;g.passa=0;g.fixo=0;g.braco=0;g.senta=0;g.esp=0;g.segue=0;g.muda=0}INT.length=0;for(const k in FALA)delete FALA[k];ALV.length=0;MUR=[];J.nub=0;J.ven=1;J.vig=false;J.bate=golpe;J.quente=0;J.nev=.85;J.sat=1.12;J.fumaca=1;J.cine=null;J.exM=1;J.imita=null;J.chuva=0;J.leva=null;P.preso=0;P.senta=0;P.dorme=0;P.cara=null;P.olha=null;P.oc=0;OE.vis=false;OE.solo=()=>OE.y;OE.magia=undefined;OE.sobe=0;P.empu=false;V.solO.visible=false;V.band.visible=false;V.trLuz.visible=false;V.marmita.visible=false;V.bola.visible=false;cxM.visible=moM.visible=false;pegadas(null);CI.zecaC.visible=false;CI.palcoP.visible=false;CI.faixa.visible=S().d>3;V.salas.casa.caixa.visible=false;cron(0);J.alvo=null;V.porSo.on=true;V.den.porta.m.visible=true;dica('');J.rac=0;const s=S();const ab=s.d>1||s.d===1&&s.p>0;CI.braco.rotation.x=ab?-1.25:0;CI.cancS.on=!ab;SL.templo.lam.color.setRGB(.35,.32,.26);J.sujo=s.d===7&&!s.fl.limpo?.62:0;if(J.sujo&&!s.p)sujo.material.opacity=.62;CI.domoS.on=!(s.d===13);V.redeM.visible=s.d<4||s.d>6};
 function golpe(){let r=0;for(const l of LT)if(l.ok&&P.golpe.u>.2){const p=l.m.position,dx=p.x-P.x,dz=p.z-P.z,d=Math.hypot(dx,dz);if(d<1.5&&Math.abs(p.y-P.y-.4)<.95)derruba(l,v3(dx/d*3,2.8+R(),dz/d*3))}if(V.bola.visible&&!P.golpe.bl){const p=V.bola.position,dx=p.x-P.x,dz=p.z-P.z,d=Math.hypot(dx,dz);if(d<1.35){P.golpe.bl=1;bo.v.set(dx/d*7.5,2.8,dz/d*7.5);som.tum(.3)}}J.bate2&&J.bate2();return MQ.golpe()||0}
 async function perde(){J.modo='cena';J.preso_=null;som.apito();await fade(1,.5);await cartao('Volte ao fim da fila.',1.4);monta();if(J.chk)leva(...J.chk);J.modo='jogo';fade(0,.5)}
 const banco=()=>{W.bancos.forEach(b=>INT.push({x:b.x+C_(b.g)*.5,z:b.z-S_(b.g)*.5,r:1.25,rot:'Sentar',f:()=>senta(b)}))};
