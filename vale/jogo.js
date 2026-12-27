@@ -1,17 +1,17 @@
 /* Segunda-feira: núcleo. Controle, câmera, conversas, caderno, mapa, magia, quem apagou, vigias e o laço */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss} from './escultor.js?v=11';
-import {U,Filme} from './render.js?v=11';
-import {criaNim} from './nim.js?v=11';
-import {criaMagia,CORES} from './magia.js?v=11';
-import {criaForma} from './formas.js?v=11';
-import {terra,H,LUG,VIAS,TRILHA,AGUA,ME,NG,alt} from './terra.js?v=11';
-import {vila,giro,halo} from './vila.js?v=11';
-import {fontes} from './placas.js?v=11';
-import {Gente,geoGente} from './gente.js?v=11';
-import {criaClima} from './clima.js?v=11';
-import {Som} from './som.js?v=11';
-import {roteiro,PES} from './historia.js?v=11';
+import {v3,lim,mix,ss} from './escultor.js?v=12';
+import {U,Filme} from './render.js?v=12';
+import {criaNim} from './nim.js?v=12';
+import {criaMagia,CORES} from './magia.js?v=12';
+import {criaForma} from './formas.js?v=12';
+import {terra,H,LUG,VIAS,TRILHA,AGUA,ME,NG,alt} from './terra.js?v=12';
+import {vila,giro,halo} from './vila.js?v=12';
+import {fontes} from './placas.js?v=12';
+import {Gente,geoGente} from './gente.js?v=12';
+import {criaClima} from './clima.js?v=12';
+import {Som} from './som.js?v=12';
+import {roteiro,PES} from './historia.js?v=12';
 const $=q=>document.querySelector(q),PI=Math.PI,S=Math.sin,C=Math.cos,R=Math.random,ang=(a,b)=>Math.atan2(S(a-b),C(a-b));
 const le=(k,d)=>{try{const v=localStorage.getItem('vn2_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},gr=(k,v)=>{try{localStorage.setItem('vn2_'+k,JSON.stringify(v))}catch(e){}};
 const toque=matchMedia('(pointer:coarse)').matches;if(toque)document.body.classList.add('tq');
@@ -280,21 +280,21 @@ function empurra(o){return new Promise(r=>{J.emp={u:o.u||0,f:o.forca,max:o.max??
 function passaEmp(dt){const e=J.emp;if(!e)return;const q=A_.pula||A_.usa||A_.bate||A_.verm;A_.pula=A_.usa=A_.bate=A_.verm=0;if(q){e.v+=e.f*(1-.55*e.u);P.sop=.2;som.ruido(220,.25,.25,'lowpass',80);J.treme=Math.max(J.treme,.16);e.tq=(e.tq||0)+1;e.o.toca&&e.o.toca(e)}e.v*=1-dt*2.4;e.u+=e.v*dt-dt*(e.o.peso||.02)*(e.u>.001?1:0);e.u=lim(e.u,0,e.max);$('#empu u').style.width=e.u*100+'%';e.o.anda&&e.o.anda(e.u,dt,e);if(e.u>=1||e.o.fim&&e.o.fim(e)){J.emp=null;$('#empu').classList.add('off');e.r(e)}}
 $('#empu').addEventListener('pointerdown',()=>{A_.pula=1});cv.addEventListener('pointerdown',()=>{if(J.emp)A_.pula=1});
 /* ---------- roteiro ---------- */
-const API={K,A_,joy,cam,PES,salvaJa:()=>{Sv.h=J.h;gr('save',Sv)},camLivre,S:()=>Sv,J,P,G,V,W,Z,H,OE,O,N,Cm,INT,FALA,ALV,CZ,LUG,giro,som,Mg,U,T,cena,toque,diz,esco,conversa,nota,conhece,obj,ficha,chama,cartao,capa,bark,avanca,ladoCam,ptela,tiraBark:()=>{for(const q of BK)q.e.remove();BK.length=0},salva,poe,tiraG,vai,apagaram,reacende,plano,fade,espera,nimVai,leva,turno,cron,empurra,hal,poeCacos,mostraCacos,halo:haT,retrato,desvira,v3,lim,mix,ss,poeira,recarrega,guardaCap,gasta,hoje,animo,estado,energia,sel:$,novo:()=>{Sv=NOVO();return Sv}};
+const API={rn,K,A_,joy,cam,PES,salvaJa:()=>{Sv.h=J.h;gr('save',Sv)},camLivre,S:()=>Sv,J,P,G,V,W,Z,H,OE,O,N,Cm,INT,FALA,ALV,CZ,LUG,giro,som,Mg,U,T,cena,toque,diz,esco,conversa,nota,conhece,obj,ficha,chama,cartao,capa,bark,avanca,ladoCam,ptela,tiraBark:()=>{for(const q of BK)q.e.remove();BK.length=0},salva,poe,tiraG,vai,apagaram,reacende,plano,fade,espera,nimVai,leva,turno,cron,empurra,hal,poeCacos,mostraCacos,halo:haT,retrato,desvira,v3,lim,mix,ss,poeira,recarrega,guardaCap,gasta,hoje,animo,estado,energia,sel:$,novo:()=>{Sv=NOVO();return Sv}};
 const rot_=roteiro(API);som.volume(le('vol',.85));for(const i of document.querySelectorAll('.vol input')){i.value=som.vol*100;const mu=v=>{som.liga();som.volume(v/100);gr('vol',v/100);for(const q of document.querySelectorAll('.vol input')){q.value=v;q.style.setProperty('--p',v+'%')}};i.style.setProperty('--p',i.value+'%');i.addEventListener('input',()=>mu(+i.value));i.addEventListener('change',()=>som.nota(660,.12,.06,'triangle'));for(const n of['touchstart','touchmove'])i.addEventListener(n,e=>{e.preventDefault();e.stopPropagation();const r=i.getBoundingClientRect(),t=e.touches[0],u=rot?(t.clientY-r.top)/r.height:(t.clientX-r.left)/r.width;mu(Math.round(lim((u-.03)/.94,0,1)*20)*5)},{passive:false})}
 /* ---------- passo ---------- */
 function passo(dt){const m=J.modo;if(m==='pausa'||m==='cad')return;J.pb=Math.max(0,J.pb-dt);J.t+=dt;U.uT.value=J.t;for(let i=J.tm.length-1;i>=0;i--){const q=J.tm[i];q.t-=dt;if(q.t<=0){J.tm.splice(i,1);q.r()}}
 if(J.escA!==undefined){const d=J.escA-J.escuro;J.escuro+=Math.sign(d)*Math.min(Math.abs(d),dt*(J.escV||1.6))}
 if(m==='menu'&&J.cine){const c=J.cine.p,t=Math.atan2(P.z-c.z,P.x-c.x)-Math.atan((toque?.66:.62)*Math.tan(J.cine.f*PI/360)*cam.aspect);J.cine.a.set(c.x+C(t)*3.5,P.y+.94,c.z+S(t)*3.5);J.cine.vel=99}
 if(m==='jogo'){if(J.tur)passaTurno(dt);else if(J.emp){passaEmp(dt);sozinho(dt)}else heroi(dt);if(J.cro){J.cro.t-=dt;$('#cr').textContent=Math.max(0,Math.ceil(J.cro.t))+' s';if(J.cro.t<=0){const f=J.cro.f;cron(0);f()}}}else{if(J.emp)passaEmp(dt);if(J.sent&&(A_.usa||A_.pula||A_.bate||A_.rola||K.f||K.t||K.e||K.d||Math.hypot(K.gx||0,K.gy||0)>.4))J.lev=1;if(m!=='menu')sozinho(dt)}
-for(const k in A_)A_[k]=0;rot_.passo(dt);moradores(dt);apagados(dt);vigias(dt);corpo(dt);coisas(dt);camera(dt);clima(dt);hud(dt);
+J.palco&&J.palco.passo(dt);for(const k in A_)A_[k]=0;rot_.passo(dt);moradores(dt);apagados(dt);vigias(dt);corpo(dt);coisas(dt);camera(dt);clima(dt);hud(dt);
 som.passa({vento:J.ven*.35+(P.plana?.7:0)+(P.y>30?.35:0),agua:J.dentro?0:lim(1-(Math.hypot(P.x+90,P.z-44)-30)/30,0,1),maquina:som.silencio?0:J.sala==='casa'||J.sala==='torre'?0:J.dentro&&!J.vig?.6:J.dentro?.2:lim(1-(Math.hypot(P.x-96,P.z+37)-14)/34,0,1)*(J.fumaca===0?0:.6),fogo:J.sala==='den'&&!J.vig?.4:0,noite:U.uNoite.value,dentro:J.dentro,clima:J.clima})}
 /* ---------- desenho ---------- */
 let esc=1;const tam=()=>{ajusta();const b={width:cv.clientWidth,height:cv.clientHeight},pr=Math.min(devicePixelRatio||1,Q.pr)*esc,w=Math.max(64,b.width*pr|0),h=Math.max(64,b.height*pr|0);if(cv.width!==w||cv.height!==h)rn.setSize(w,h,false);cam.aspect=w/h;fi.tam(w,h);Mg.pontos.material.uniforms.h.value=h*1.1;if(J.dl&&J.dl.w)medeB(J.dl)};{let an=faixa;const g=()=>{tam();if(faixa&&!an&&J.modo==='jogo')nota('Para usar a tela toda, ponha o iPhone em pé e deite de novo',null,5);an=faixa},f=()=>{tam();for(const t of[250,900])setTimeout(tam,t);setTimeout(g,3200)};setTimeout(tam,900);setTimeout(g,3200);for(const e of['resize','orientationchange','pageshow'])addEventListener(e,f);document.addEventListener('visibilitychange',()=>document.hidden||f());addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)})}
 /* dentro da Fornalha, o vale inteiro fica apagado (e vice-versa) */
 const FORA=[...W.ter,W.capim,W.flor,W.agua,W.ceu,...W.nuv,V.malha,V.fmalha,V.cmalha];cena.traverse(o=>{if(o.isInstancedMesh&&o!==lzM&&o.parent===cena&&!FORA.includes(o))FORA.push(o)});let foi=null;
 /* o que sobrar em volta do jogo (barra do Safari, cantos do iPhone) acompanha a imagem: lê a coluna da borda sem travar a placa de vídeo */
-function desenha(){cam.updateProjectionMatrix();cam.updateMatrixWorld();U.uP.value.set(P.x,P.y,P.z);if(foi!==J.dentro){foi=J.dentro;for(const o of FORA)o.visible=!J.dentro;V.den.malha.visible=J.dentro&&J.sala==='den'}for(const k in V.salas)V.salas[k].malha.visible=J.sala===k;if(toque&&iq<2){rn.shadowMap.autoUpdate=false;rn.shadowMap.needsUpdate=(J.sq_=(J.sq_||0)+1)%2===1}rn.info.reset();fi.faz(cena,cam,op)}
+function desenha(){if(J.palco){const q=J.palco;rn.info.reset();fi.faz(q.s,q.c,{...q.op,escuro:J.escuro});return}cam.updateProjectionMatrix();cam.updateMatrixWorld();U.uP.value.set(P.x,P.y,P.z);if(foi!==J.dentro){foi=J.dentro;for(const o of FORA)o.visible=!J.dentro;V.den.malha.visible=J.dentro&&J.sala==='den'}for(const k in V.salas)V.salas[k].malha.visible=J.sala===k;if(toque&&iq<2){rn.shadowMap.autoUpdate=false;rn.shadowMap.needsUpdate=(J.sq_=(J.sq_||0)+1)%2===1}rn.info.reset();fi.faz(cena,cam,op)}
 await prog('Abrindo a janela',94);tam();
 const intro=()=>{J.h=9.2;J.hA=undefined;leva(20.6,60.4,giro(-.35,1));P.cara='curioso';J.escuro=0;J.escA=0;J.rac=.05+Sv.d*.13;J.moda&&0};intro();rot_.menu();
 plano([19.0,P.y+1.0,63.8],[18.7,P.y+.98,60.2],40,{});passo(1/60);if(!window.__teste){for(const k in G)G[k].vis=true;for(const c of CZ)c.g.vis=true;desenha();for(const k in G)G[k].vis=false;for(const c of CZ)c.g.vis=false;rot_.menu()}
