@@ -1,6 +1,6 @@
 /* Segunda-feira: placas. Cada uma é uma peça com espessura, moldura, pintura e desenho próprio */
 import * as T from './three.module.min.js';
-import {patch} from './render.js?v=13';
+import {patch} from './render.js?v=14';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 const TIT='"Lilita","Avenir Next","Trebuchet MS",sans-serif',TXT='"Fredoka","Avenir Next","Trebuchet MS",sans-serif';
 export const fontes=async()=>{try{const l=[['Lilita','lilita.woff2',{}],['Fredoka','fredoka.woff2',{weight:'300 700'}]];await Promise.race([Promise.all(l.map(async([n,u,o])=>{const f=new FontFace(n,`url(${u})`,o);await f.load();document.fonts.add(f)})),new Promise(r=>setTimeout(r,4000))])}catch(e){}};
