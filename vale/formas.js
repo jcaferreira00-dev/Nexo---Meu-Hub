@@ -1,6 +1,6 @@
 /* Lume: camuflagem. Ele vira o que existe por perto; o pelo vira musgo e os olhos espiam */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss,cx,cap,eli,eliR,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=3';
+import {v3,lim,mix,ss,cx,cap,eli,eliR,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=4';
 const PI=Math.PI,S=Math.sin,C=Math.cos,mc=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k));
 const musg=(x,y,z,ny,l=.35)=>ss(l,l+.35,ny+fbm3(x*7,y*7,z*7,3)*.75),MU=c3('#3f6e33'),MU2=c3('#79a04a');
 /* formas: [campo, limites, cor, musgo, posição dos olhos (x,y,abertura z), cor da pálpebra, broto] */
