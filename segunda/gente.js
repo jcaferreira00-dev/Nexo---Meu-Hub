@@ -1,7 +1,7 @@
 /* Segunda-feira: os moradores. Um corpo esculpido inteiro por pessoa, pelo de pelúcia, olhos de vidro e tudo animado na placa de vídeo */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss,sorte,cap,eli,eliR,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=6';
-import {patch,U} from './render.js?v=6';
+import {v3,lim,mix,ss,sorte,cap,eli,eliR,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=7';
+import {patch,U} from './render.js?v=7';
 const PI=Math.PI,S=Math.sin,C=Math.cos,mc=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k));
 /* partes: 0 corpo, 1/2 braços, 3/4 pés, 5/6 orelhas, 7 rabo, 8 olhos, 9 boca, 10 lenço, 11 mão com objeto */
 const NP=12,esf=(a=16,b=12)=>new T.SphereGeometry(1,a,b);

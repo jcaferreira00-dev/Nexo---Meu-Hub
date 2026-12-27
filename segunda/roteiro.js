@@ -1,7 +1,7 @@
 /* Segunda-feira: a história. (Se você é o João: pare aqui e vá jogar.) */
 import * as T from './three.module.min.js';
-import {favores,IGUAL,APOIO} from './favores.js?v=6';
-import {bicos,CAPS,QUENTE,FRIO} from './bicos.js?v=6';
+import {favores,IGUAL,APOIO} from './favores.js?v=7';
+import {bicos,CAPS,QUENTE,FRIO} from './bicos.js?v=7';
 const S_=Math.sin,C_=Math.cos,R=Math.random;
 const NOMES=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado','Segunda-feira'];
 const COR=[['VERDE','#2f9a55'],['AZUL','#2b5fe0'],['AMARELO','#f2b410'],['ROXO','#8436c8']],MODA=[0,1,1,2,2,3,3,3];
