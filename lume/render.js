@@ -1,6 +1,6 @@
 /* Lume: imagem. Luz volumétrica com sombra, foco de lente, brilho e cor de cinema */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,sorte} from './escultor.js?v=3';
+import {v3,lim,mix,sorte} from './escultor.js?v=4';
 export const U={uT:{value:0},uRui:{value:null},uLan:{value:v3()},uLanI:{value:1},uLanC:{value:new T.Color(1,.56,.20)},uMolh:{value:1},uP:{value:v3()},uAlva:{value:0},uVento:{value:1}};
 {const n=256,R=sorte(4),p=[...Array(256).keys()];for(let i=255;i>0;i--){const j=R()*(i+1)|0;[p[i],p[j]]=[p[j],p[i]]}const g=(h,x,y)=>{const a=h/256*6.283;return Math.cos(a)*x+Math.sin(a)*y},f=t=>t*t*t*(t*(t*6-15)+10),ns=(x,y,q)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,m=k=>((k%q)+q)%q,H=(a,b)=>p[(p[m(a)&255]+m(b))&255];return mix(mix(g(H(i,j),u,v),g(H(i+1,j),u-1,v),f(u)),mix(g(H(i,j+1),u,v-1),g(H(i+1,j+1),u-1,v-1),f(u)),f(v))*1.5},d=new Uint8Array(n*n*4);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=i/n,v=j/n,fb=(q,o)=>{let s=0,a=.5;while(o--){s+=a*ns(u*q,v*q,q);q*=2;a*=.5}return s},k=(j*n+i)*4;d[k]=lim(fb(4,5)*.95+.5,0,1)*255;d[k+1]=lim(fb(16,4)*1.05+.5,0,1)*255;d[k+2]=lim(1-Math.abs(fb(8,4))*2.6,0,1)*255;d[k+3]=lim(1-Math.abs(fb(24,3))*3,0,1)*255}const t=new T.DataTexture(d,n,n,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;U.uRui.value=t}
 export const GL=`uniform float uT,uLanI,uMolh,uAlva,uVento;uniform sampler2D uRui;uniform vec3 uLan,uLanC,uP;

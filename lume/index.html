@@ -7,6 +7,7 @@
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{position:fixed;inset:0;overflow:hidden;background:#05090c;color:#f6efe2;font:16px/1.4 "Avenir Next","Segoe UI",Roboto,sans-serif;touch-action:none;--l:env(safe-area-inset-left);--r:env(safe-area-inset-right);--b:env(safe-area-inset-bottom);--t:env(safe-area-inset-top)}
+body.rot{inset:auto;top:0;transform-origin:0 0;transform:rotate(90deg);--l:env(safe-area-inset-top);--r:env(safe-area-inset-bottom);--t:env(safe-area-inset-right);--b:env(safe-area-inset-left)}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block}
 .off{opacity:0!important;pointer-events:none!important;visibility:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -25,12 +26,13 @@ button:focus-visible{outline:2px solid #ffb347;outline-offset:3px}
 #en{width:132px;height:6px;border-radius:4px;background:#0007;overflow:hidden}#en b{display:block;height:100%;background:linear-gradient(90deg,#ff7a1e,#ffd27a);border-radius:4px}
 #dica{position:absolute;left:50%;top:calc(15% + var(--t));transform:translateX(-50%);background:#05090cc9;border-radius:999px;padding:8px 18px;white-space:nowrap;transition:opacity .25s,visibility .25s}
 kbd{font:600 13px/1 inherit;background:#ff9a3c;color:#1d0f02;border-radius:6px;padding:4px 8px;margin-right:9px}
-#fala{position:absolute;left:50%;bottom:calc(6% + var(--b));transform:translateX(-50%);width:min(760px,64vw);text-align:center;font-size:clamp(16px,2vw,23px);text-shadow:0 1px 3px #000,0 0 14px #000;transition:opacity .3s,visibility .3s;z-index:5;pointer-events:none}
+#fala{position:absolute;left:50%;bottom:calc(6% + var(--b));transform:translateX(-50%);width:min(760px,64%);text-align:center;font-size:clamp(16px,2vw,23px);text-shadow:0 1px 3px #000,0 0 14px #000;transition:opacity .3s,visibility .3s;z-index:5;pointer-events:none}
 #fala b{display:block;font-size:.68em;font-weight:600;letter-spacing:.08em}#fala.oto b{color:#ffb35c}#fala.nim b{color:#6fd6cf}
 #esc{position:absolute;left:50%;bottom:calc(9% + var(--b));transform:translateX(-50%);display:flex;gap:16px;z-index:6;transition:opacity .6s,visibility .6s}
 #esc button{min-height:56px;padding:0 26px;border-radius:999px;background:#05090cd9;border:1.5px solid #ff9a3c;font-size:clamp(15px,1.8vw,19px);white-space:nowrap}#esc button:hover{background:#ff9a3c;color:#1d0f02}#esc button+button{border-color:#6fd6cf}#esc button+button:hover{background:#6fd6cf}
 #olho{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px;border-radius:50%;display:none}
 #fps{position:absolute;right:calc(12px + var(--r));bottom:calc(8px + var(--b));font-size:11px;color:#fff8;text-shadow:0 1px 2px #000}
+.tq #fps{right:auto;bottom:auto;left:calc(18px + var(--l));top:calc(64px + var(--t))}
 #pausa{position:absolute;inset:0;z-index:8;background:#05090ce8;display:grid;place-content:center;gap:16px;padding:16px;transition:opacity .25s,visibility .25s}
 #pausa h2{font-weight:300;font-size:28px}#aju{display:grid;grid-template-columns:repeat(2,auto);gap:9px 28px;font-size:15px}#pausa .bt{display:flex;gap:10px;flex-wrap:wrap}#pausa .bt button{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #ffffff3a}#pausa .bt .ir{background:#ff9a3c;color:#1d0f02;border:0;font-weight:600}
 #toq{position:absolute;inset:0;z-index:2;display:none}.tq.jg #toq{display:block}
@@ -38,10 +40,7 @@ kbd{font:600 13px/1 inherit;background:#ff9a3c;color:#1d0f02;border-radius:6px;p
 #toq button.p{transform:scale(.9);background:#ff9a3c66}#toq svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 #toq .g{width:58px;height:58px}#toq .g svg{width:28px;height:28px}
 #al{position:absolute;width:104px;height:104px;margin:-52px;border-radius:50%;border:1.5px solid #ffffff38;display:none}#al b{position:absolute;left:32px;top:32px;width:40px;height:40px;border-radius:50%;background:#ffffff59}
-#vire{position:absolute;inset:0;z-index:30;background:#05090c;display:none;place-content:center;justify-items:center;gap:18px;text-align:center;padding:30px;font-size:19px}#vire svg{width:74px;height:74px;fill:none;stroke:#ff9a3c;stroke-width:2;animation:gi 2.4s ease-in-out infinite}@keyframes gi{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
-@media(orientation:portrait){.tq #vire{display:grid}}
-@media(max-height:460px){#menu{gap:8px}#menu h1{font-size:44px}#menu p{font-size:14px}#menu .ir{min-height:44px;margin:0}#aju{font-size:13px;gap:5px 22px}#pausa{gap:10px}#pausa h2{font-size:21px}#dica{font-size:14px;padding:6px 14px}#fala{width:54vw}#esc button{min-height:48px;padding:0 18px}}
-@media(prefers-reduced-motion:reduce){#vire svg{animation:none;transform:rotate(90deg)}}
+.bx #menu{gap:8px}.bx #menu h1{font-size:46px}.bx #menu p{font-size:14px}.bx #menu .ir{min-height:44px;margin:0}.bx #aju{font-size:13px;gap:5px 22px}.bx #pausa{gap:10px}.bx #pausa h2{font-size:21px}.bx #dica{font-size:14px;padding:6px 14px}.bx #fala{width:54%}.bx #esc button{min-height:48px;padding:0 18px}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="toq"><div id="al"><b></b></div>
@@ -58,7 +57,6 @@ kbd{font:600 13px/1 inherit;background:#ff9a3c;color:#1d0f02;border-radius:6px;p
 <div id="preto" class="off"><p></p></div>
 <div id="menu" class="off"><h1 class="tt">LUME</h1><p id="mp">Demo de três minutos. Melhor com fone de ouvido.</p><button class="ir" data-a="ir">Começar</button><div class="li"><button data-a="q-" aria-label="Menos qualidade">‹</button><span id="nq"></span><button data-a="q+" aria-label="Mais qualidade">›</button></div></div>
 <div id="pausa" class="off"><h2>Pausa</h2><div id="aju"></div><div class="bt"><button class="ir" data-a="volta">Continuar</button><button data-a="som">Som ligado</button><button data-a="ponto">Voltar ao último ponto</button><button data-a="menu">Sair</button></div></div>
-<div id="vire"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/></svg>Vire o celular para jogar</div>
 <div id="carga"><h1 class="tt">LUME</h1><span>Acendendo</span><i><b></b></i></div>
-<script type="module" src="jogo.js?v=3"></script>
+<script type="module" src="jogo.js?v=4"></script>
 </body></html>

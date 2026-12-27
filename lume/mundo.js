@@ -1,8 +1,8 @@
 /* Lume: mundo em 3D. Floresta, clareira dos vigias, rio, portão, ponte e o gigante. Tudo o que se vê também barra ou sustenta */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,junta,tubo,rui3,fbm3} from './escultor.js?v=3';
-import {patch,U,RELEVO} from './render.js?v=3';
-import {criaForma} from './formas.js?v=3';
+import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,junta,tubo,rui3,fbm3} from './escultor.js?v=4';
+import {patch,U,RELEVO} from './render.js?v=4';
+import {criaForma} from './formas.js?v=4';
 const PI=Math.PI,S=Math.sin,C=Math.cos,box=(a,b,c)=>new T.BoxGeometry(a,b,c),cil=(a,b,h,n=10)=>new T.CylinderGeometry(a,b,h,n);
 /* o caminho segue em x; cz é o meio dele e lw a meia largura */
 export const cz=x=>3.4*S(x*.125)*ss(3,13,x)*(1-ss(29,38,x)),lw=x=>mix(mix(5.2,13.5,ss(30,37,x)),8.6,ss(73,79,x));
