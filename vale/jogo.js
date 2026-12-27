@@ -1,17 +1,17 @@
 /* Segunda-feira: núcleo. Controle, câmera, conversas, caderno, mapa, magia, quem apagou, vigias e o laço */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss} from './escultor.js?v=6';
-import {U,Filme} from './render.js?v=6';
-import {criaNim} from './nim.js?v=6';
-import {criaMagia,CORES} from './magia.js?v=6';
-import {criaForma} from './formas.js?v=6';
-import {terra,H,LUG,VIAS,TRILHA,AGUA,ME,NG,alt} from './terra.js?v=6';
-import {vila,giro,halo} from './vila.js?v=6';
-import {fontes} from './placas.js?v=6';
-import {Gente,geoGente} from './gente.js?v=6';
-import {criaClima} from './clima.js?v=6';
-import {Som} from './som.js?v=6';
-import {roteiro,PES} from './historia.js?v=6';
+import {v3,lim,mix,ss} from './escultor.js?v=7';
+import {U,Filme} from './render.js?v=7';
+import {criaNim} from './nim.js?v=7';
+import {criaMagia,CORES} from './magia.js?v=7';
+import {criaForma} from './formas.js?v=7';
+import {terra,H,LUG,VIAS,TRILHA,AGUA,ME,NG,alt} from './terra.js?v=7';
+import {vila,giro,halo} from './vila.js?v=7';
+import {fontes} from './placas.js?v=7';
+import {Gente,geoGente} from './gente.js?v=7';
+import {criaClima} from './clima.js?v=7';
+import {Som} from './som.js?v=7';
+import {roteiro,PES} from './historia.js?v=7';
 const $=q=>document.querySelector(q),PI=Math.PI,S=Math.sin,C=Math.cos,R=Math.random,ang=(a,b)=>Math.atan2(S(a-b),C(a-b));
 const le=(k,d)=>{try{const v=localStorage.getItem('vn2_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},gr=(k,v)=>{try{localStorage.setItem('vn2_'+k,JSON.stringify(v))}catch(e){}};
 const toque=matchMedia('(pointer:coarse)').matches;if(toque)document.body.classList.add('tq');
@@ -103,7 +103,7 @@ const linhas=d=>{dgP.textContent='';const ps=d.t.split(/(\s+)/).filter(q=>q).map
 /* largura sob medida: a menor que mantém o número de linhas. Sem isso o balão fica na largura máxima e sobra vazio do lado do texto. um: até onde vale deixar numa linha só */
 const justo=(p,mx,um)=>{const s=p.style,L=w=>{s.width=w+'px';return p.offsetHeight};s.whiteSpace='nowrap';s.width='max-content';const w1=p.offsetWidth+1;s.whiteSpace='';if(w1<=um||w1<=mx&&!/\s/.test(p.textContent.trim())){L(w1);return w1}const H=L(Math.min(mx,w1*.7|0));let a=24,b=Math.min(mx,w1);while(b-a>1){const m=a+b>>1;if(L(m)<=H&&p.scrollWidth<=p.clientWidth)b=m;else a=m}b=Math.min(mx,b+1);L(b);return b};
 function medeB(d){dgP.style.width='';dgP.textContent=d.t;const c=getComputedStyle(dgB),v=k=>parseFloat(c[k])||0,fx=v('paddingLeft')+v('paddingRight')+2*v('borderLeftWidth'),fy=v('paddingTop')+v('paddingBottom')+2*v('borderTopWidth'),mx=v('maxWidth')-fx,lh=v('lineHeight');const w=justo(dgP,mx,d.nar?mx:Math.min(mx,(lh+fy)*4.2-fx)),nm=d.nar||!dgN.textContent?0:dgN.offsetWidth+24,mn=Math.min(nm,VA<470?104:122)-fx;linhas(d);if(w<mn)dgP.style.width=mn+'px';escreve(d,d.n|0);d.w=dgB.offsetWidth;d.h=dgB.offsetHeight;dgB.classList.toggle('ct',nm>d.w);escreve(d,d.n|0)}
-function diz(q,t,o={}){return new Promise(r=>{const nar=!q||q==='oto'&&!OE.vis;J.dl={q,t,n:0,r,o,nar};dgB.className=(nar?'nar':q==='nim'?'nim':'')+(/[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{4,}/.test(t)&&!nar?' gri':'');dgB.style.setProperty('--c',COB[q]||'#6d6a75');dgN.textContent=nar?'':nomeDe(q);dgI.style.visibility='hidden';medeB(J.dl);poeBalao(J.dl);if(J.uq!==q||!J.ub||J.t-J.ub>.5)dgB.animate&&dgB.animate([{scale:'.72',opacity:0},{scale:'1.05',opacity:1,offset:.7},{scale:'1'}],{duration:210,easing:'ease-out'});J.uq=q;const g=G[q];if(g){som.fala(g.F.fala);g.fala=.5+t.length*.028;if(o.humor)g.humor=o.humor}else if(q==='nim'){som.fala([460,'sine']);J.nf=.4+t.length*.028;if(o.cara)P.cara=o.cara;else P.cara=null}else if(q==='oto')som.fala([82,'triangle']);if(J.con&&q)J.con.q=q})}
+function diz(q,t,o={}){return new Promise(r=>{const nar=!q||q==='oto'&&!OE.vis;J.dl={q,t,n:0,r,o,nar};dgB.className=(nar?'nar':q==='nim'?'nim':'')+(/[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{4,}/.test(t)&&!nar?' gri':'');dgB.classList.toggle('fim',!!o.fim);dgB.style.setProperty('--c',COB[q]||'#6d6a75');dgN.textContent=nar?'':nomeDe(q);dgI.style.visibility='hidden';medeB(J.dl);poeBalao(J.dl);if(J.uq!==q||!J.ub||J.t-J.ub>.5)dgB.animate&&dgB.animate([{scale:'.72',opacity:0},{scale:'1.05',opacity:1,offset:.7},{scale:'1'}],{duration:210,easing:'ease-out'});J.uq=q;const g=G[q];if(g){som.fala(g.F.fala);g.fala=.5+t.length*.028;if(o.humor)g.humor=o.humor}else if(q==='nim'){som.fala([460,'sine']);J.nf=.4+t.length*.028;if(o.cara)P.cara=o.cara;else P.cara=null}else if(q==='oto')som.fala([82,'triangle']);if(J.con&&q)J.con.q=q})}
 const cabeca=q=>{if(q==='oto')return OE.vis?[OE.x,OE.y+(OE.dorme?1.0:2.45),OE.z]:null;if(q==='nim'){const ge=P.forma&&P.forma.t==='gente'&&eu;return[P.x,P.y+(ge?eu.alt*eu.kk+.06:P.forma?1.0:1.16),P.z]}const g=G[q];return g&&g.vis!==false?[g.x,g.y+g.alt+(q==='quirino'?.20:q==='marta'?.10:.05),g.z]:null};
 function poeBalao(d){const w=d.w,h=d.h,mg=10,te=16;let a=d.nar?null:cabeca(d.q),X,Y,ok=false;if(a){[X,Y,ok]=ptela(...a);ok=ok&&X>-20&&X<VL+20&&Y>-10&&Y<VA*.93}dgB.classList.toggle('sol',!ok&&!d.nar);if(!ok){dgB.style.transform=`translate(${(VL-w)/2|0}px,${VA-h-(d.nar?18:16)|0}px)`;if(dgE[0]!==''){dgE=['',''];dgT.setAttribute('d','');dgL.setAttribute('d','')}return}
 let x=lim(X-w*.5,mg+44,VL-w-mg-44),y=Y-h-te-4,m='b';if(y<mg+12+(d.m&&d.m!=='b'?26:0)){/* sem espaço em cima: vai para o lado mais livre */const dir=d.m==='l'?X<VL*.60:d.m==='r'?X<VL*.40:X<VL/2;const lx=dir?X+Math.max(34,VA*.10):X-Math.max(34,VA*.10)-w;x=lim(lx,mg,VL-w-mg);y=lim(Y-h*.35,mg+12,VA-h-mg);m=dir?'l':'r'}d.m=m;

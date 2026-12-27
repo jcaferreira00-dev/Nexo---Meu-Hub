@@ -1,9 +1,9 @@
 /* Vale de Nim: lugares novos, no mesmo estilo da vila. Casa dos irmãos, relógio, bastidores, torre, andaime do céu e a portinha */
 import * as T from './three.module.min.js';
-import {v3,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3} from './escultor.js?v=6';
-import {patch,U} from './render.js?v=6';
-import {H,LUG} from './terra.js?v=6';
-import {Obra,box,cil,esf,tor,giro,halo} from './vila.js?v=6';
+import {v3,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3} from './escultor.js?v=7';
+import {patch,U} from './render.js?v=7';
+import {H,LUG} from './terra.js?v=7';
+import {Obra,box,cil,esf,tor,giro,halo} from './vila.js?v=7';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 /* onde fica cada interior (z) */
 export const Z0={casa:1500,fundos:1600,relogio:1700,torre:1800};
