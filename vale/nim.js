@@ -1,7 +1,7 @@
 /* Lume: Nim. Corpo esculpido inteiro, cinemática inversa, orelhas, broto e rabo com física, rosto com expressões */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss,cap,eli,eliR,une,tira,esculpe,c3,junta,tubo,rui3} from './escultor.js?v=7';
-import {patch,U,RELEVO} from './render.js?v=7';
+import {v3,lim,mix,ss,cap,eli,eliR,une,tira,esculpe,c3,junta,tubo,rui3} from './escultor.js?v=8';
+import {patch,U,RELEVO} from './render.js?v=8';
 const PI=Math.PI,S=Math.sin,C=Math.cos;const BR_='{float l_=dot(diffuseColor.rgb,vec3(.3,.5,.2));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(l_)*vec3(.95,1.,1.05),uBra*1.);}';
 const HZ=.062,SZ=.078,OS=[[[0,.30,0],[0,.41,0]],[[0,.41,0],[0,.52,0]],[[0,.525,0],[.0,.80,0]],[[0,.468,SZ],[0,.385,SZ+.083]],[[0,.385,SZ+.083],[0,.298,SZ+.150]],[[0,.468,-SZ],[0,.385,-SZ-.083]],[[0,.385,-SZ-.083],[0,.298,-SZ-.150]],[[0,.30,HZ],[0,.172,HZ]],[[0,.172,HZ],[0,.045,HZ]],[[0,.045,HZ],[.075,.02,HZ]],[[0,.30,-HZ],[0,.172,-HZ]],[[0,.172,-HZ],[0,.045,-HZ]],[[0,.045,-HZ],[.075,.02,-HZ]]];
 const VO=OS.map(([a,b])=>[v3(...a),v3(...b)]),DIR=VO.map(([a,b])=>b.clone().sub(a).normalize());
