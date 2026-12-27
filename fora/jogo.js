@@ -1,17 +1,17 @@
 /* Segunda-feira: núcleo. Controle, câmera, conversas, caderno, mapa, magia, quem apagou, vigias e o laço */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss} from './escultor.js?v=12';
-import {U,Filme} from './render.js?v=12';
-import {criaNim} from './nim.js?v=12';
-import {criaMagia,CORES} from './magia.js?v=12';
-import {criaForma} from './formas.js?v=12';
-import {terra,H,LUG,VIAS,TRILHA,AGUA,ME,NG,alt} from './terra.js?v=12';
-import {vila,giro,halo} from './vila.js?v=12';
-import {fontes} from './placas.js?v=12';
-import {Gente,geoGente} from './gente.js?v=12';
-import {criaClima} from './clima.js?v=12';
-import {Som} from './som.js?v=12';
-import {roteiro,PES} from './historia.js?v=12';
+import {v3,lim,mix,ss} from './escultor.js?v=13';
+import {U,Filme} from './render.js?v=13';
+import {criaNim} from './nim.js?v=13';
+import {criaMagia,CORES} from './magia.js?v=13';
+import {criaForma} from './formas.js?v=13';
+import {terra,H,LUG,VIAS,TRILHA,AGUA,ME,NG,alt} from './terra.js?v=13';
+import {vila,giro,halo} from './vila.js?v=13';
+import {fontes} from './placas.js?v=13';
+import {Gente,geoGente} from './gente.js?v=13';
+import {criaClima} from './clima.js?v=13';
+import {Som} from './som.js?v=13';
+import {roteiro,PES} from './historia.js?v=13';
 const $=q=>document.querySelector(q),PI=Math.PI,S=Math.sin,C=Math.cos,R=Math.random,ang=(a,b)=>Math.atan2(S(a-b),C(a-b));
 const le=(k,d)=>{try{const v=localStorage.getItem('nf_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},gr=(k,v)=>{try{localStorage.setItem('nf_'+k,JSON.stringify(v))}catch(e){}};
 const toque=matchMedia('(pointer:coarse)').matches;if(toque)document.body.classList.add('tq');
@@ -202,7 +202,8 @@ function fisica(dt,l=0,wx=0,wz=0){const F=P.forma,n=Math.max(1,Math.ceil(Math.hy
 if(!J.dentro&&P.z<500){const rr=Math.hypot(P.x,P.z*.98);const u_=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a))),rm=166+60*u_(0,34,P.x)*u_(24,64,P.z);if(rr>rm){P.x*=rm/rr;P.z*=rm/rr}P.z=Math.min(P.z,190);P.x=Math.min(P.x,162)}
 let[g,so]=Z.chao(P.x,P.z,P.y);P.so=so;const fundo=!J.dentro&&!so&&g<AGUA-.5;if(fundo)g=AGUA-.50;const an=P.nada;P.nada=fundo&&P.chao;if(P.nada&&!an){som.ruido(900,.5,.25,'bandpass',300);Mg.solta2(v3(P.x,AGUA+.05,P.z),26,'#dff4ff',2.4)}
 if(P.chao){if(g<P.y-.40){P.chao=false;P.coy=.11;P.vy=0;P.pulos=1}else{P.y+=(g-P.y)*Math.min(1,dt*22);P.vy=0;/* encosta íngreme escorrega */if(!so&&!J.dentro){const gx=H(P.x+.4,P.z)-H(P.x-.4,P.z),gz=H(P.x,P.z+.4)-H(P.x,P.z-.4),s=Math.hypot(gx,gz)/.8;if(s>1.02){const k=Math.min(6,(s-.9)*9);P.x-=gx/(s*.8)*k*dt;P.z-=gz/(s*.8)*k*dt}}}}else{P.coy-=dt;P.vy-=(P.vy>0?14:20)*dt;P.vy=Math.max(P.vy,-19);P.y+=P.vy*dt;if(P.vy<=0&&P.y<=g){P.y=g;const v=-P.vy;P.chao=true;P.pulos=0;P.vy=0;N.soco('baq',-lim(v*.42,.6,4.5));som.passo(J.dentro||so?'madeira':'grama');if(v>6)poeira(v3(P.x,P.y+.05,P.z),8);if(so&&so.pula&&!F){P.chao=false;P.vy=13.2;P.pulos=1;som.nota(240,.35,.14,'sine',0,620);const q=W.bal.find(q=>q.s===so);if(q)q.sq=1;poeira(v3(P.x,P.y,P.z),12,'#ffd9e6')}}}
-if(P.chao&&!P.nada&&g>AGUA)P.ult=[P.x,P.z]}
+if(P.chao&&!P.nada&&g>AGUA+1){P.ul2=P.ul2||[P.x,P.z];if(Math.hypot(P.x-P.ul2[0],P.z-P.ul2[1])>2.5){P.ult=P.ul2;P.ul2=[P.x,P.z]}}
+/* o mar devolve: a encosta é íngreme demais para subir nadando */if(P.nada&&P.z>150&&!J.dentro){P.mar_=(P.mar_||0)+dt;if(P.mar_>2.2&&!P.volta_){P.volta_=1;(async()=>{J.modo='cena';som.ruido(500,.8,.22,'lowpass',160);await fade(1,.35);const u=P.ult&&P.ult[1]<500&&H(...P.ult)>AGUA+1?P.ult:J.chk||[60,154];leva(u[0],u[1],J.chk&&u===J.chk?J.chk[2]:PI/2);J.modo='jogo';nota('O mar devolveu o Nim',null,2);await fade(0,.45);P.mar_=0;P.volta_=0})()}}else if(!P.volta_)P.mar_=0}
 /* andar sozinho nas cenas */
 const nimVai=(pts,vel=2.6)=>new Promise(r=>{P.auto={pts:pts.map(p=>[...p]),vel,r}});
 function sozinho(dt){const a=P.auto;if(!a){P.vx*=1-Math.min(1,dt*10);P.vz*=1-Math.min(1,dt*10);if(Math.hypot(P.vx,P.vz)<.05)P.vx=P.vz=0}else{const[x,z]=a.pts[0],dx=x-P.x,dz=z-P.z,d=Math.hypot(dx,dz);if(d<.22){a.pts.shift();if(!a.pts.length){P.auto=null;a.r()}}else{P.yaw+=ang(giro(dx,dz),P.yaw)*Math.min(1,dt*9);P.vx=dx/d*a.vel;P.vz=dz/d*a.vel}}if(P.preso){P.vx=P.vz=P.vy=0;P.v=0;return}fisica(dt);P.v=Math.hypot(P.vx,P.vz)}

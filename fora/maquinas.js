@@ -1,7 +1,7 @@
 /* Nim: as máquinas. Quem patrulha, quem agarra, quem etiqueta e quem manda */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss} from './escultor.js?v=12';
-import {Obra,box,cil,esf,tor} from './vila.js?v=12';
+import {v3,lim,mix,ss} from './escultor.js?v=13';
+import {Obra,box,cil,esf,tor} from './vila.js?v=13';
 const PI=Math.PI,S=Math.sin,C=Math.cos,R=Math.random,ang=(a,b)=>Math.atan2(S(a-b),C(a-b));
 /* vida, velocidade, alcance do golpe, altura do balão, fala */
 const TIPO={

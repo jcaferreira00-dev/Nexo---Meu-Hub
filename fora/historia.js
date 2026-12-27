@@ -1,11 +1,11 @@
 /* Nim: Lado de Fora. A história inteira. (João: pare aqui e vá jogar.) */
 import * as T from './three.module.min.js';
-import {maquinas} from './maquinas.js?v=12';
-import {casinhos} from './casinhos.js?v=12';
-import {casos} from './casos.js?v=12';
-import {Z0} from './lugares.js?v=12';
-import {Zs} from './cidade.js?v=12';
-import {PES,PADR,PISTA,CAPS} from './textos.js?v=12';
+import {maquinas} from './maquinas.js?v=13';
+import {casinhos} from './casinhos.js?v=13';
+import {casos} from './casos.js?v=13';
+import {Z0} from './lugares.js?v=13';
+import {Zs} from './cidade.js?v=13';
+import {PES,PADR,PISTA,CAPS} from './textos.js?v=13';
 export {PES};
 const S_=Math.sin,C_=Math.cos,R=Math.random,PI=Math.PI;
 export function roteiro(A){const{J,P,G,V,W,Z,H,OE,N,Cm,INT,FALA,ALV,LUG,giro,som,Mg,U,cena,toque,diz,esco,conversa,nota,conhece,obj,cartao,capa,bark,salva,poe,tiraG,vai,plano,camLivre,fade,espera,nimVai,leva,cron,empurra,v3,lim,mix,ss,poeira,hal}=A,S=()=>A.S(),$=A.sel;
@@ -80,7 +80,9 @@ const RUAC=[['x0','Já curtiu o meu café?'],['x1','Ele disse vire à esquerda. 
 const PADRAO={};for(const k in PADR){let i=0;PADRAO[k]=()=>f(PADR[k][i++%PADR[k].length],1);PADRAO[k].pad=1}
 const M=[],X={f,I,IC,tiraI,setT,LR,qt,at,porta,casa,bilhete,OP,X:X_,chk,S,pad:k=>PADRAO[k],MQ,CI,SL,Zs,zC,LUZ,sala,fora,pista,temP,mostra,quadro,pensa,segue,rua,vila,cidade,pads,alvo,dica,tecla,onda,fecha,titulo,passa,passaPorta,banco,pegadas,moM,PISTA,poeBola,bo,limpa,M,cxM,giro,abre:()=>abre()};
 const AZ=casinhos(A,X);X.AZ=AZ;casos(A,X);
-function monta(){const s=S(),m=M[s.d];limpa();fora();J.h=J.hA=m.h?.[Math.min(s.p,m.h.length-1)]??9.4;J.clima='dia';m.p[s.p]();banco();if(!m.semAz)AZ.monta()}
+function monta(){const s=S(),m=M[s.d];limpa();fora();J.h=J.hA=m.h?.[Math.min(s.p,m.h.length-1)]??9.4;J.clima='dia';m.p[s.p]();banco();if(!m.semAz)AZ.monta();
+/* mudou de lugar e o Nim ficou no antigo (dentro de uma sala que já não está lá): vai para o começo do passo */
+if(J.chk&&(!J.dentro&&P.z>500||J.dentro&&Math.abs(P.z-J.chk[1])>60)){J.con=null;J.cine=null;leva(...J.chk);J.escuro=1;fade(0,.5)}}
 let tk=0;
 function passo(dt){const s=S();
 if(J.levF){const K_=A.K,l=Math.hypot((K_.d||0)-(K_.e||0)+A.joy.x+(K_.gx||0),(K_.f||0)-(K_.t||0)-A.joy.y-(K_.gy||0));if(l>.3||A.A_.pula||A.A_.usa)lev()}
