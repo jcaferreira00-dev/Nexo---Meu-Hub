@@ -1,17 +1,17 @@
 /* Segunda-feira: núcleo. Controle, câmera, conversas, caderno, mapa, magia, quem apagou, vigias e o laço */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss} from './escultor.js?v=11';
-import {U,Filme} from './render.js?v=11';
-import {criaNim} from './nim.js?v=11';
-import {criaMagia,CORES} from './magia.js?v=11';
-import {criaForma} from './formas.js?v=11';
-import {terra,H,LUG,VIAS,TRILHA,AGUA,ME,NG,alt} from './terra.js?v=11';
-import {vila,giro,halo} from './vila.js?v=11';
-import {fontes} from './placas.js?v=11';
-import {Gente,geoGente} from './gente.js?v=11';
-import {criaClima} from './clima.js?v=11';
-import {Som} from './som.js?v=11';
-import {roteiro,PES} from './roteiro.js?v=11';
+import {v3,lim,mix,ss} from './escultor.js?v=12';
+import {U,Filme} from './render.js?v=12';
+import {criaNim} from './nim.js?v=12';
+import {criaMagia,CORES} from './magia.js?v=12';
+import {criaForma} from './formas.js?v=12';
+import {terra,H,LUG,VIAS,TRILHA,AGUA,ME,NG,alt} from './terra.js?v=12';
+import {vila,giro,halo} from './vila.js?v=12';
+import {fontes} from './placas.js?v=12';
+import {Gente,geoGente} from './gente.js?v=12';
+import {criaClima} from './clima.js?v=12';
+import {Som} from './som.js?v=12';
+import {roteiro,PES} from './roteiro.js?v=12';
 const $=q=>document.querySelector(q),PI=Math.PI,S=Math.sin,C=Math.cos,R=Math.random,ang=(a,b)=>Math.atan2(S(a-b),C(a-b));
 const le=(k,d)=>{try{const v=localStorage.getItem('seg_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},gr=(k,v)=>{try{localStorage.setItem('seg_'+k,JSON.stringify(v))}catch(e){}};
 const toque=matchMedia('(pointer:coarse)').matches;if(toque)document.body.classList.add('tq');
@@ -119,7 +119,10 @@ function camCon(dt){const c=J.con,g=c.g;if(!c.cam)ladoCam();const e=c.q==='nim'?
 /* ---------- avisos, objetivo, conhecidos ---------- */
 const nota=(t,img,d=2.6)=>{const n=$('#nt');n.innerHTML='';if(img){const i=new Image();i.src=img;n.appendChild(i)}n.appendChild(document.createTextNode(t));n.classList.remove('off');J.ntT=d};
 function conhece(id,n=2){const a=Sv.pes[id]||0;if(a>=n)return;Sv.pes[id]=n;J.nov=id;if(n===2&&a<2){som.conhece();nota(PES[id].nome+' entrou no caderno',retrato(id))}else if(n===1)nota('Alguém novo no caderno',retrato(id));if(J.dl&&J.dl.q===id)dgN.textContent=nomeDe(id)}
-const obj=(t,alvo=null)=>{J.ob=t||'';J.alvo=alvo;const o=$('#ob');o.textContent=J.ob;o.classList.toggle('off',!J.ob)};
+/* no celular a dica aparece, espera um pouco e encolhe para uma bolinha ao lado do fogo e gelo: zzz quando falta dormir, alfinete no resto. Tocar abre e fecha. */
+let obU='';const encolhe=(v,seg=6)=>{J.obT=v?0:seg;$('#st').classList.toggle('enc',v)};
+const obj=(t,alvo=null)=>{J.ob=t||'';J.alvo=alvo;const o=$('#ob');o.classList.toggle('off',!J.ob);if(!J.ob)return;o.firstElementChild.textContent=J.ob;o.classList.toggle('zzz',/^Durma|dormir/i.test(J.ob));if(!toque)return;o.setAttribute('aria-label',J.ob);const k=Sv.d+J.ob;if(k===obU)return;const so=k.replace(/\d+/g,'')===obU.replace(/\d+/g,'');obU=k;encolhe(false,so?2.6:6);const c=getComputedStyle(o),mx=parseFloat(c.maxWidth)-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-parseFloat(c.borderLeftWidth);if(mx>80)justo(o.firstElementChild,mx,mx)};
+if(toque)$('#ob').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();encolhe(!$('#st').classList.contains('enc'))});
 const ficha=n=>{Sv.fi=Math.max(0,Sv.fi+n);if(n>0){som.moeda();hoje().fi+=n}},/* duas metades: fogo (fo) e gelo (ge), de 0 a 6. O que sobra nele é como ele fica */
 energia=()=>{if(Sv.fo===undefined||Math.abs(Sv.fo+Sv.ge-Sv.ch)>.02){Sv.fo=Math.min(6,Math.ceil(Sv.ch/2));Sv.ge=Math.max(0,Math.min(6,Sv.ch-Sv.fo))}},hoje=()=>Sv.dia||(Sv.dia={fo:0,ge:0,fi:0,pg:0}),chama=n=>{energia();if(n>0)for(let i=0;i<n;i++){if(Sv.fl.cont===1){Sv.fo=Math.min(6,Sv.fo+1);continue}if(Sv.fo<=Sv.ge?Sv.fo<6:Sv.ge>=6)Sv.fo=Math.min(6,Sv.fo+1);else Sv.ge=Math.min(6,Sv.ge+1)}else{let q=-n;const a=Math.min(q,Sv.fo);Sv.fo-=a;q-=a;Sv.ge=Math.max(0,Sv.ge-q)}Sv.ch=Sv.fo+Sv.ge},gasta=(k,n=1,c=1)=>{energia();Sv[k]=Math.max(0,Sv[k]-n);Sv.ch=Sv.fo+Sv.ge;hoje()[k]+=c},animo=()=>{energia();return(Sv.fo-Sv.ge)/6},estado=()=>{const a=animo();return a>.6?'quente':a<-.6?'frio':''};
 const cartao=async(t,d=3)=>{const p=$('#preto').firstChild;p.textContent=t;p.style.opacity=1;await espera(d);p.style.opacity=0;await espera(.7)};
@@ -220,7 +223,7 @@ if(V.solO.visible){V.solO.rotation.y+=dt*.1;V.solH.material.opacity=.55*V.solK.v
 /* ---------- tela ---------- */
 const pj=v3(),ptela=(x,y,z)=>{pj.set(x,y,z).project(cam);return[(pj.x*.5+.5)*cenL,(-pj.y*.5+.5)*cenA,pj.z<1]};
 const LEV={rot:'Levantar'};let hs='';function hud(dt){const jg=J.modo==='jogo';document.body.classList.toggle('jg',jg);$('#hud').classList.toggle('off',!(jg||J.modo==='conversa'));$('#st').style.visibility=jg?'':'hidden';if(J.sent)act(LEV);else if(!jg)act(null);const s=Sv.ch+'|'+Sv.fo+'|'+Sv.ge+'|'+Sv.fi;if(s!==hs){hs=s;energia();$('#cch').classList.toggle('sf',Sv.fo<1);$('#cch').classList.toggle('sg',Sv.ge<1);$('#cch').setAttribute('aria-label',`Fogo ${Sv.fo|0} de 6, gelo ${Sv.ge|0} de 6`);{const e=estado();$('#cch').classList.toggle('qt',e==='quente');$('#cch').classList.toggle('fr',e==='frio')}$('#nfi').textContent=Sv.fi;$('#cfi').classList.toggle('off',!Sv.fi&&!Sv.fl.ficha)}
-if(J.ntT>0&&(J.ntT-=dt)<=0)$('#nt').classList.add('off');
+if(J.ntT>0&&(J.ntT-=dt)<=0)$('#nt').classList.add('off');if(jg&&J.obT>0&&(J.obT-=dt)<=0)encolhe(true);
 if(J.dl){const d=J.dl;if(d.n<d.t.length){d.n=Math.min(d.t.length,d.n+dt*52);escreve(d,d.n|0)}if(d.n>=d.t.length&&!d.fe){d.fe=1;escreve(d,d.t.length);dgI.style.visibility=''}poeBalao(d)}
 /* quem tem algo a dizer ganha um balãozinho; favor aceito ganha um marcador menor */
 const FV=rot_.FV;if((J.tq=(J.tq||0)-dt)<=0){J.tq=.3;for(const k in SAB)SAB[k].e=jg&&!J.dentro&&G[k].vis&&!G[k].mudo&&Math.hypot(G[k].x-P.x,G[k].z-P.z)<17?FV.estado(k):0;J.fvA=jg?FV.alvo():null}
