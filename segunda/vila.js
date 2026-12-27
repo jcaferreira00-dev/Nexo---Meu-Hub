@@ -1,8 +1,8 @@
 /* Segunda-feira: o que foi construído. Vila, Fornalha, lago, serra e os interiores */
 import * as T from '../lume/three.module.min.js';
-import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=1';
-import {patch,U,RELEVO} from './render.js?v=1';
-import {H,LUG,TRILHA,AGUA} from './terra.js?v=1';
+import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=2';
+import {patch,U,RELEVO} from './render.js?v=2';
+import {H,LUG,TRILHA,AGUA} from './terra.js?v=2';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 export const giro=(dx,dz)=>Math.atan2(-dz,dx);
 const M4=new T.Matrix4(),Q4=new T.Quaternion(),E4=new T.Euler();
@@ -25,7 +25,7 @@ o.p(cil(.62,.62,.16,24),mad,[w+.02,.85,0],[1,1,1.15],[0,0,PI/2]).p(tor_(.66,.09)
 const jan=(x,y,z,g)=>{o.p(cil(.40,.40,.10,18),'#ffd58a',[x,y,z],1,[PI/2,0,-g],1).p(tor_(.42,.07),mad,[x,y,z],1,[0,g+PI/2,0]).p(box(.05,.8,.05),mad,[x,y,z]).p(box(Math.abs(C(g))>.5?.05:.8,.05,Math.abs(C(g))>.5?.8:.05),mad,[x,y,z])};
 if(d>1.9){jan(w+.03,1.45,d*.62,0);jan(w+.03,1.45,-d*.62,0)}jan(.2,1.4,d+.03,PI/2);jan(.2,1.4,-d-.03,PI/2);if(!tor)o.p(cil(.24,.30,1.5,10),'#a08a72',[-w*.45,h+1.1,d*.35]).p(cil(.34,.30,.16,10),'#7d6a56',[-w*.45,h+1.85,d*.35]);
 /* vasos */for(const s of[-1,1])if(r()<.8)o.p(cil(.24,.17,.36,12),'#c07850',[w+.62,.15,s*1.15]).p(esf(.30,10,8),r()<.5?'#5f9c3f':'#d8607a',[w+.62,.46,s*1.15],[1,.8,1])}
-const tor_=(r,t)=>tor(r,t,8,26);
+const tor_=(r,t)=>tor(r,t,6,18);
 export async function vila(Q,c,K,prog=async()=>{}){const Z=K.Z,M=K.M=materiais(),V=K.V={placas:{},casas:{},post:[],pontos:{}},R=sorte(9);
 let o=new Obra();
 /* vila: [nome, ângulo, raio, casa] */
@@ -51,7 +51,7 @@ for(const a of[10,72,140,190,250,300])poste(C(a*PI/180)*11.2,S(a*PI/180)*11.2);f
 V.malha=o.malha(c,M.arq);
 await prog('Acendendo a Fornalha',62);
 /* ---------- a Fornalha ---------- */
-{o=new Obra();const x=96,z=-37,y=5.2,g=giro(-28,9),A=V.forn={x,z,y,g};o.em(x,y,z,g);const f=une(.5,cx(0,4.6,0,8.5,5.4,11.5,1.6),cx(-2,9.6,0,5.2,2.2,8.2,1.2));const bo=cap(8.2,.6,0,8.2,2.0,0,2.35),ol=(k)=>eli(8.8,6.6,k*4.6,1.4,1.35,1.35);const F=tira(.3,tira(.25,f,(a,b,d)=>Math.min(bo(a,b,d),cx(8.6,.2,0,2,1.6,2.35)(a,b,d))),(a,b,d)=>Math.min(ol(1)(a,b,d),ol(-1)(a,b,d)));const pb=c3('#f6e6c8'),pt=c3('#e27a52'),pr=c3('#4a1c14');o.p(esculpe(F,[-9.6,-1.2,-12.6],[9.6,12.6,12.6],Q.casa*2,(a,b,d,nx)=>{const m=ss(.35,-.1,Math.min(bo(a,b,d),ol(1)(a,b,d),ol(-1)(a,b,d)))*(a>6?1:0);const k=ss(3.1,2.8,b+rui3(a*.4,1,d*.4)*.12);let q=pb.map((v,i)=>mix(v,pt[i],k)*(.92+.12*rui3(a*.6,b*.6,d*.6)));return q.map((v,i)=>mix(v*1.22,pr[i],m))},.6),null);
+{o=new Obra();const x=96,z=-37,y=5.2,g=giro(-28,9),A=V.forn={x,z,y,g};o.em(x,y,z,g);const f=une(.5,cx(0,4.6,0,8.5,5.4,11.5,1.6),cx(-2,9.6,0,5.2,2.2,8.2,1.2));const bo=cap(8.2,.6,0,8.2,2.0,0,2.35),ol=(k)=>eli(8.8,6.6,k*4.6,1.4,1.35,1.35);const F=tira(.3,tira(.25,f,(a,b,d)=>Math.min(bo(a,b,d),cx(8.6,.2,0,2,1.6,2.35)(a,b,d))),(a,b,d)=>Math.min(ol(1)(a,b,d),ol(-1)(a,b,d)));const pb=c3('#f6e6c8'),pt=c3('#e27a52'),pr=c3('#4a1c14');o.p(esculpe(F,[-9.6,-1.2,-12.6],[9.6,12.6,12.6],Q.casa*1.7,(a,b,d,nx)=>{const m=ss(.35,-.1,Math.min(bo(a,b,d),ol(1)(a,b,d),ol(-1)(a,b,d)))*(a>6?1:0);const k=ss(3.1,2.8,b+rui3(a*.4,1,d*.4)*.12);let q=pb.map((v,i)=>mix(v,pt[i],k)*(.92+.12*rui3(a*.6,b*.6,d*.6)));return q.map((v,i)=>mix(v*1.22,pr[i],m))},.6),null);
 for(const s of[-1,1])o.p(esf(1.15,18,12),'#ff9a3c',[8.35,6.6,s*4.6],[.45,1,1],[0,0,0],1.6).p(tor_(1.45,.16),'#8a4a34',[8.6,6.6,s*4.6],1,[0,PI/2,0]);o.p(box(.5,5.4,4.4),'#ff7a24',[6.3,1.9,0],1,[0,0,0],1.6).p(box(3,.12,4.6),'#8a6a52',[9.2,.0,0]);
 for(let k=0;k<3;k++){const zz=(k-1)*5.6;o.p(cil(.95,1.35,9,18),'#e8d2ae',[-4.4,14.5,zz]).p(cil(1.02,1.02,1.1,18),'#d8604a',[-4.4,17.2,zz]).p(cil(1.2,1.0,.5,18),'#8a4a34',[-4.4,19,zz]);(V.chamine=V.chamine||[]).push(v3(x+C(g)*-4.4+S(g)*zz,y+19.4,z-S(g)*-4.4+C(g)*zz))}
 Z.cx(x,z,8.5,11.5,y-2,y+10,g);const at=(a,b)=>[x+C(g)*a+S(g)*b,z-S(g)*a+C(g)*b];V.noForn=at;
@@ -64,7 +64,7 @@ K.caixa=(ob,x,z,e,y0,g0=0)=>{ob.em(x,y0,z,g0,e).p(K.caixaGeo,null);Z.cx(x,z,.40*
 for(const[a,b,e]of[[14,-8,1.6],[14.4,-10,1.4],[12.6,-9.2,1.5],[13,11,1.5],[-3+3,13.6,1.4],[-6.4,13.8,1.6],[-7.8,14,1.3]]){const[u,w]=at(a,b);K.caixa(o,u,w,e,H(u,w)-.02,g+R()*.5)}
 K.som_(x,z,13,.5);V.fmalha=o.malha(c,M.arq)}
 /* outdoors no campo */
-{o=new Obra();const od=(x,z,g,ls,w,h,cf)=>{const y=H(x,z);o.em(x,y,z,g);for(const s of[-1,1]){o.p(cil(.12,.14,3.4,8),'#6e4a2e',[-.1,1.5,s*w*.36]);Z.cil(x+S(g)*s*w*.36,z+C(g)*s*w*.36,.16,y-1,y+3.4,{fino:1})}o.p(box(.14,h+.25,w+.25),'#6e4a2e',[-.04,3.4,0]);const m=placa(c,ls,w,h,{f:cf,e:56});m.position.set(x+C(g)*.05,y+3.4,z-S(g)*.05);m.rotation.y=g+PI/2;const m2=m.clone();m2.position.set(x-C(g)*.13,y+3.4,z+S(g)*.13);m2.rotation.y=g-PI/2;c.add(m2);return m};
+{o=new Obra();const od=(x,z,g,ls,w,h,cf)=>{const y=H(x,z);o.em(x,y,z,g);for(const s of[-1,1]){o.p(cil(.12,.14,3.4,8),'#6e4a2e',[-.1,1.5,s*w*.36]);Z.cil(x+S(g)*s*w*.36,z+C(g)*s*w*.36,.16,y-1,y+3.4,{fino:1})}o.p(box(.14,h+.25,w+.25),'#6e4a2e',[-.04,3.4,0]);const m=placa(c,ls,w,h,{f:cf,e:56});m.position.set(x+C(g)*.05,y+3.4,z-S(g)*.05);m.rotation.y=g+PI/2;const m2=m.clone();m2.position.set(x-C(g)*.13,y+3.4,z+S(g)*.13);m2.rotation.set(0,g-PI/2,0);c.add(m2);return m};
 V.placas.moda=od(27,-10,giro(-1,.5),[['ESTA SEMANA:',.5,'#fff'],['AZUL',1.0,'#fff']],4.6,2.1,'#3f6fd8');od(-28,8,giro(1,-.35),[['O SOL É GRÁTIS.',.5,'#2f7a5a'],['A SOMBRA É DO TÉO.',.5,'#d8506a']],4.8,1.7,'#fff4d6');od(14,44,giro(-.3,-1),[['VOCÊ JÁ SE RENOVOU HOJE?',.5,'#c2316a']],5.2,1.3,'#ffe6ee');od(60,-36,giro(-1,.2),[['HOJE É O PRIMEIRO DIA',.42,'#fff'],['DO RESTO DO SEU TURNO',.42,'#fff']],4.8,1.6,'#d8604a')}
 /* flores que lançam para o alto */
 {const g=esculpe((x,y,z)=>{const a=Math.atan2(z,x),r=Math.hypot(x,z),q=.62+.26*Math.abs(C(a*3)),d=Math.max((r-q)*.7,Math.abs(y-.92-.34*r*r)-.055);return Math.min(d,eli(0,.95,0,.27,.13,.27)(x,y,z),cap(0,-.1,0,0,.9,0,.075,.06)(x,y,z),eli(.25,.18,0,.30,.05,.13)(x,y,z),eli(-.2,.28,.12,.26,.05,.12)(x,y,z))},[-1.05,-.15,-1.05],[1.05,1.5,1.05],.05,(x,y,z)=>{const r=Math.hypot(x,z);return y<.84?c3('#5f9c3f'):r<.27?c3('#ffc83a'):c3('#ffffff').map(v=>v*mix(.62,1,ss(.2,.75,r)))},.2);const L=[[38,78],[44,86],[30,90],[24,72],[46,70],[12,62],[-20,52],[-36,-30],[40,8],[-40,10],[62,58],[20,104]];const cs=['#ff7aa2','#ffb03a','#b48aff','#ff6a4a','#7ac8ff'];K.bal=L.map(([x,z],i)=>{const y=H(x,z),e=1.35,m=new T.Mesh(g,K.mFlor=K.mFlor||patch(new T.MeshLambertMaterial({vertexColors:true}),{fc:'diffuseColor.rgb*=.85+.3*tri(vO,nG,1.2).g;',fe:'{vec3 v=normalize(vW-cameraPosition);totalEmissiveRadiance+=diffuseColor.rgb*(.08+pow(max(dot(v,uSol),0.),3.)*.5);}'}));const mt=K['mf'+i%5]=K['mf'+i%5]||(()=>{const a=K.mFlor.clone();a.onBeforeCompile=K.mFlor.onBeforeCompile;a.customProgramCacheKey=K.mFlor.customProgramCacheKey;a.color.set(cs[i%5]);return a})();m.material=mt;m.position.set(x,y,z);m.scale.setScalar(e);m.rotation.y=i;m.castShadow=m.receiveShadow=true;c.add(m);const s=Z.cil(x,z,.85*e,y+.7,y+1.18*e,{pula:1});K.som_(x,z,1.1,.7);return{m,s,e,sq:0}})}

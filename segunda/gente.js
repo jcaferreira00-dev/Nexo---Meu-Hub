@@ -1,7 +1,7 @@
 /* Segunda-feira: os moradores. Um corpo esculpido inteiro por pessoa, pelo de pelúcia, olhos de vidro e tudo animado na placa de vídeo */
 import * as T from '../lume/three.module.min.js';
-import {v3,lim,mix,ss,sorte,cap,eli,eliR,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=1';
-import {patch,U} from './render.js?v=1';
+import {v3,lim,mix,ss,sorte,cap,eli,eliR,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=2';
+import {patch,U} from './render.js?v=2';
 const PI=Math.PI,S=Math.sin,C=Math.cos,mc=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k));
 /* partes: 0 corpo, 1/2 braços, 3/4 pés, 5/6 orelhas, 7 rabo, 8 olhos, 9 boca, 10 lenço, 11 mão com objeto */
 const NP=12,esf=(a=16,b=12)=>new T.SphereGeometry(1,a,b);
@@ -21,7 +21,6 @@ const lenco=(b,y,rx,rz,t=.06,x=0,inc=0)=>{b.p(new T.TorusGeometry(1,t/rx,8,30),'
 const boca=(b,x,y,l=.05,h=.035)=>{b.li.push((a,q,d)=>ss(l,l*2.4,Math.hypot(a-x,q-y,d)));b.p(esf(12,8),'#4a1a18',9,0,[x,y,0],[.02,h,l]);b.pv[9]=[x,y,0]};
 const bico=(b,x,y,s,cor,h=1)=>{const g=esculpe((a,q,d)=>Math.max(eli(0,0,0,.15,.075*h,.075)(a,q,d)*.8,-(q+.004)),[-.18,-.03,-.1],[.18,.11,.1],.012,()=>c3(cor)),g2=esculpe((a,q,d)=>Math.max(eli(0,0,0,.115,.05*h,.062)(a,q,d)*.8,q-.002),[-.15,-.08,-.1],[.15,.03,.1],.012,()=>c3(cor).map(v=>v*.75));b.p(g,null,0,0,[x,y,0],s);b.p(g2,null,9,0,[x,y,0],s);b.pv[9]=[x-.05,y+.02,0]};
 const cz=(x,y,z,w,f=9)=>rui3(x*f,y*f,z*f)*w;
-const E_={alto:.026,baixo:.038};
 /* ---------- quem é quem ---------- */
 const FICHA={
 alba:{fala:[300,'sine'],alt:1.42,ir:'#c8862a',fu:.050,f(b,e){const ti=c3('#c9a27c'),cl=c3('#fbefd8'),es=c3('#8a6448'),f=une(.12,eli(0,.56,0,.40,.55,.40),eli(.02,1.02,0,.37,.33,.41),cap(-.02,1.24,.23,-.07,1.44,.33,.09,.02),cap(-.02,1.24,-.23,-.07,1.44,-.33,.09,.02));b.p(esculpe(f,[-.6,-.1,-.6],[.6,1.55,.6],e,(x,y,z)=>{const d=Math.hypot((y-1.03)*1.05,Math.abs(z)-.155);let c=mc(ti,es,ss(.10,-.25,x)*.6+ss(1.2,1.4,y)*.7);c=mc(c,cl,ss(.21,.15,d+cz(x,y,z,.02))*ss(.05,.15,x));const p=ss(.32,.10,Math.hypot((y-.52)*.75,z))*ss(.05,.2,x);c=mc(c,cl,p);return mc(c,es,p*ss(.55,.85,S(y*34+S(z*18)*1.3))*.55)},.06,(x,y,z)=>ss(0,.05,Math.hypot(x-.36,y-.92,z)-.05)),null,0,1);olhos(b,.335,1.04,.155,.105,'#e2c49a',.36,1.05);bico(b,.40,.945,.62,'#e09a3a',1.3);for(const k of[1,-1]){const g=esculpe((x,y,z)=>eli(0,-.24,0,.17,.32,.07)(x,y,z),[-.25,-.62,-.12],[.25,.14,.12],e,(x,y)=>mc(ti,es,ss(.0,-.5,y+cz(x,y,0,.1,14))),.02);b.p(g,null,k>0?1:2,.8,[0,.80,k*.375],1,[k*-.12,0,0])}b.pv[1]=[0,.80,.36];b.pv[2]=[0,.80,-.36];pes(b,.08,.14,.11,'#e09a3a');lenco(b,.77,.375,.385,.075,.01)}},
@@ -44,7 +43,7 @@ const COM=[['#b9a58c','#ece0c8'],['#8fa3a8','#dbe6e6'],['#b58f8f','#f0dcd4'],['#
 for(let n=0;n<6;n++)FICHA['c'+n]={fala:[240+n*50,'sine'],alt:1.2,ir:'#4a4038',fu:.040,lid:.62,comum:1,f(b,e){const[A,B]=COM[n].map(c3),h=[1.02,1.12,.94,1.2,1.06,.98][n]/1.02,o=n%3,f=une(.09,eli(0,.45*h,0,.34,.45*h,.35),eli(.03,.82*h,0,.27,.25,.28),...(o===0?[eli(-.02,1.05*h,.17,.05,.10,.09),eli(-.02,1.05*h,-.17,.05,.10,.09)]:o===1?[cap(-.02,1.0*h,.15,-.05,1.26*h,.20,.07,.02),cap(-.02,1.0*h,-.15,-.05,1.26*h,-.20,.07,.02)]:[cap(.0,1.04*h,0,-.12,1.22*h,0,.06,.015)]));b.p(esculpe(f,[-.5,-.05,-.5],[.5,1.45*h,.5],e*1.15,(x,y,z)=>{let c=mc(A,A.map(v=>v*.6),ss(.05,-.3,x)*.7);c=mc(c,B,ss(.30,.14,Math.hypot((y-.42*h)*.8,z))*ss(.05,.2,x));return mc(c,B,ss(.17,.10,Math.hypot((y-.77*h)*1.3,z))*ss(.12,.2,x)*.8)},.06),null,0,1);olhos(b,.245,.87*h,.115,.056,COM[n][0],.42,1.1);b.p(esf(10,8),'#4a342c',0,0,[.30,.80*h,0],[.022,.020,.030]);boca(b,.285,.735*h,.035,.014);bracos(b,.03,.62*h,.27,.32,.06,COM[n][0],COM[n][0],.8,.4);pes(b,.06,.13,.10,COM[n][0]);lenco(b,.655*h,.245,.255,.06,.02)}};
 export const QUEM=Object.keys(FICHA);
 const cache={};
-export function geoGente(id,q=0){const k=id+q;if(cache[k])return cache[k];const F=FICHA[id],b=new Boneco();b.pv=[...Array(NP)].map(()=>[0,0,0]);F.f(b,q?E_.alto:E_.baixo);return cache[k]={g:b.geo(),pv:b.pv,F}}
+export function geoGente(id,q=.042){const k=id+q;if(cache[k])return cache[k];const F=FICHA[id],b=new Boneco();b.pv=[...Array(NP)].map(()=>[0,0,0]);F.f(b,F.comum?q*1.12:q);return cache[k]={g:b.geo(),pv:b.pv,F}}
 const LV=[0,1,2,3,4,5,6,7,8].map(()=>new T.Matrix4());
 export class Gente{constructor(cena,id,Q,o={}){const{g,pv,F}=geoGente(id,Q.gen);this.id=id;this.F=F;this.alt=F.alt;this.cena=cena;const u=this.u={uPv:{value:pv.map(p=>v3(...p))},uAn:{value:pv.map(()=>new T.Vector4(0,0,1,0))},uSq:{value:new T.Vector4(1,1,0,0)},uFu:{value:F.fu||.001},uCa:{value:Q.pg+1},uMo:o.moda||U.uModa,uIr:{value:new T.Color(F.ir)},uLid:{value:F.lid||1.3},uDe:{value:95},uCin:{value:0}};this.g=new T.Group();const m=this.m=new T.Mesh(g,mat({...u,uOf:{value:0}}));m.castShadow=m.receiveShadow=true;this.g.add(m);if(F.fu&&Q.pg){const i=this.pelo=new T.InstancedMesh(g,mat({...u,uOf:{value:1}}),Q.pg);for(let k=0;k<Q.pg;k++)i.setMatrixAt(k,LV[0]);i.boundingSphere=g.boundingSphere.clone();i.castShadow=false;i.receiveShadow=true;this.g.add(i)}m.geometry.boundingSphere.radius*=1.15;cena.add(this.g);Object.assign(this,{x:0,y:0,z:0,yaw:0,ya:0,v:0,fase:Math.random()*6,pisca:Math.random()*4,fala:0,humor:'normal',t:Math.random()*9,sq:0,sqv:0,vis:true,braco:0,senta:0})}
 /* humor: normal, triste, feliz, medo, dorme, cansado, danca, trabalha, acena, olhaceu */
