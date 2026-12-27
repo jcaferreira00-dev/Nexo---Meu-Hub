@@ -1,9 +1,9 @@
 /* Nim: a história inteira. (João: pare aqui e vá jogar.) */
 import * as T from './three.module.min.js';
-import {maquinas} from './maquinas.js?v=9';
-import {azuis} from './azuis.js?v=9';
-import {TRILHA} from './terra.js?v=9';
-import {Z0} from './lugares.js?v=9';
+import {maquinas} from './maquinas.js?v=10';
+import {azuis} from './azuis.js?v=10';
+import {TRILHA} from './terra.js?v=10';
+import {Z0} from './lugares.js?v=10';
 const S_=Math.sin,C_=Math.cos,R=Math.random,PI=Math.PI;
 export const PES={
 nim:{nome:'Nim',antes:'Eu',txt:()=>'Eu. Pergunto demais. Quero um domingo.'},
