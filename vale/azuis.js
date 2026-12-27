@@ -1,6 +1,6 @@
 /* Vale de Nim: os favores. Nenhum trava a história. Todos contam no domingo. */
 import * as T from './three.module.min.js';
-import {PES} from './historia.js?v=5';
+import {PES} from './historia.js?v=6';
 const C_=Math.cos,S_=Math.sin,R=Math.random;
 export function azuis(A,X){const{J,P,G,V,H,Z,INT,FALA,ALV,som,Mg,cena,esco,nota,obj,cartao,poe,plano,camLivre,espera,leva,conversa,v3,hal,cron,bark,giro,toque,LUG}=A,{f,I,IC,tiraI,setT,LR,casa,S}=X;
 const az=()=>S().az||(S().az={}),ACH=[];
