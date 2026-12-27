@@ -1,5 +1,5 @@
 /* Segunda-feira: o que cada um sabe e o que cada um quer em troca. (João: pare aqui e vá jogar.) */
-import * as T from '../lume/three.module.min.js';
+import * as T from './three.module.min.js';
 const S_=Math.sin,C_=Math.cos,PI=Math.PI;
 /* quando ele está igualzinho a quem está na frente */
 export const IGUAL={

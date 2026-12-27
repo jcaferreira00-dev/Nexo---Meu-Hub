@@ -1,5 +1,5 @@
 /* Lume: escultor. As formas são campos de distância; a malha sai deles por "surface nets", lisa e inteira. */
-import * as T from '../lume/three.module.min.js';
+import * as T from './three.module.min.js';
 export const v3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),lim=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,k)=>a+(b-a)*k,ss=(a,b,x)=>{x=lim((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 export const sorte=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const pr=new Uint8Array(512);{const R=sorte(11),q=[...Array(256).keys()];for(let i=255;i>0;i--){const j=R()*(i+1)|0;[q[i],q[j]]=[q[j],q[i]]}for(let i=0;i<512;i++)pr[i]=q[i&255]}
