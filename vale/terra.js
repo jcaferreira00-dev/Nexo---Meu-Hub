@@ -1,7 +1,7 @@
 /* Segunda-feira: o vale. Relevo, caminhos, água, céu, capim, flores, árvores e a colisão */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=8';
-import {patch,U,RELEVO} from './render.js?v=8';
+import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=9';
+import {patch,U,RELEVO} from './render.js?v=9';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 export const NG=257,CE=1.5,ME=192,AGUA=0;
 export const LUG={vila:[0,0],forn:[88,-34],lago:[-90,44],ilha:[-94,48],bosque:[-72,-66],campo:[34,84],serra:[8,-152],pe:[-20,-94],pier:[-52,34],casa:[-19,41],patio:[-15.4,47.6]};

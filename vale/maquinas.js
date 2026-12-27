@@ -1,7 +1,7 @@
-/* Vale de Nim: as máquinas. Quem patrulha, quem agarra, quem etiqueta e quem manda */
+/* Nim: as máquinas. Quem patrulha, quem agarra, quem etiqueta e quem manda */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss} from './escultor.js?v=8';
-import {Obra,box,cil,esf,tor} from './vila.js?v=8';
+import {v3,lim,mix,ss} from './escultor.js?v=9';
+import {Obra,box,cil,esf,tor} from './vila.js?v=9';
 const PI=Math.PI,S=Math.sin,C=Math.cos,R=Math.random,ang=(a,b)=>Math.atan2(S(a-b),C(a-b));
 /* vida, velocidade, alcance do golpe, altura do balão, fala */
 const TIPO={
@@ -59,6 +59,7 @@ else if(e.e==='agarra'){/* arrasta; solta com fogo, rabo ou esquiva insistente *
 e.vx*=1-Math.min(1,dt*(e.lanc>0?.4:5));e.vz*=1-Math.min(1,dt*(e.lanc>0?.4:5));e.x+=(C(e.yaw)*v+e.vx)*dt;e.z+=(-S(e.yaw)*v+e.vz)*dt;
 if(e.col){const[a,b,r]=e.col,p=e.x-a,q=e.z-b,l=Math.hypot(p,q);if(l>r){e.x=a+p/l*r;e.z=b+q/l*r}}
 for(const q of L)if(q!==e&&q.e!=='cai'){const a=e.x-q.x,b=e.z-q.z,l=Math.hypot(a,b),m=.95;if(l<m&&l>.01){e.x+=a/l*(m-l)*.5;e.z+=b/l*(m-l)*.5}}
+/* preso atrás de casa ou cerca: reaparece perto, num lugar livre */if(jg&&!e.calma&&!e.col&&!e.alvo&&e.e==='anda'&&!J.dentro){const an=Math.hypot(e.x-(e.lx??e.x),e.z-(e.lz??e.z));e.lx=e.x;e.lz=e.z;e.pz=d>D.alc&&(an<v*dt*.45||d>16)?(e.pz||0)+dt:Math.max(0,(e.pz||0)-dt*2);if(e.pz>4){e.pz=0;for(let k=0;k<12;k++){const a=R()*6.28,x=P.x+C(a)*5,z=P.z+S(a)*5,p={x,y:Z.chao(x,z,P.y+1.2)[0],z};if(Math.abs(p.y-P.y)>1.6)continue;Z.sai(p,.5,1);if(Math.hypot(p.x-x,p.z-z)>.05)continue;poeira(v3(e.x,e.y+.6,e.z),12,'#d9c39a',2);e.x=x;e.z=z;e.y=p.y;e.lx=x;e.lz=z;e.nas=0;poeira(v3(x,p.y+.6,z),12,'#d9c39a',2);break}}}
 if(!D.voa){const p={x:e.x,y:e.y,z:e.z};Z.sai(p,D.chefe?.8:.36,1);e.x=p.x;e.z=p.z;const y=Z.chao(e.x,e.z,e.y+.6)[0];e.y+=(Math.max(y,-.2)-e.y)*Math.min(1,dt*10)}else{const y=Z.chao(e.x,e.z,e.y+.6)[0];e.y+=(y-e.y)*Math.min(1,dt*4)}
 /* não atravessa o Nim */if(!D.voa&&e.e!=='agarra'){const a=P.x-e.x,b=P.z-e.z,l=Math.hypot(a,b),m=D.chefe?1.35:.72;if(l<m&&l>.01&&Math.abs(P.y-e.y)<1.3){P.x=e.x+a/l*m;P.z=e.z+b/l*m}}
 e.dano=Math.max(0,e.dano-dt0*4);const pr=e.e==='prep'?ss(0,.5,e.tt):0,ba=e.e==='bate'?1-ss(.1,.5,e.tt):0;e.fa=(e.fa||0)+Math.abs(v)*dt*4;const k=e.esc*Math.min(1,(e.nas=(e.nas||0)+dt*3));e.g.position.set(e.x,e.y+(D.voa||0)+(D.voa?S(J.t*2.4+e.id*9)*.12:Math.abs(S(e.fa))*.05*(v?1:0)),e.z);e.g.rotation.set(e.gelo>0?0:S(e.fa)*.06,e.yaw,(e.e==='tonto'?S(e.tt*30)*.18:0)-pr*-.22-ba*.35);e.g.scale.set(k*(1+e.dano*.18),k*(1-e.dano*.12+pr*.06),k*(1+e.dano*.18));e.au.material.opacity=e.e==='reuniao'?.9:mix(e.au.material.opacity,pr*.95+(D.voa?.45:0),.3);e.ge.rotation.y=e.id*6}
