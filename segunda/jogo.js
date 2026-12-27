@@ -1,16 +1,16 @@
 /* Segunda-feira: núcleo. Controle, câmera, conversas, caderno, mapa, magia, quem apagou, vigias e o laço */
 import * as T from '../lume/three.module.min.js';
-import {v3,lim,mix,ss} from './escultor.js?v=2';
-import {U,Filme} from './render.js?v=2';
-import {criaNim} from './nim.js?v=2';
-import {criaMagia,CORES} from './magia.js?v=2';
-import {criaForma} from './formas.js?v=2';
-import {terra,H,LUG,VIAS,TRILHA,AGUA,ME,NG,alt} from './terra.js?v=2';
-import {vila,giro,halo} from './vila.js?v=2';
-import {Gente,geoGente} from './gente.js?v=2';
-import {criaClima} from './clima.js?v=2';
-import {Som} from './som.js?v=2';
-import {roteiro,PES} from './roteiro.js?v=2';
+import {v3,lim,mix,ss} from './escultor.js?v=3';
+import {U,Filme} from './render.js?v=3';
+import {criaNim} from './nim.js?v=3';
+import {criaMagia,CORES} from './magia.js?v=3';
+import {criaForma} from './formas.js?v=3';
+import {terra,H,LUG,VIAS,TRILHA,AGUA,ME,NG,alt} from './terra.js?v=3';
+import {vila,giro,halo} from './vila.js?v=3';
+import {Gente,geoGente} from './gente.js?v=3';
+import {criaClima} from './clima.js?v=3';
+import {Som} from './som.js?v=3';
+import {roteiro,PES} from './roteiro.js?v=3';
 const $=q=>document.querySelector(q),PI=Math.PI,S=Math.sin,C=Math.cos,R=Math.random,ang=(a,b)=>Math.atan2(S(a-b),C(a-b));
 const le=(k,d)=>{try{const v=localStorage.getItem('seg_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},gr=(k,v)=>{try{localStorage.setItem('seg_'+k,JSON.stringify(v))}catch(e){}};
 const toque=matchMedia('(pointer:coarse)').matches;if(toque)document.body.classList.add('tq');
@@ -253,6 +253,6 @@ function desenha(){cam.updateProjectionMatrix();cam.updateMatrixWorld();U.uP.val
 await prog('Abrindo a janela',94);tam();
 const intro=()=>{J.h=9.2;J.hA=undefined;leva(20.6,60.4,giro(-.35,1));P.cara='curioso';J.escuro=0;J.escA=0;J.rac=.05+Sv.d*.13;J.moda&&0};intro();rot_.menu();
 plano([19.0,P.y+1.0,63.8],[18.7,P.y+.98,60.2],40,{});passo(1/60);if(!window.__teste){for(const k in G)G[k].vis=true;for(const c of CZ)c.g.vis=true;desenha();for(const k in G)G[k].vis=false;for(const c of CZ)c.g.vis=false;rot_.menu()}
-await prog('Pronto',100);if(le('save',null)&&(Sv.d||Sv.p)){$('[data-a=ir]').lastChild.textContent='Continuar';$('[data-a=novo]').classList.remove('off');$('#mp').textContent=rot_.nomeDia()+'. '+Object.values(Sv.pes).filter(v=>v>=2).length+' pessoas no caderno.'}carga.classList.add('off');$('#menu').classList.remove('off');
+await prog('Pronto',100);if(le("save",null)&&(Sv.d||Sv.p||Sv.fl.abriu)){$('[data-a=ir]').lastChild.textContent='Continuar';$('[data-a=novo]').classList.remove('off');$('#mp').textContent=rot_.nomeDia()+'. '+Object.values(Sv.pes).filter(v=>v>=2).length+' pessoas no caderno.'}carga.classList.add('off');$('#menu').classList.remove('off');
 let VT='',pend=null,trv=2,ul=0,ac=0,ft=0,nf=0,ruim=0,ot=0;function laco(t){requestAnimationFrame(laco);if(document.hidden){ul=t;return}let dt=(t-ul)/1000;ul=t;if(dt<=0||dt>.5)return;ft+=dt;nf++;if(ft>1.2){const f=nf/ft,mn=toque?.70:.6;$('#fps').textContent=Math.round(f)+' qps';if(innerWidth+'x'+innerHeight!==VT){VT=innerWidth+'x'+innerHeight;tam()}if(pend){if(f<pend.f*1.10){esc=pend.e;tam();trv=8}pend=null}else if(trv>0)trv--;else if(f<(toque?40:47)&&esc>mn){pend={f,e:esc};esc=Math.max(mn,esc-.14);tam();ot=0}else if(f>56&&esc<1&&++ot>5){esc=Math.min(1,esc+.07);tam();ot=2}if(autoQ&&J.modo==='menu'&&f<(toque?26:34)&&++ruim>4&&iq>0){gr('qb',iq-1);recarrega()}ft=nf=0}jogopad(dt);ac+=Math.min(dt,.06);let n=0;while(ac>=1/60&&n<4){passo(1/60);ac-=1/60;n++}if(n&&J.modo!=='pausa'&&J.modo!=='cad')desenha()}
 window.__j={J,P,E,Cm,K,A_,W,V,N,G,CZ,OL,Z,Mg,U,Q,CA,LZ,cam,rn,fi,cli,passo,desenha,comeca,tam,aperta,joy,H,API,rot_,INT,FALA,avanca,escolhe,caderno,mostraAba,leva,plano,S:()=>Sv,poeS:s=>{Sv=Object.assign(NOVO(),s)},NOVO,pronto:1};if(!window.__teste)requestAnimationFrame(laco);

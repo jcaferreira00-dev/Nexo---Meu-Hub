@@ -1,8 +1,8 @@
 /* Segunda-feira: o que foi construído. Vila, Fornalha, lago, serra e os interiores */
 import * as T from '../lume/three.module.min.js';
-import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=2';
-import {patch,U,RELEVO} from './render.js?v=2';
-import {H,LUG,TRILHA,AGUA} from './terra.js?v=2';
+import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=3';
+import {patch,U,RELEVO} from './render.js?v=3';
+import {H,LUG,TRILHA,AGUA} from './terra.js?v=3';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 export const giro=(dx,dz)=>Math.atan2(-dz,dx);
 const M4=new T.Matrix4(),Q4=new T.Quaternion(),E4=new T.Euler();
