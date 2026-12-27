@@ -1,7 +1,7 @@
 /* Segunda-feira: o vale. Relevo, caminhos, água, céu, capim, flores, árvores e a colisão */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=12';
-import {patch,U,RELEVO} from './render.js?v=12';
+import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=13';
+import {patch,U,RELEVO} from './render.js?v=13';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 export const NG=257,CE=1.5,ME=192,AGUA=0;
 export const LUG={vila:[0,0],forn:[88,-34],lago:[-90,44],ilha:[-94,48],bosque:[-72,-66],campo:[34,84],serra:[8,-152],pe:[-20,-94],pier:[-52,34]};
@@ -48,6 +48,7 @@ const incl=(x,z)=>Math.hypot(H(x+1,z)-H(x-1,z),H(x,z+1)-H(x,z-1))/2;
 const b=LUG.bosque;poe(Q.arv*.34|0,()=>{const a=R()*6.28,r=Math.sqrt(R())*36;return[b[0]+C(a)*r,b[1]+S(a)*r]},()=>R()<.12?1:0,3.6);
 poe(Q.arv*.34|0,()=>{const a=R()*6.28,r=112+R()*60;return[C(a)*r,S(a)*r]},(x,z,y)=>y>14||z<-90?2:R()<.7?0:1,5);
 poe(Q.arv*.32|0,()=>[R()*230-115,R()*230-115],(x,z)=>{const q=R();return q<.55?0:q<.85?1:2},9)}
+/* nenhuma copa por dentro do balanço, das placas ou das casas de fora */{const L=[[-80,-70,5.4],[-90,-74,3],[-9.5,-60,3],[48,99,3],...[[38,78],[44,86],[30,90],[24,72],[46,70],[12,62],[-20,52],[-36,-30],[40,8],[-40,10],[62,58],[20,104]].map(q=>[...q,3.6]),[27,-10,5],[-28,8,5],[14,44,5],[60,-36,5],...[[36,37],[150,38],[240,37],[4,36],[265,38]].map(([g,r])=>[C(g*PI/180)*r,S(g*PI/180)*r,6])];for(let i=arvs.length-1;i>=0;i--)if(L.some(q=>Math.hypot(arvs[i].x-q[0],arvs[i].z-q[1])<q[2]))arvs.splice(i,1)}
 for(let j=0;j<NG;j++)for(let i=0;i<NG;i++){const x=i*CE-ME,z=j*CE-ME,k=(j*NG+i)*4,h=G[j*NG+i],v=dVia(x,z),[tr]=trilha(x,z),dv=Math.hypot(x,z),df=Math.hypot(x-LUG.forn[0],z-LUG.forn[1]);let p=Math.max(ss(2.9,1.5,v),ss(2.9,1.6,tr),ss(12.5,11,dv),ss(25,22,df),ss(7,5,Math.hypot(x-LUG.pe[0],z-LUG.pe[1])),ss(13,11,Math.hypot(x-LUG.serra[0],z-LUG.serra[1])));const s=incl(x,z);const g=(1-p)*ss(.9,.5,s)*ss(.7,1.7,h)*ss(46,34,h);const f=g*ss(.05,.35,fbm3(x*.03,4,z*.03,2)+.25*ss(60,20,Math.hypot(x-LUG.campo[0],z-LUG.campo[1])));MK[k]=p*255;MK[k+1]=g*255;MK[k+2]=f*255;MK[k+3]=255}
 for(const a of arvs){const r=(a.t===2?3.4:3.8)*a.s;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const X=Math.round((a.x+ME)/CE)+i,Y=Math.round((a.z+ME)/CE)+j;if(X<0||Y<0||X>=NG||Y>=NG)continue;const d=Math.hypot(X*CE-ME-a.x,Y*CE-ME-a.z),k=(Y*NG+X)*4+3;MK[k]*=mix(.52,1,ss(r*.35,r*1.25,d))}}
 K.som_=(x,z,r,f=.55)=>{const n=Math.ceil(r*1.4/CE);for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const X=Math.round((x+ME)/CE)+i,Y=Math.round((z+ME)/CE)+j;if(X<0||Y<0||X>=NG||Y>=NG)continue;const d=Math.hypot(X*CE-ME-x,Y*CE-ME-z),k=(Y*NG+X)*4;MK[k+3]*=mix(f,1,ss(r*.5,r*1.35,d));if(d<r)MK[k+1]*=ss(r*.75,r,d)}mk.needsUpdate=true};
