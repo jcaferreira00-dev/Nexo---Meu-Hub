@@ -1,11 +1,11 @@
 /* Nim: O Porto. Pátio, galpão, vila de contêiner, dois guindastes e um navio que não espera */
 import * as T from '../fora/three.module.min.js';
-import {v3,mix,ss,sorte,tubo} from './escultor.js?v=1';
-import {patch,U} from './render.js?v=1';
-import {H,LUG} from './terra.js?v=1';
-import {Obra,box,cil,esf,tor,giro,halo} from './vila.js?v=1';
-import {novaPressa} from './pressa.js?v=1';
-import {navio,cont,CORC,CL,CA,CP} from './navio.js?v=1';
+import {v3,mix,ss,sorte,tubo} from './escultor.js?v=4';
+import {patch,U} from './render.js?v=4';
+import {H,LUG} from './terra.js?v=4';
+import {Obra,box,cil,esf,tor,giro,halo} from './vila.js?v=4';
+import {novaPressa} from './pressa.js?v=4';
+import {navio,cont,CORC,CL,CA,CP} from './navio.js?v=4';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 export const Zs={galpao:2600,trilha:2700};
 /* bloco de cantos macios, com a base no chão */
@@ -26,7 +26,7 @@ o.em(x+3.1,Y,z-1.1).p(box(.7,1.5,.6),'#c8452f',[0,.75,0]).p(box(.5,.4,.06),'#9fe
 const b=new Obra().em(0,0,0);for(let k=0;k<8;k++)b.p(cil(.09,.09,.76,10),k%2?'#fffaf0':'#e0483a',[-.38-k*.76,0,0],1,[0,0,PI/2]);const G=new T.Group();b.malha(G,M.arq);G.position.set(x+3.2,Y+1.05,z);c.add(G);CI.braco=G;CI.cancS=Z.cx(x,z,3.4,.2,2,Y+3)}
 /* postes */CI.post=[];for(const[x,z]of[[53,100],[67,100],[53,118],[67,118],[53,136],[67,136],[36,150],[84,150],[30,116],[92,126],[44,160],[76,160]]){o.em(x,Y,z).p(cil(.09,.14,6.4,8),'#4a4e54',[0,3.2,0]).p(box(1.4,.16,.36),'#4a4e54',[.4,6.4,0]).p(box(.9,.06,.26),'#fff0c0',[.5,6.3,0],1,[0,0,0],1.6);Z.cil(x,z,.17,2,Y+6,{fino:1});V.post.push({x:x+.5,y:Y+6.1,z})}
 /* pátio de pilhas, a oeste: um labirinto honesto */
-CI.pat=[];for(const[x,z,g,n]of[[24,101,0,3],[30.4,101,0,2],[43,101,0,3],[49.3,101,0,2],[24,108,0,2],[36.7,108,0,3],[43,108,0,2],[27,115,0,3],[33.4,115,0,2],[46,115,0,3],[24,122,0,2],[36.7,122,0,2],[43,122,0,3],[49.3,122,0,2],[27,129,0,3],[40,129,0,2],[46.4,129,0,3]]){for(let k=0;k<n;k++)cont(o,x,4+k*2.62,z,g+(R()<.5?PI:0),CORC[(R()*10)|0]);Z.cx(x,z,CL/2,CP/2,2,4+n*2.62,g);CI.pat.push([x,z,n])}
+CI.pat=[];for(const[x,z,g,n]of[[24,101,0,3],[30.4,101,0,2],[47.5,101,0,3],[24,108,0,2],[36.7,108,0,3],[43,108,0,2],[27,115,0,3],[33.4,115,0,2],[46,115,0,3],[24,122,0,2],[36.7,122,0,2],[43,122,0,3],[49.3,122,0,2],[27,129,0,3],[40,129,0,2],[46.4,129,0,3]]){for(let k=0;k<n;k++)cont(o,x,4+k*2.62,z,g+(R()<.5?PI:0),CORC[(R()*10)|0]);Z.cx(x,z,CL/2,CP/2,2,4+n*2.62,g);CI.pat.push([x,z,n])}
 /* a caixa 200: mexe sozinha, então é um grupo */
 {const b=new Obra();cont(b,0,0,0,0,'#d86a2a');const G=new T.Group();b.malha(G,M.arq);const f=new T.Mesh(box(.04,2.2,.07),new T.MeshBasicMaterial({color:'#ffb050'}));f.material.color.multiplyScalar(2.4);f.position.set(CL/2+.05,1.3,0);G.add(f);const h=new T.Sprite(new T.SpriteMaterial({map:halo(),color:'#ff9a3a',blending:T.AdditiveBlending,depthWrite:false,transparent:true}));h.scale.setScalar(3.4);h.position.set(CL/2+.3,1.3,0);G.add(h);CI.fresta=f;CI.frestaH=h;for(const s of[-1,1]){const m=placa(c,{f:['#d86a2a','#d86a2a'],b:'#d86a2a',pf:0,ls:[['CLARIDADE nº 200',.62,'#fff3dc']]},4.6,1.0,{e:70,esp:.02});c.remove(m);m.position.set(-.2,1.5,s*(CP/2+.02));m.rotation.y=s>0?0:PI;G.add(m)}G.position.set(34,4,108-7);c.add(G);CI.c200=G;CI.c200S=null;CI.poe200=(x,y,z,g=0,sol=1)=>{G.position.set(x,y,z);G.rotation.y=g;G.visible=true;if(CI.c200S)Z.tira(CI.c200S);CI.c200S=sol?Z.cx(x,z,CL/2,CP/2,y-1,y+CA,g):null;CI.p200=[x+C(g)*(CL/2+1.1),z-S(g)*(CL/2+1.1)]};CI.poe200(36.4,4,101,0);}
 /* galpão, a leste */

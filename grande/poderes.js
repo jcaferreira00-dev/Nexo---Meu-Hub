@@ -1,6 +1,6 @@
 /* Nim cresce, quebra coisas, joga a corda com pregador e faz carinho em bicho. Serve aos jogos 3, 4 e 5 */
 import * as T from '../fora/three.module.min.js';
-import {Obra,box,cil,esf,tor} from './vila.js?v=1';
+import {Obra,box,cil,esf,tor} from './vila.js?v=4';
 const PI=Math.PI,S=Math.sin,C=Math.cos,R=Math.random;
 export function poderes(A,X,o={}){const{J,P,G,V,W,Z,H,INT,FALA,N,cena,som,Mg,nota,cartao,cam,camLivre,plano,espera,fade,conversa,toque,v3,lim,mix,ss,hal,ima,vai,bark,giro,E}=A,{S:Sv,f,setT}=X,M=W.M||null;
 const base=o.base||1,topo=o.topo||1.25,NIV=o.niveis||5,F=()=>Sv().fl;
@@ -62,6 +62,7 @@ const gancho=(x,y,z,l,o={})=>{const g={x,y,z,l:l||[x,y+.1,z],...o};GA.push(g);co
 let CO=null,al=null,cdC=0;const alcance=o.alcance||21;
 const escolheG=()=>{if(!F().corda||CO||J.modo!=='jogo'||P.forma)return null;let m=null,b=1e9;const fx=C(A.Cm.y),fz=-S(A.Cm.y);for(const g of GA){if(g.on&&!g.on())continue;const dx=g.x-P.x,dy=g.y-P.y,dz=g.z-P.z,d=Math.hypot(dx,dy,dz);if(d>alcance||d<2.4||dy<.9)continue;const h=Math.hypot(dx,dz)||1,co=(dx*fx+dz*fz)/h;if(co<.35&&h>2.6)continue;const q=d*(1.7-co)-(g.b&&(!P.chao||P.v>3)?9:0);if(q<b){b=q;m=g}}return m};
 J.corda_=()=>{if(CO&&CO.f==='balanca'){solta();return}if(!al){if(F().corda&&cdC<=0){som.nao();cdC=.5}return}if(P.preso||CO)return;const g=al;P.forma&&A.desvira();P.yaw=giro(g.x-P.x,g.z-P.z);const d=Math.hypot(g.x-P.x,g.y-P.y,g.z-P.z);CO={g,f:'joga',u:0,d,s:v3(P.x,P.y,P.z)};som.ruido(1800,.16,.16,'bandpass',900)};
+J.cordaHora=()=>{if(!al||CO||TI)return false;let q=J.alvo;if(typeof q==='function')q=q();const y=typeof q==='string'?G[q]&&G[q].y:Array.isArray(q)&&q[2]!==undefined?q[2]-2.6:-99;return y>P.y+(al.b?1:2.2)};
 const solta=()=>{if(!CO)return;const v=CO.v;if(v){P.vx=v.x*1.15;P.vz=v.z*1.15;P.vy=Math.max(4.5,v.y+3.5);P.kb=.75;P.pulos=1;P.chao=false}CO=null;cor.visible=prg.visible=false};
 const mao=()=>v3(P.x+C(P.yaw)*.22*tm,P.y+.72*tm,P.z-S(P.yaw)*.22*tm);
 const liga=(a,b)=>{cor.visible=true;const d=b.clone().sub(a),l=d.length()||.01;cor.position.copy(a).addScaledVector(d,.5);cor.scale.set(1,l,1);cor.quaternion.setFromUnitVectors(v3(0,1,0),d.multiplyScalar(1/l));prg.visible=true;prg.position.copy(b);prg.quaternion.copy(cor.quaternion)};

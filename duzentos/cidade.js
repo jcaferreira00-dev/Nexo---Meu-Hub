@@ -1,10 +1,10 @@
 /* Nim: Duzentos. O alto-mar, o CLARIDADE por dentro e a Meta, de corpo inteiro */
 import * as T from '../fora/three.module.min.js';
-import {v3,mix,ss,lim,sorte,tubo} from './escultor.js?v=1';
-import {patch,U} from './render.js?v=1';
-import {H,LUG,REG} from './terra.js?v=1';
-import {Obra,box,cil,esf,tor,giro,halo} from './vila.js?v=1';
-import {navio,cont,CORC,CL,CA,CP} from './navio.js?v=1';
+import {v3,mix,ss,lim,sorte,tubo} from './escultor.js?v=4';
+import {patch,U} from './render.js?v=4';
+import {H,LUG,REG} from './terra.js?v=4';
+import {Obra,box,cil,esf,tor,giro,halo} from './vila.js?v=4';
+import {navio,cont,CORC,CL,CA,CP} from './navio.js?v=4';
 const PI=Math.PI,S=Math.sin,C=Math.cos,R=Math.random;
 export const Zs={nada:2600};export const YD=9,ZN=3200,ZB=3560;
 /* a mesma conta faz a onda na tela e segura o que boia */

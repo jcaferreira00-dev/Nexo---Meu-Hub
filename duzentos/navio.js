@@ -1,7 +1,7 @@
 /* O CLARIDADE. O mesmo navio serve para o cais e para o alto-mar */
 import * as T from '../fora/three.module.min.js';
-import {v3,mix,sorte,tubo} from './escultor.js?v=1';
-import {Obra,box,cil,esf,tor} from './vila.js?v=1';
+import {v3,mix,sorte,tubo} from './escultor.js?v=4';
+import {Obra,box,cil,esf,tor} from './vila.js?v=4';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 export const CORC=['#c8452f','#2f6fb0','#e0992a','#2f8a6a','#7a3f8a','#d86a2a','#1f4f7a','#c23a62','#4a8a3a','#b8bcc0'];
 /* contêiner: 6,1 x 2,6 x 2,44, a base em y, o lado da porta no +a */

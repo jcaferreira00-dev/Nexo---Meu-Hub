@@ -1,8 +1,8 @@
 /* Nova Pressa: uma ponte vermelha que era para ser dourada e uma avenida que nunca chega à sexta */
 import * as T from '../fora/three.module.min.js';
-import {v3,mix,sorte,tubo} from './escultor.js?v=1';
-import {patch,U} from './render.js?v=1';
-import {Obra,box,cil,esf,tor} from './vila.js?v=1';
+import {v3,mix,sorte,tubo} from './escultor.js?v=4';
+import {patch,U} from './render.js?v=4';
+import {Obra,box,cil,esf,tor} from './vila.js?v=4';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 export const YP=14;
 export function novaPressa(Q,c,K,placa){const Z=K.Z,M=K.M,R=sorte(123),NP={y:YP,post:[],cab:[],car:[],neon:[],vap:[]};let o=new Obra();const ok=m=>{m.userData.ok=1;return m};
