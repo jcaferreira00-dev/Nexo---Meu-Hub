@@ -1,7 +1,7 @@
 /* Lume: magias. Azul congela, vermelha queima */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss,sorte} from './escultor.js?v=17';
-import {U} from './render.js?v=17';
+import {v3,lim,mix,ss,sorte} from './escultor.js?v=18';
+import {U} from './render.js?v=18';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 export const CORES={azul:[new T.Color(.035,.28,1),new T.Color(.30,.74,1)],vermelha:[new T.Color(1,.035,.012),new T.Color(1,.30,.05)]};
 const add={transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide};
