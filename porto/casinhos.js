@@ -1,0 +1,14 @@
+/* Nim: os favores. Nenhum trava a história. Cada jogo traz a sua lista */
+import * as T from '../fora/three.module.min.js';
+import {PES,FAVORES,GUARDA} from './textos.js?v=1';
+export function casinhos(A,X){const{J,P,G,V,H,Z,INT,FALA,som,Mg,cena,espera,conversa,nota,v3,hal}=A,{f,I,tiraI,setT,S}=X;
+const az=()=>S().az||(S().az={}),ACH=[];
+const pronto=async(id,t)=>{az()[id]=9;som.sino(.35);await f('o '+t);A.salva();nota(`Favores: ${feitos()} de ${L.length}`,null,3)};
+const L=FAVORES.map(q=>({...q,ini_:q.ini,ini:async()=>{await f(q.ini)},monta(){const a=az(),n=a[q.id+'_']||0,p=q.pts[n];if(!p)return;const[x,z,rot,t,cor='#e9b44c']=p,h=Z.chao(x,z,Math.max(H(x,z),.6)+1.5)[0],b=new T.Mesh(new T.OctahedronGeometry(.22,0),new T.MeshLambertMaterial({color:cor}));b.add(hal('#7cc8ff',1.7));b.position.set(x,h+.55,z);b.castShadow=true;cena.add(b);ACH.push(b);const ima=/^(Pegar|Encher)/.test(rot),faz=async()=>{tiraI(i);cena.remove(b);som.pega();Mg.solta2(v3(x,h+.6,z),16,'#bfe8ff',2);if(t)await conversa(null,()=>f(t));a[q.id+'_']=n+1;if(n+1>=q.pts.length)a[q.id]=2;re()};const i=this.i=I(x,z,1.8,rot,faz);if(ima){i.ima=b;i.se=()=>false}i.marca=[x,z,h+1.6]},alvo(){return this.i&&this.i.marca},fim:async()=>{await f(q.fim);await pronto(q.id,q.ganha)}}));
+const GD=GUARDA;
+const feitos=()=>L.filter(q=>az()[q.id]===9).length,nomes=()=>[...new Set(L.filter(q=>az()[q.id]===9).map(q=>q.q))],ativos=()=>L.filter(q=>{const v=az()[q.id];return v===1||v===2}),livre=()=>{const v=new Set(ativos().map(q=>q.q)),l=[];if(ativos().length<3)for(const q of L)if(!az()[q.id]&&q.d<=S().d&&(q.ate===undefined||S().d<=q.ate)&&!v.has(q.q)&&G[q.q].vis){v.add(q.q);l.push(q)}return l};
+const limpa=()=>{for(const m of ACH)cena.remove(m);ACH.length=0;for(const q of L){q.i=null}};
+const re=()=>setT(.05,()=>{J.reAz=1});
+function monta(){limpa();if(J.dentro)return;for(const q of ativos())if(az()[q.id]===1)q.monta();for(const q of[...ativos().filter(q=>az()[q.id]===2),...livre()]){const g=FALA[q.q];if(!G[q.q].vis||g&&!g.pad)continue;const id=q.id;FALA[q.q]=async()=>{if(az()[id]===9||az()[id]===1){const p=X.pad(q.q);return p&&p()}if(az()[id]===2){await q.fim();re();return}await q.ini();az()[id]=1;nota('Favor: '+q.n,null,2.6);A.salva();re()};FALA[q.q].az=q}}
+const FV={passo(){},lista:()=>ativos().map(q=>q.n+(az()[q.id]===2?' (volte e conte)':'')),estado:k=>FALA[k]&&FALA[k].az?1:0,alvo(){if(J.dentro)return null;const l=[];for(const q of ativos()){const a=az()[q.id]===2?(G[q.q].vis?[G[q.q].x,G[q.q].z,G[q.q].y+G[q.q].alt+.6]:null):q.alvo();if(a)l.push(a)}return l.sort((a,b)=>Math.hypot(a[0]-P.x,a[1]-P.z)-Math.hypot(b[0]-P.x,b[1]-P.z))[0]||null}};
+return{FV,monta,feitos,nomes,total:L.length,L,az,passo(){if(J.reAz&&J.modo==='jogo'){J.reAz=0;for(const q of L)if(q.i)tiraI(q.i);for(const k in FALA)if(FALA[k].az)FALA[k]=X.pad(k);monta()}},abertos:()=>{const l=L.filter(q=>az()[q.id]===9);return l.length?['Na caixa: '+l.map(q=>GD[q.id]).join('; ')+'.']:[]}}}
