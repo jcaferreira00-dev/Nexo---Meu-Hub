@@ -1,6 +1,6 @@
 /* Nim: Lado de Fora. Os casos pequenos. Nenhum trava a história. Quem é ajudado aparece no leilão */
 import * as T from './three.module.min.js';
-import {PES} from './textos.js?v=19';
+import {PES} from './textos.js?v=20';
 const PI=Math.PI,C_=Math.cos,S_=Math.sin,R=Math.random;
 export function casinhos(A,X){const{J,P,G,V,H,Z,INT,FALA,som,Mg,cena,esco,nota,poe,plano,camLivre,espera,leva,conversa,v3,hal,bark,giro,vai}=A,{f,I,IC,tiraI,setT,S,CI,bilhete}=X,Y=4.06;
 const az=()=>S().az||(S().az={}),ACH=[];

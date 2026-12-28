@@ -1,9 +1,9 @@
 /* Lado de Fora: a cidade. Ruas retas, placas demais, um prédio com três portas e um mar no fim */
 import * as T from './three.module.min.js';
-import {v3,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3} from './escultor.js?v=19';
-import {patch,U} from './render.js?v=19';
-import {H,LUG} from './terra.js?v=19';
-import {Obra,box,cil,esf,tor,giro,halo} from './vila.js?v=19';
+import {v3,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3} from './escultor.js?v=20';
+import {patch,U} from './render.js?v=20';
+import {H,LUG} from './terra.js?v=20';
+import {Obra,box,cil,esf,tor,giro,halo} from './vila.js?v=20';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 export const Zs={templo:2000,setor:2100,stand:2200,lia:2300,cofre:2400,sala3:2500};
 /* bloco de cantos macios, com a base no chão */

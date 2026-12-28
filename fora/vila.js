@@ -1,11 +1,11 @@
 /* Segunda-feira: o que foi construído. Vila, Fornalha, lago, serra e os interiores */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=19';
-import {patch,U,RELEVO} from './render.js?v=19';
-import {H,LUG,TRILHA,AGUA} from './terra.js?v=19';
-import {placa} from './placas.js?v=19';
-import {lugares} from './lugares.js?v=19';
-import {cidade} from './cidade.js?v=19';
+import {v3,lim,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3,fbm3} from './escultor.js?v=20';
+import {patch,U,RELEVO} from './render.js?v=20';
+import {H,LUG,TRILHA,AGUA} from './terra.js?v=20';
+import {placa} from './placas.js?v=20';
+import {lugares} from './lugares.js?v=20';
+import {cidade} from './cidade.js?v=20';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 export const giro=(dx,dz)=>Math.atan2(-dz,dx);
 const M4=new T.Matrix4(),Q4=new T.Quaternion(),E4=new T.Euler();
