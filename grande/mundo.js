@@ -1,8 +1,8 @@
 /* Nim: Gente Grande. O que mudou no lugar: o lago ganhou cerca, o cano atravessa tudo e abriram um centro de treinamento */
 import * as T from '../fora/three.module.min.js';
-import {v3,mix,sorte,tubo} from './escultor.js?v=4';
-import {H,LUG} from './terra.js?v=4';
-import {Obra,box,cil,esf,tor,giro} from './vila.js?v=4';
+import {v3,mix,sorte,tubo} from './escultor.js?v=5';
+import {H,LUG} from './terra.js?v=5';
+import {Obra,box,cil,esf,tor,giro} from './vila.js?v=5';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 export function mundo(Q,c,K,{placa,bl,pred,ph,pl,banco,piso,caixa4,pc}){const Z=K.Z,M=K.M,V=K.V,CI=V.cid,SA=V.salas,R=sorte(21),Y=4.06;let o=new Obra();
 /* a cerca do lago */

@@ -1,8 +1,8 @@
 /* Nim: O Porto. A história. (João: pare aqui e vá jogar.) */
-import {REG} from './terra.js?v=4';
-import {passos} from './passos.js?v=4';
-import {poderes} from './poderes.js?v=4';
-import {FOLHAS} from './textos.js?v=4';
+import {REG} from './terra.js?v=5';
+import {passos} from './passos.js?v=5';
+import {poderes} from './poderes.js?v=5';
+import {FOLHAS} from './textos.js?v=5';
 const S_=Math.sin,C_=Math.cos,R=Math.random,PI=Math.PI;
 export function casos(A,X){const{J,P,G,V,W,Z,H,INT,FALA,ALV,giro,som,Mg,cena,toque,esco,conversa,nota,cartao,bark,poe,tiraG,vai,plano,camLivre,fade,espera,nimVai,leva,empurra,hal,v3}=A,{M,f,I,IC,setT,bilhete,chk,S,MQ,CI,SL,LUZ,sala,fora,alvo,dica,tecla,onda,fecha,passa,passaPorta}=X;
 const PD=poderes(A,X,{base:1.22,topo:1.45,niveis:5,mat:W.M.arq});

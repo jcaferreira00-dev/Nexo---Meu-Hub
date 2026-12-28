@@ -1,11 +1,11 @@
 /* Nim: O Porto. Pátio, galpão, vila de contêiner, dois guindastes e um navio que não espera */
 import * as T from '../fora/three.module.min.js';
-import {v3,mix,ss,sorte,tubo} from './escultor.js?v=4';
-import {patch,U} from './render.js?v=4';
-import {H,LUG} from './terra.js?v=4';
-import {Obra,box,cil,esf,tor,giro,halo} from './vila.js?v=4';
-import {novaPressa} from './pressa.js?v=4';
-import {navio,cont,CORC,CL,CA,CP} from './navio.js?v=4';
+import {v3,mix,ss,sorte,tubo} from './escultor.js?v=5';
+import {patch,U} from './render.js?v=5';
+import {H,LUG} from './terra.js?v=5';
+import {Obra,box,cil,esf,tor,giro,halo} from './vila.js?v=5';
+import {novaPressa} from './pressa.js?v=5';
+import {navio,cont,CORC,CL,CA,CP} from './navio.js?v=5';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 export const Zs={galpao:2600,trilha:2700};
 /* bloco de cantos macios, com a base no chão */

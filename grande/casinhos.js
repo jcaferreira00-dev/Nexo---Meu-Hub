@@ -1,6 +1,6 @@
 /* Nim: os favores. Nenhum trava a história. Cada jogo traz a sua lista */
 import * as T from '../fora/three.module.min.js';
-import {PES,FAVORES,GUARDA} from './textos.js?v=4';
+import {PES,FAVORES,GUARDA} from './textos.js?v=5';
 export function casinhos(A,X){const{J,P,G,V,H,Z,INT,FALA,som,Mg,cena,espera,conversa,nota,v3,hal}=A,{f,I,tiraI,setT,S}=X;
 const az=()=>S().az||(S().az={}),ACH=[];
 const pronto=async(id,t)=>{az()[id]=9;som.sino(.35);await f('o '+t);A.salva();nota(`Favores: ${feitos()} de ${L.length}`,null,3)};

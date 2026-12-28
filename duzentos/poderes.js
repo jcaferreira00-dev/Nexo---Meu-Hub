@@ -1,6 +1,6 @@
 /* Nim cresce, quebra coisas, joga a corda com pregador e faz carinho em bicho. Serve aos jogos 3, 4 e 5 */
 import * as T from '../fora/three.module.min.js';
-import {Obra,box,cil,esf,tor} from './vila.js?v=4';
+import {Obra,box,cil,esf,tor} from './vila.js?v=5';
 const PI=Math.PI,S=Math.sin,C=Math.cos,R=Math.random;
 export function poderes(A,X,o={}){const{J,P,G,V,W,Z,H,INT,FALA,N,cena,som,Mg,nota,cartao,cam,camLivre,plano,espera,fade,conversa,toque,v3,lim,mix,ss,hal,ima,vai,bark,giro,E}=A,{S:Sv,f,setT}=X,M=W.M||null;
 const base=o.base||1,topo=o.topo||1.25,NIV=o.niveis||5,F=()=>Sv().fl;
