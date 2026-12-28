@@ -1,17 +1,17 @@
 /* Segunda-feira: núcleo. Controle, câmera, conversas, caderno, mapa, magia, quem apagou, vigias e o laço */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss} from './escultor.js?v=15';
-import {U,Filme} from './render.js?v=15';
-import {criaNim} from './nim.js?v=15';
-import {criaMagia,CORES} from './magia.js?v=15';
-import {criaForma} from './formas.js?v=15';
-import {terra,H,LUG,VIAS,TRILHA,AGUA,ME,NG,alt} from './terra.js?v=15';
-import {vila,giro,halo} from './vila.js?v=15';
-import {fontes} from './placas.js?v=15';
-import {Gente,geoGente} from './gente.js?v=15';
-import {criaClima} from './clima.js?v=15';
-import {Som} from './som.js?v=15';
-import {roteiro,PES} from './historia.js?v=15';
+import {v3,lim,mix,ss} from './escultor.js?v=16';
+import {U,Filme} from './render.js?v=16';
+import {criaNim} from './nim.js?v=16';
+import {criaMagia,CORES} from './magia.js?v=16';
+import {criaForma} from './formas.js?v=16';
+import {terra,H,LUG,VIAS,TRILHA,AGUA,ME,NG,alt} from './terra.js?v=16';
+import {vila,giro,halo} from './vila.js?v=16';
+import {fontes} from './placas.js?v=16';
+import {Gente,geoGente} from './gente.js?v=16';
+import {criaClima} from './clima.js?v=16';
+import {Som} from './som.js?v=16';
+import {roteiro,PES} from './historia.js?v=16';
 const $=q=>document.querySelector(q),PI=Math.PI,S=Math.sin,C=Math.cos,R=Math.random,ang=(a,b)=>Math.atan2(S(a-b),C(a-b));
 const le=(k,d)=>{try{const v=localStorage.getItem('vn2_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},gr=(k,v)=>{try{localStorage.setItem('vn2_'+k,JSON.stringify(v))}catch(e){}};
 const toque=matchMedia('(pointer:coarse)').matches;if(toque)document.body.classList.add('tq');
@@ -24,7 +24,7 @@ const NQ=['Leve','Média','Alta','Máxima'],QS=[
 const placaV=()=>{try{const g=document.createElement('canvas').getContext('webgl2'),e=g.getExtension('WEBGL_debug_renderer_info');return g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER)}catch(e){return''}};
 const uq=new URLSearchParams(location.search).get('q');let iq=uq!==null?+uq:le('q',null);const autoQ=iq===null;if(autoQ)iq=le('qb',toque?1:/RTX|GTX 1[06]|RX \d|Apple M/i.test(placaV())?2:/Intel|UHD|Vega|Mali|Adreno/i.test(placaV())?1:2);iq=lim(iq|0,0,3);const Q=QS[iq];if(toque)Q.pr=[1.6,2,2.2,2.6][iq];
 const carga=$('#carga'),prog=async(t,p)=>{carga.children[1].textContent=t;carga.querySelector('b').style.width=p+'%';if(!window.__teste)await new Promise(r=>setTimeout(r,16))};
-await prog('Acordando o vale',5);
+await prog('Acordando o Nim',5);
 /* ---------- base ---------- */
 const rn=new T.WebGLRenderer({canvas:$('#c'),antialias:false,stencil:false,powerPreference:'high-performance'});rn.setPixelRatio(1);rn.shadowMap.enabled=true;rn.shadowMap.type=T.PCFSoftShadowMap;rn.setClearColor(0,1);rn.info.autoReset=false;
 const cena=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.15,900);const cli=criaClima(cena,Q);
