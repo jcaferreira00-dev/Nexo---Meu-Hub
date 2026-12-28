@@ -1,10 +1,10 @@
 /* Nim: os favores. Nenhum trava a história. Todos contam no domingo. */
 import * as T from './three.module.min.js';
-import {PES} from './historia.js?v=16';
+import {PES} from './historia.js?v=17';
 const PI=Math.PI,C_=Math.cos,S_=Math.sin,R=Math.random;
 export function azuis(A,X){const{J,P,G,V,H,Z,INT,FALA,ALV,som,Mg,cena,esco,nota,obj,cartao,poe,plano,camLivre,espera,leva,conversa,v3,hal,cron,bark,giro,toque,LUG}=A,{f,I,IC,tiraI,setT,LR,casa,S}=X;
 const az=()=>S().az||(S().az={}),ACH=[];
-const item=(x,z,cor,rot,fn,y)=>{const h=y??Z.chao(x,z,H(x,z)+1.5)[0],m=new T.Mesh(new T.OctahedronGeometry(.22,0),new T.MeshLambertMaterial({color:cor})),a=hal('#7cc8ff',1.7);m.add(a);m.position.set(x,h+.55,z);m.castShadow=true;cena.add(m);ACH.push(m);const i=I(x,z,1.7,rot,()=>{tiraI(i);cena.remove(m);som.pega();Mg.solta2(v3(x,h+.6,z),16,'#bfe8ff',2);fn()});i.marca=[x,z,h+1.6];return i};
+const item=(x,z,cor,rot,fn,y)=>{const h=y??Z.chao(x,z,H(x,z)+1.5)[0],m=new T.Mesh(new T.OctahedronGeometry(.22,0),new T.MeshLambertMaterial({color:cor})),a=hal('#7cc8ff',1.7);m.add(a);m.position.set(x,h+.55,z);m.castShadow=true;cena.add(m);ACH.push(m);const i=I(x,z,1.7,rot,()=>{tiraI(i);cena.remove(m);som.pega();Mg.solta2(v3(x,h+.6,z),16,'#bfe8ff',2);fn()});i.marca=[x,z,h+1.6];if(/^(Pegar|Encher)/.test(rot)){i.ima=m;i.se=()=>false}return i};
 /* a pessoa deixa uma coisa com o Nim; ele guarda na caixa */
 const vale=async(id,t)=>{az()[id]=9;som.sino(.35);await f('o '+t);A.salva();nota(`Favores: ${feitos()} de ${L.length}`,null,3)};
 const GD={"fila": "o crachá velho do Ramiro", "agua": "uma garrafa sem preço, do Téo", "nair": "uma chave da Nair, de alguma porta", "radio": "o botão que sobrou do rádio da Dona Alba", "brinq": "o robô que dorme, do Cisco", "botao": "o laço de ontem, da Lia", "fita": "um pedaço da fita do Doutor Vasco", "nota": "cinco estrelas a caneta, do Zeca", "subst": "o recado do Téo para o Oto", "lago": "o relógio parado do Seu Quirino", "cor": "um vidrinho de fim de tarde, do Seu Quirino", "gelo": "a garrafa gelada para o Oto"};
