@@ -1,11 +1,11 @@
 /* Nim: Lado de Fora. A história inteira. (João: pare aqui e vá jogar.) */
 import * as T from './three.module.min.js';
-import {maquinas} from './maquinas.js?v=18';
-import {casinhos} from './casinhos.js?v=18';
-import {casos} from './casos.js?v=18';
-import {Z0} from './lugares.js?v=18';
-import {Zs} from './cidade.js?v=18';
-import {PES,PADR,PISTA,CAPS} from './textos.js?v=18';
+import {maquinas} from './maquinas.js?v=19';
+import {casinhos} from './casinhos.js?v=19';
+import {casos} from './casos.js?v=19';
+import {Z0} from './lugares.js?v=19';
+import {Zs} from './cidade.js?v=19';
+import {PES,PADR,PISTA,CAPS} from './textos.js?v=19';
 export {PES};
 const S_=Math.sin,C_=Math.cos,R=Math.random,PI=Math.PI;
 export function roteiro(A){const{J,P,G,V,W,Z,H,OE,N,Cm,INT,FALA,ALV,LUG,giro,som,Mg,U,cena,toque,diz,esco,conversa,nota,conhece,obj,cartao,capa,bark,salva,poe,tiraG,vai,plano,camLivre,fade,espera,nimVai,leva,cron,empurra,v3,lim,mix,ss,poeira,hal}=A,S=()=>A.S(),$=A.sel;

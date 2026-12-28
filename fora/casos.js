@@ -1,6 +1,6 @@
 /* Nim: Lado de Fora. Os quatorze casos */
 import * as T from './three.module.min.js';
-import {H,LUG} from './terra.js?v=18';
+import {H,LUG} from './terra.js?v=19';
 const S_=Math.sin,C_=Math.cos,R=Math.random,PI=Math.PI;
 export function casos(A,X){const{J,P,G,V,W,Z,OE,Cm,INT,FALA,ALV,giro,som,Mg,cena,toque,esco,conversa,nota,cartao,bark,salva,poe,tiraG,vai,plano,camLivre,ladoCam,fade,espera,nimVai,leva,cron,empurra,v3,lim,mix,ss,poeira,escolhe}=A,{M,f,I,IC,tiraI,setT,LR,qt,at,porta,casa,bilhete,OP,chk,S,MQ,CI,SL,Zs,zC,LUZ,sala,fora,pista,temP,mostra,quadro,pensa,segue,rua,vila,cidade,alvo,dica,tecla,onda,fecha,titulo,passa,passaPorta,pegadas,moM,PISTA,poeBola,bo,limpa,cxM}=X;
 /* alguém chega para falar com o Nim: procura um lugar livre em volta dele */

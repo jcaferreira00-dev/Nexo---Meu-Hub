@@ -1,7 +1,7 @@
 /* Nim: a abertura. Longe do vale, no Atlântico, antes de tudo. Cena própria, montada só quando toca e jogada fora no fim */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss,sorte} from './escultor.js?v=20';
-import {U} from './render.js?v=20';
+import {v3,lim,mix,ss,sorte} from './escultor.js?v=21';
+import {U} from './render.js?v=21';
 const PI=Math.PI,C=Math.cos,S=Math.sin;
 /* o mar: a mesma conta faz a onda na tela e segura o navio e as caixas */
 const OD=[[1,.18,74,3.4,.62],[.82,.57,47,1.9,.85],[-.42,.9,31,1.05,1.05],[.96,-.28,19,.55,1.35],[.3,-.95,11.5,.26,1.7]].map(([x,z,L,a,w])=>{const l=Math.hypot(x,z);return{x:x/l,z:z/l,k:2*PI/L,a,w}});

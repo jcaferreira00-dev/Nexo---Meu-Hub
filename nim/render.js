@@ -1,6 +1,6 @@
 /* Segunda-feira: imagem. Luz de dia, ar com profundidade, brilho e cor */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,sorte} from './escultor.js?v=20';
+import {v3,lim,mix,sorte} from './escultor.js?v=21';
 const col=(r,g,b)=>new T.Color(r,g,b);
 export const U={uT:{value:0},uRui:{value:null},uLan:{value:v3()},uLanI:{value:1},uLanC:{value:col(1,.56,.20)},uMolh:{value:0},uP:{value:v3()},uAlva:{value:1},uVento:{value:1},
 uSol:{value:v3(0,1,0)},uSolC:{value:col(1,1,1)},uNe0:{value:col(.6,.8,1)},uNe1:{value:col(1,.9,.7)},uNev:{value:.0045},uNoite:{value:0},uModa:{value:col(.1,.35,.9)},uAltT:{value:null},uMas:{value:null},uGr:{value:new T.Vector2()},uBra:{value:0},uMeu:{value:col(.2,.4,.9)},uCv:{value:new T.Vector4(0,0,0,0)}};
