@@ -1,11 +1,11 @@
 /* Nim: Lado de Fora. A história inteira. (João: pare aqui e vá jogar.) */
 import * as T from './three.module.min.js';
-import {maquinas} from './maquinas.js?v=14';
-import {casinhos} from './casinhos.js?v=14';
-import {casos} from './casos.js?v=14';
-import {Z0} from './lugares.js?v=14';
-import {Zs} from './cidade.js?v=14';
-import {PES,PADR,PISTA,CAPS} from './textos.js?v=14';
+import {maquinas} from './maquinas.js?v=15';
+import {casinhos} from './casinhos.js?v=15';
+import {casos} from './casos.js?v=15';
+import {Z0} from './lugares.js?v=15';
+import {Zs} from './cidade.js?v=15';
+import {PES,PADR,PISTA,CAPS} from './textos.js?v=15';
 export {PES};
 const S_=Math.sin,C_=Math.cos,R=Math.random,PI=Math.PI;
 export function roteiro(A){const{J,P,G,V,W,Z,H,OE,N,Cm,INT,FALA,ALV,LUG,giro,som,Mg,U,cena,toque,diz,esco,conversa,nota,conhece,obj,cartao,capa,bark,salva,poe,tiraG,vai,plano,camLivre,fade,espera,nimVai,leva,cron,empurra,v3,lim,mix,ss,poeira,hal}=A,S=()=>A.S(),$=A.sel;
@@ -60,10 +60,10 @@ const pis=()=>S().pi||(S().pi={}),pista=id=>{if(pis()[id])return;pis()[id]=1;som
 const mostra=async(l,certa)=>{const p=esco(l.map(k=>PISTA[k][0]));if(certa){const b=$('#op').children[l.indexOf(certa)];b&&b.classList.add('pulsa')}return l[await p]};
 /* a porta da geladeira: ligar com barbante as duas que combinam */
 const qE=$('#qd'),qP=qE.querySelector('.qp'),qS=qE.querySelector('svg'),qT=qE.querySelector('h3');
-const quadro=(ids,pares,tit='Ligue as duas que combinam')=>new Promise(res=>{const el={},ok=[],falta=pares.map(p=>p.slice(0,2).sort().join());let a=null,fo=0;qP.innerHTML='';qS.innerHTML='';qT.textContent=tit;ids.forEach((id,i)=>{const b=document.createElement('button'),[n,t,c]=PISTA[id];b.style.cssText=`--c:${c||'#f7ecd6'};--g:${((i*7)%5-2)*.018}rad;--m:${['#e8694f','#3f7f86','#ffc93c','#8f558a','#5fae4e'][i%5]}`;b.innerHTML='<b></b><span></span>';b.firstChild.textContent=n;b.lastChild.textContent=t;b.onclick=e=>{e.stopPropagation();toca(id)};el[id]=b;qP.appendChild(b)});
+const quadro=(ids,pares,tit='Ligue as duas que combinam')=>new Promise(res=>{if(J.gu)/* criança: só as cartas que têm par */ids=ids.filter(k=>pares.some(p=>p.slice(0,2).includes(k)));const el={},ok=[],falta=pares.map(p=>p.slice(0,2).sort().join());let a=null,fo=0;qP.innerHTML='';qS.innerHTML='';qT.textContent=tit;ids.forEach((id,i)=>{const b=document.createElement('button'),[n,t,c]=PISTA[id];b.style.cssText=`--c:${c||'#f7ecd6'};--g:${((i*7)%5-2)*.018}rad;--m:${['#e8694f','#3f7f86','#ffc93c','#8f558a','#5fae4e'][i%5]}`;b.innerHTML='<b></b><span></span>';b.firstChild.textContent=n;b.lastChild.textContent=t;b.onclick=e=>{e.stopPropagation();toca(id)};el[id]=b;qP.appendChild(b)});
 const fio=(p,q,cl)=>{const A_=el[p],B=el[q],c=e=>[e.offsetLeft+e.offsetWidth/2,e.offsetTop+10],[x,y]=c(A_),[u,v]=c(B),l=document.createElementNS('http://www.w3.org/2000/svg','path');l.setAttribute('d',`M${x} ${y}Q${(x+u)/2} ${(y+v)/2+34} ${u} ${v}`);l.setAttribute('class',cl);qS.appendChild(l);return l};
 const foco=()=>ids.forEach((k,i)=>el[k].classList.toggle('fo',i===fo&&!!J.qd.tec));
-async function toca(id){if(!J.qd||J.qd.esp)return;som.nota(500,.08,.05,'triangle');if(a===id){el[a].classList.remove('s');a=null;return}A.le_(PISTA[id][0]+'. '+PISTA[id][1]);if(!a){a=id;el[a].classList.add('s');return}const k=[a,id].sort().join(),p=a;el[p].classList.remove('s');a=null;const i=falta.indexOf(k);if(i>=0&&!ok.includes(k)){ok.push(k);if(J.qd.er>2)J.qd.er=2;for(const q of ids)el[q].classList.remove('pulsa');fio(p,id,'ok');el[p].classList.add('k');el[id].classList.add('k');som.acende();J.qd.esp=1;if(ok.length===pares.length){await espera(.9);qE.classList.add('off');J.qd=null;res(ok.length)}else{qT.textContent='Falta '+(pares.length-ok.length)+' ligação';J.qd.esp=0}}else if(!ok.includes(k)){const l=fio(p,id,'no');som.nao();J.qd.er=(J.qd.er||0)+1;qT.textContent=J.qd.er>2?'Experimente as duas que balançam':J.qd.er>1?'Não liga. Leia de novo o que está escrito':'Não liga';if(J.qd.er>2){const p=pares.find(p=>!ok.includes(p.slice(0,2).sort().join()));for(const k of ids)el[k].classList.toggle('pulsa',p.slice(0,2).includes(k))}J.qd.esp=1;await espera(.6);l.remove();if(J.qd)J.qd.esp=0}}
+async function toca(id){if(!J.qd||J.qd.esp)return;som.nota(500,.08,.05,'triangle');if(a===id){el[a].classList.remove('s');a=null;return}A.le_(PISTA[id][0]+'. '+PISTA[id][1]);if(!a){a=id;el[a].classList.add('s');return}const k=[a,id].sort().join(),p=a;el[p].classList.remove('s');a=null;const i=falta.indexOf(k);if(i>=0&&!ok.includes(k)){ok.push(k);if(J.gu)J.qd.er=0;for(const q of ids)el[q].classList.remove('pulsa');fio(p,id,'ok');el[p].classList.add('k');el[id].classList.add('k');som.acende();J.qd.esp=1;if(ok.length===pares.length){await espera(.9);qE.classList.add('off');J.qd=null;res(ok.length)}else{qT.textContent='Falta '+(pares.length-ok.length)+' ligação';J.qd.esp=0}}else if(!ok.includes(k)){const l=fio(p,id,'no');som.nao();J.qd.er=(J.qd.er||0)+1;if(J.gu)J.qd.er=3;qT.textContent=J.gu?'Experimente as duas que balançam':J.qd.er>1?'Não liga. Leia de novo o que está escrito':'Não liga';if(J.gu){const p=pares.find(p=>!ok.includes(p.slice(0,2).sort().join()));for(const k of ids)el[k].classList.toggle('pulsa',p.slice(0,2).includes(k))}J.qd.esp=1;await espera(.6);l.remove();if(J.qd)J.qd.esp=0}}
 J.qd={toca,n:ids.length,anda:q=>{J.qd.tec=1;fo=(fo+q+ids.length)%ids.length;foco()},ok:()=>toca(ids[fo]),auto:()=>{const p=pares.find(p=>!ok.includes(p.slice(0,2).sort().join()));if(p&&!J.qd.esp){toca(p[0]);toca(p[1])}}};qE.classList.remove('off')});
 const pensa=(t,ids,pares,fn)=>{alvo(t,null);const b=()=>{if(J.modo!=='jogo'||J.t-(J.fimC||-9)<.5){setT(.3,b);return}conversa(null,async()=>{plano(...camLivre([P.x+C_(P.yaw)*2.3+S_(P.yaw)*.9,P.y+1.2,P.z-S_(P.yaw)*2.3+C_(P.yaw)*.9],[P.x,P.y+.8,P.z],[P.x,P.y+.8,P.z]),40);P.cara='curioso';await espera(.5);await quadro(ids,pares);P.cara=null;await fn()})};setT(.8,b)};
 /* ---------- seguir alguém sem ser visto ---------- */

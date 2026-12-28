@@ -1,7 +1,7 @@
 /* Nim: as máquinas. Quem patrulha, quem agarra, quem etiqueta e quem manda */
 import * as T from './three.module.min.js';
-import {v3,lim,mix,ss} from './escultor.js?v=14';
-import {Obra,box,cil,esf,tor} from './vila.js?v=14';
+import {v3,lim,mix,ss} from './escultor.js?v=15';
+import {Obra,box,cil,esf,tor} from './vila.js?v=15';
 const PI=Math.PI,S=Math.sin,C=Math.cos,R=Math.random,ang=(a,b)=>Math.atan2(S(a-b),C(a-b));
 /* vida, velocidade, alcance do golpe, altura do balão, fala */
 const TIPO={
@@ -37,7 +37,7 @@ let cmb=0,ult=-9;
 /* o rabo: três golpes, o terceiro joga longe */
 function golpe(){const G=P.golpe;if(!G)return 0;if(!G.ct){G.ct=1;cmb=J.t-ult<1.1?cmb+1:1;ult=J.t;G.f=cmb%3===0}for(const e of L){if(e.e==='cai'||G.h.has(e))continue;const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz)||1,dy=e.y+(e.D.voa||0)-P.y;if(d>1.75+(e.D.chefe?.9:0)||dy>1.9||dy<-1.6)continue;G.h.add(e);if(J.preso_===e)J.preso_=null;if(e.gelo>0){/* congelado vira projétil */e.gelo=.01;e.lanc=.9;e.vx=dx/d*15;e.vz=dz/d*15;som.caco();continue}if(frente(e)){if((e.gd=(e.gd||0)+1)>=3){/* a porta não aguenta três */e.quebrado=1;som.ruido(700,.35,.35,'bandpass',160);Mg.solta2(v3(e.x+C(e.yaw)*.6,e.y+1,e.z-S(e.yaw)*.6),26,'#c98a4e',3);dano(e,1,dx/d,dz/d,1);continue}som.nota(1100,.12,.10,'triangle');e.vx=dx/d*1.5;e.vz=dz/d*1.5;P.vx=-dx/d*4;P.vz=-dz/d*4;P.kb=.12;continue}dano(e,G.f?2:1,dx/d,dz/d,G.f)}return 0}
 /* apanhar */
-X.apanha=(e,n=1)=>{if(P.inv>0||P.rola||J.modo!=='jogo')return false;P.inv=1.1+Math.min(3,J.falhas?J.falhas():0)*.6;P.dor=1;J.vida=(J.vida??5)-n;J.vidaT=0;const dx=P.x-e.x,dz=P.z-e.z,d=Math.hypot(dx,dz)||1;P.vx=dx/d*6;P.vz=dz/d*6;P.kb=.2;J.treme=.45;som.ruido(500,.35,.3,'lowpass',90);if(J.vida<=0){J.vida=5;J.perde&&J.perde()}return true};
+X.apanha=(e,n=1)=>{if(P.inv>0||P.rola||J.modo!=='jogo')return false;P.inv=1.1+Math.min(3,J.falhas?J.falhas():0)*.6;P.dor=1;J.vida=(J.vida??5)-(J.gu?Math.min(1,n):n);J.vidaT=0;const dx=P.x-e.x,dz=P.z-e.z,d=Math.hypot(dx,dz)||1;P.vx=dx/d*6;P.vz=dz/d*6;P.kb=.2;J.treme=.45;som.ruido(500,.35,.3,'lowpass',90);if(J.vida<=0){J.vida=5;J.perde&&J.perde()}return true};
 const tiro=(e,v)=>{const m=new T.Mesh(etG,etM);m.castShadow=true;cena.add(m);TI.push({m,p:v3(e.x,e.y+1.1,e.z),v,t:0,e});som.nota(760,.08,.07,'square',0,420)};
 function passo(dt0){const jg=J.modo==='jogo';X.lento=Math.max(0,X.lento-dt0);const dt=dt0*(X.lento>0?.25:1);if(jg){J.vidaT=(J.vidaT||0)+dt0;if((J.vida??5)<5&&J.vidaT>5){J.vida++;J.vidaT=3.4}}
 let atq=L.filter(e=>e.e==='prep'||e.e==='bate').length;
