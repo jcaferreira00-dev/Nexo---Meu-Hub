@@ -1,11 +1,11 @@
 /* Nim: Lado de Fora. A história inteira. (João: pare aqui e vá jogar.) */
 import * as T from './three.module.min.js';
-import {maquinas} from './maquinas.js?v=17';
-import {casinhos} from './casinhos.js?v=17';
-import {casos} from './casos.js?v=17';
-import {Z0} from './lugares.js?v=17';
-import {Zs} from './cidade.js?v=17';
-import {PES,PADR,PISTA,CAPS} from './textos.js?v=17';
+import {maquinas} from './maquinas.js?v=18';
+import {casinhos} from './casinhos.js?v=18';
+import {casos} from './casos.js?v=18';
+import {Z0} from './lugares.js?v=18';
+import {Zs} from './cidade.js?v=18';
+import {PES,PADR,PISTA,CAPS} from './textos.js?v=18';
 export {PES};
 const S_=Math.sin,C_=Math.cos,R=Math.random,PI=Math.PI;
 export function roteiro(A){const{J,P,G,V,W,Z,H,OE,N,Cm,INT,FALA,ALV,LUG,giro,som,Mg,U,cena,toque,diz,esco,conversa,nota,conhece,obj,cartao,capa,bark,salva,poe,tiraG,vai,plano,camLivre,fade,espera,nimVai,leva,cron,empurra,v3,lim,mix,ss,poeira,hal}=A,S=()=>A.S(),$=A.sel;
@@ -46,11 +46,11 @@ const banco=()=>{W.bancos.forEach(b=>INT.push({x:b.x+C_(b.g)*.5,z:b.z-S_(b.g)*.5
 async function senta(b){J.modo='conversa';P.vx=P.vz=0;P.yaw=b.g;P.x=b.x+C_(b.g)*.02;P.z=b.z-S_(b.g)*.02;P.y=b.y+.40;P.preso=1;P.senta=1;const c=[b.x+C_(b.g)*4.6+S_(b.g)*3.2,P.y+1.35,b.z-S_(b.g)*4.6+C_(b.g)*3.2];plano(...camLivre([c[0],Math.max(c[1],H(c[0],c[2])+1),c[2]],[P.x-C_(b.g)*1.5,P.y+.9,P.z+S_(b.g)*1.5],[P.x+C_(b.g)*.35,P.y+.8,P.z-S_(b.g)*.35]),44,{corta:0,vel:1.6});await espera(1);J.sent=1;J.lev=0;while(!J.lev)await espera(.1);J.sent=0;J.vida=5;P.preso=0;P.senta=0;P.x=b.x+C_(b.g)*.62;P.z=b.z-S_(b.g)*.62;P.y=Z.chao(P.x,P.z,b.y)[0];J.cine=null;J.modo='jogo';Cm.y=P.yaw}
 const chk=(x,z,y=0,h)=>{J.chk=[x,z,y,h]};
 const I=(x,z,r,rot,fn,o={})=>{const i={x,z,r,rot,f:()=>fn(i),...o};INT.push(i);return i},IC=(x,z,r,rot,fn,o)=>I(x,z,r,rot,i=>conversa(null,()=>fn(i)),o),tiraI=i=>{const k=INT.indexOf(i);if(k>=0)INT.splice(k,1)};
-const passa=(p,q)=>{const s=S();s.p=p;if(q)s.fl[q]=1;monta();if(!J.dentro)salva();else A.salvaJa()};
+const passa=(p,q)=>{A.fotografa();const s=S();s.p=p;if(q)s.fl[q]=1;monta();if(!J.dentro)salva();else A.salvaJa()};
 const alvo=(t,p=null)=>obj(t,p);
 const dica=t=>{const d=$('#dica');d.innerHTML=t||'';d.classList.toggle('off',!t);J.dicT=t?7:0},tecla=(k,t)=>toque?t:`<kbd>${k}</kbd>${t}`;
 const onda=(l,o={})=>new Promise(r=>{for(const[t,x,z,e]of l)MQ.solta(t,x,z,{raio:30,...e});J.aoCair=()=>{if(!MQ.vivos()){J.aoCair=null;setT(.7,r)}}});
-async function fecha(){const s=S();J.modo='cena';dica('');await fade(1,.9);s.d++;s.p=0;s.pos=null;J.chk=null;salva();abre()}
+async function fecha(){const s=S();J.modo='cena';dica('');await espera(.5);await fade(1,1);s.d++;s.p=0;s.pos=null;J.chk=null;salva();abre()}
 const titulo=async(t=2.8)=>{const[a,b,c]=CAPS[S().d];som.sino(.4);await capa(b,t,a,c)};
 /* entrar e sair de um lugar com a porta fazendo barulho */
 const passaPorta=async(p,q)=>{J.modo='cena';som.ruido(500,.35,.2,'bandpass',220);await fade(1,.35);passa(p,q);if(J.chk)leva(...J.chk);J.cine=null;J.modo='jogo';fade(0,.4)};
@@ -98,7 +98,12 @@ cv_.visible=J.chuva>0;if(J.chuva){const cx=A.cam.position;cvP.forEach((q,i)=>{q[
 /* câmera que acompanha */if(J.segue){const k=J.segue,F=[C_(P.yaw),-S_(P.yaw)],q=v3(P.x-F[0]*k.d-F[1]*k.l,P.y+k.h,P.z-F[1]*k.d+F[0]*k.l);q.y=Math.max(q.y,H(q.x,q.z)+.5);const a=v3(P.x+F[0]*1.5,P.y+.9,P.z+F[1]*1.5);if(!k.on){k.on=1;J.cine={p:q,a,f:50,corta:1,vel:5}}else{J.cine.p.copy(q);J.cine.a.copy(a)}}
 /* redes: o vento balança a da Alba; o corpo, a dele */{const q=P.naRede?(P.dorme?.080:.055):.018;J.balA=(J.balA||0)+(q-(J.balA||0))*Math.min(1,dt*.9);J.bal=S_(J.t*1.32)*J.balA;V.redeM.rotation.x=J.sala?0:J.bal;V.redeNM.rotation.x=J.sala==='casa'?J.bal:0}
 /* conversa solta de quem passa */if(J.modo==='jogo'&&!J.dentro&&(mt_-=dt)<=0){mt_=3.0+R()*3;const l=MUR.filter(([k])=>G[k]&&G[k].vis&&Math.hypot(G[k].x-P.x,G[k].z-P.z)<11);if(l.length){const[k,t]=l[R()*l.length|0];bark(k,t)}}}
-async function abre(){const s=S(),m=M[s.d];J.escuro=1;J.escA=1;J.vida=5;J.quin=0;s.fl.velhos=s.fl.velhos||0;$('#dica').classList.add('off');if(!s.fl['i'+s.d]){A.guardaCap();limpa();fora();J.h=J.hA=m.h[0];await m.ini();s.fl['i'+s.d]=1;const q=[P.x,P.z,P.yaw,P.y];monta();if(s.d)leva(...q);J.cine=null;J.modo='jogo';if(J.escuro>.3)fade(0,.6);A.salvaJa();if(!s.d)nota(toque?'Lado esquerdo anda, lado direito olha':'WASD anda, o mouse olha',null,5);return}J.modo='cena';J.chk=null;monta();if(J.chk)leva(...J.chk);else leva(5,22,PI/2);J.cine=null;J.modo='jogo';return fade(0,.8)}
+async function abre(){const s=S(),m=M[s.d];J.escuro=1;J.escA=1;J.vida=5;J.quin=0;s.fl.velhos=s.fl.velhos||0;$('#dica').classList.add('off');if(!s.fl['i'+s.d]){A.guardaCap();if(CHEG[s.d+'.0'])await cartao(CHEG[s.d+'.0'],1.9);limpa();fora();J.h=J.hA=m.h[0];await m.ini();s.fl['i'+s.d]=1;const q=[P.x,P.z,P.yaw,P.y];monta();if(s.d)leva(...q);J.cine=null;J.modo='jogo';if(J.escuro>.3)fade(0,.6);A.salvaJa();if(!s.d)nota(toque?'Lado esquerdo anda, lado direito olha':'WASD anda, o mouse olha',null,5);return}J.modo='cena';J.chk=null;monta();if(J.chk)leva(...J.chk);else leva(5,22,PI/2);J.cine=null;J.modo='jogo';return fade(0,.8)}
 const lev=()=>{if(J.levF){const g=J.levF;J.levF=null;g()}};for(const n of['touchstart','pointerdown'])addEventListener(n,lev,{passive:true,capture:true});
 
-return{FV:AZ.FV,CAPS,abre,passo,abertos:()=>AZ.abertos(),nomeDia:()=>CAPS[S().d][0]+': '+CAPS[S().d][1],menu(){limpa();fora();J.h=J.hA=9.2;for(const k in G)G[k].vis=false},monta,M,MQ,AZ,passa,fecha,limpa,LT,X}}
+/* onde ele está, para a legenda de chegada */
+const perto_=(x,z,r)=>Math.hypot(P.x-x,P.z-z)<r;
+const onde=()=>{if(J.dentro)return{casa:'Casa dos irmãos',lia:'Casa da Lia',setor:'Setor de Setores',templo:'Dentro do templo',cofre:'Sala do cofre',stand:'Domo Premium'}[J.sala]||'';const t=CI.templo||[0,0],p=V.pier;return P.x>30&&P.z>86?(perto_(t[0],t[1],11)?'Porta do templo':'Cidade'):P.y>45?'Topo da serra':perto_(p.x,p.z,18)?'Trapiche do lago':perto_(-15,44,15)?'Casa dos irmãos':perto_(0,2,34)?'Vila':perto_(88,-34,30)?'Claridade':''};
+/* o que se passou entre um lugar e outro */
+const CHEG={'2.0':'No dia seguinte.','2.1':'Morro abaixo,\naté a cidade.','3.0':'Seis da manhã.\nJá tem fila.','4.0':'Outro dia, na vila.','4.1':'De volta à cidade.','5.0':'No dia seguinte.','6.0':'No dia seguinte, na vila.','6.3':'Mais uma vez, até a cidade.','7.0':'No dia seguinte, no lago.','7.5':'De volta ao lago.','8.0':'No fim da tarde.','9.0':'Naquela noite.','9.2':'A cidade não dorme.','9.5':'O caminho de volta foi quieto.','10.0':'De manhã.','10.3':'De volta para casa.','11.1':'O Nim sai para procurar.','11.3':'De volta para casa.','12.0':'O dia clareou.','13.0':'No fim da tarde.'};
+return{onde,CHEG,FV:AZ.FV,CAPS,abre,passo,abertos:()=>AZ.abertos(),nomeDia:()=>CAPS[S().d][0]+': '+CAPS[S().d][1],menu(){limpa();fora();J.h=J.hA=9.2;for(const k in G)G[k].vis=false},monta,M,MQ,AZ,passa,fecha,limpa,LT,X}}

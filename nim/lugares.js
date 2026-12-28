@@ -1,9 +1,9 @@
 /* Nim: lugares novos, no mesmo estilo da vila. Casa dos irmãos, relógio, bastidores, torre, andaime do céu e a portinha */
 import * as T from './three.module.min.js';
-import {v3,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3} from './escultor.js?v=19';
-import {patch,U} from './render.js?v=19';
-import {H,LUG} from './terra.js?v=19';
-import {Obra,box,cil,esf,tor,giro,halo} from './vila.js?v=19';
+import {v3,mix,ss,sorte,cap,eli,cx,une,tira,esculpe,c3,tubo,rui3} from './escultor.js?v=20';
+import {patch,U} from './render.js?v=20';
+import {H,LUG} from './terra.js?v=20';
+import {Obra,box,cil,esf,tor,giro,halo} from './vila.js?v=20';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 /* onde fica cada interior (z) */
 export const Z0={casa:1500,fundos:1600,relogio:1700,torre:1800};
@@ -71,6 +71,7 @@ for(const a of[-6,-2,2,6])for(const b of[-5.7,5.7])o.p(cil(.07,.07,1.1,6),c2,[a,
 /* latas de tinta, escada, cavalete */for(const[a,b,k]of[[-4.4,-4.2,'#7cc4f0'],[-3.6,-4.6,'#5aa8e0'],[-4.9,-3.4,'#ffd9a0'],[4.6,3.8,'#ff9a6a'],[4.9,2.9,'#8f7ad0']])o.p(cil(.32,.30,.55,18),'#c9ced0',[a,Y+.28,b]).p(cil(.29,.29,.04,18),k,[a,Y+.55,b]);
 for(const s of[-.4,.4])o.p(box(.10,6.2,.10),c2,[-4.9,Y+3.0,-1.6+s],1,[0,0,-.18]);for(let k=0;k<9;k++)o.p(box(.08,.08,.8),cr,[-5.45+k*.115,Y+.5+k*.62,-1.6]);
 V.ceuY=Y;V.ceu0=[x,z];V.andaime=o.malha(c,M.arq);V.andaime.visible=false;for(const s of V.ceuS)s.on=false;
+/* a empresa do andaime */{const mt=(q,w,h,a,y,b,g,e)=>{const m=placa(V.andaime,q,w,h,{e:e||90,esp:.08});m.position.set(x+a,y,z+b);m.rotation.y=g;return m};mt({f:['#f5b82e','#e08a12'],b:'#2b2320',bl:'#7a4a08',ls:[['MILLTRECS',.80,'#2b2320',{ct:'#ffe9a8'}],['aqui não é sobre andaimes.',.34,'#2b2320',{txt:1}],['É SOBRE PESSOAS.',.46,'#fffaf0',{ct:'#7a4a08'}]]},6.4,2.5,0,y0+4.7,-3.34,PI);mt({f:['#fffaf0','#efe4cf'],b:'#c8402e',bl:'#7a1c10',ls:[['PROIBIDA A ENTRADA',.20,'#c8402e',{}],['de pessoas',.17,'#2b2320',{txt:1}]]},1.9,.62,-3.05,y0+1.7,-3.34,PI,120);mt({f:['#f5b82e','#e08a12'],b:'#2b2320',bl:'#7a4a08',ls:[['MILLTRECS',.46,'#2b2320',{ct:'#ffe9a8'}],['é sobre pessoas',.29,'#2b2320',{txt:1}]]},3.4,1.05,2.4,Y+.75,-5.52,0)}
 /* o teto de perto: tinta, pinceladas e o risco */const t=new T.Mesh(new T.CircleGeometry(26,48).rotateX(PI/2),V.tetoM=new T.ShaderMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,uniforms:{uRui:U.uRui,uT:U.uT,uR:{value:1},uCorT:{value:new T.Color(.36,.68,.95)},uNe0:U.uNe0,uSm:{value:0}},vertexShader:'varying vec2 v;void main(){v=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform sampler2D uRui;uniform float uT,uR,uSm;uniform vec3 uCorT,uNe0;void main(){vec4 a=texture2D(uRui,v*vec2(.02,.13)),b=texture2D(uRui,v*.05);vec3 c=uCorT*(.86+.30*a.r)*(.94+.12*b.g);c=mix(c,uCorT*.72,step(.985,fract(v.x*.125))*.6+step(.985,fract(v.y*.125))*.6);float w=v.y+sin(v.x*.9)*.8+(texture2D(uRui,v*.09).r-.5)*3.;float f=smoothstep(.30*uR+.02,.0,abs(w))*step(.01,uR)*smoothstep(15.,6.,abs(v.x));c=mix(c,vec3(3.6,2.6,1.3),f);c+=vec3(1.,.7,.3)*exp(-abs(w)*1.1)*uR*.5*smoothstep(15.,4.,abs(v.x));gl_FragColor=vec4(c,smoothstep(26.,13.,length(v)));}'}));t.position.set(x,Y+6.4,z);t.renderOrder=1;c.add(t);V.teto=t;t.visible=false}
 /* ================= a portinha no pé da serra ================= */
 {const x=-27.5,z=-97.5,y=H(x,z),g=giro(.55,.8),o=new Obra().em(x,y,z,g);V.portinha={x,z,y,g,fr:[x+C(g)*1.7,z-S(g)*1.7]};const ro=esculpe((a,b,d)=>Math.max(une(.5,eli(-1.2,.9,0,1.7,2.3,2.3),eli(-.9,.3,1.8,1.2,1.4,1.2),eli(-.9,.3,-1.8,1.2,1.5,1.1))(a,b,d)+rui3(a*1.3,b*1.3,d*1.3)*.22,-cx(.4,.6,0,.7,.95,.72,.2)(a,b,d)),[-3.2,-1,-3.4],[1.2,3.6,3.4],.16,()=>c3('#8d867a'),.4);o.p(ro,null);o.p(box(.10,1.5,1.24),'#5a6670',[-.12,.72,0]).p(box(.14,.10,1.3),'#46505a',[-.10,1.1,0]).p(box(.14,.10,1.3),'#46505a',[-.10,.4,0]);for(const a of[-.5,.5])for(const b of[.4,1.1])o.p(esf(.05),'#8a949c',[-.02,b,a]);for(let k=0;k<11;k++)o.p(tor(.13,.012,5,16),'#4a443c',[.35+R()*1.1,.015,(R()-.5)*2],1,[PI/2,0,0]);Z.cx(x-C(g)*1.2,z+S(g)*1.2,1.3,2.3,y-1,y+3,g);K.som_(x,z,2.6,.6);o.malha(c,M.arq);
