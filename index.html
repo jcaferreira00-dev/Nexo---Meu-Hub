@@ -791,7 +791,7 @@
   }
   function hasCustomIcon(app) { return app.icon && !['add', 'apps', ''].includes(app.icon); }
   // Jogos da casa usam o ícone que foi desenhado para cada um (pasta/icon-192.png)
-  const PASTAS_JOGOS = /\/Nexo---Meu-Hub\/(cai-bicho|cabe-bicho|foge-minhoca|corre-bicho|salva-bicho|quica-bicho|formigueiro|sombras|ilha|segunda|nim|fora|grande|porto|duzentos)\/([?#].*)?$/i;
+  const PASTAS_JOGOS = /\/Nexo---Meu-Hub\/(cai-bicho|cabe-bicho|foge-minhoca|corre-bicho|salva-bicho|quica-bicho|formigueiro|sombras|ilha|segunda|bicho-invasor|nim|fora|grande|porto|duzentos)\/([?#].*)?$/i;
   function iconHtml(app, opts) {
     opts = opts || {};
     const jogo = PASTAS_JOGOS.exec(app.url || '');
@@ -1040,7 +1040,7 @@
   }
   // Jogos (26/12/2026): põe cada leva de atalhos (campo v) uma única vez. O número da
   // última leva vai junto na nuvem, então, se você apagar um atalho, ele não volta.
-  const LEVA_JOGOS = 9;
+  const LEVA_JOGOS = 10;
   let jogosPostos = 0;
   function porJogos() {
     // guia Jogos vazia = aparelho com versão antiga salvou por cima: monta de novo
@@ -1058,6 +1058,7 @@
       { v: 4, name: 'Bicho nas Sombras', sub: 'Ação furtiva em 3D, seis missões', url: base + 'sombras/', icon: 'visibility_off', color: '#6D5EF0', status: 'online' },
       { v: 5, name: 'Ilha Viva', sub: 'Mundo aberto em 3D: explorar, planar, navegar', url: base + 'ilha/', icon: 'landscape', color: '#2E8B6F', status: 'online' },
       { v: 7, name: 'Dom de Segunda', sub: 'Mundo aberto em 3D, um capítulo por dia da semana', url: base + 'segunda/', icon: 'wb_twilight', color: '#0F5560', status: 'online' },
+      { v: 10, name: 'Bicho Invasor', sub: 'Aventura 3D: corra, pule, engula e cresça', url: base + 'bicho-invasor/', icon: 'pest_control', color: '#65A30D', status: 'online' },
       { v: 9, name: 'Cabe Bicho', sub: 'Encaixe as peças, solte as rainhas', url: base + 'cabe-bicho/', icon: 'grid_view', color: '#2A7F8F', status: 'online' },
       { v: 9, name: 'Nim', sub: 'Para entregar uma marmita, um céu que é teto', url: base + 'nim/', icon: 'stadia_controller', color: '#D97706', status: 'online' },
       { v: 9, name: 'Nim: Lado de Fora', sub: 'Investigação fora do Nim', url: base + 'fora/', icon: 'stadia_controller', color: '#64748B', status: 'online' },
