@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Quebra Bicho</title>
+<meta name="claude:search" content="Jogo de quebrar blocos com barrinha e bolinha, com bônus que multiplicam as bolinhas, paredes de ferro com passagens apertadas, fases sem fim, coroas e ranking da família. Estilo breakout ou arkanoid.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#1d1433">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Quebra Bicho">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
+<style>
+:root{color-scheme:only light;--ink:#1b1030;--pop:#ffd23f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
+body{margin:0;background:#1d1433;color:var(--ink);font:700 16px/1.35 Nunito,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;touch-action:none}
+#app{height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column}
+#hud{display:flex;gap:8px;align-items:center;padding:8px 12px;color:#fff}
+#hud .t{flex:1}#fase{display:block;font:400 26px/1 "Lilita One",Nunito,sans-serif}
+#vid{display:flex;gap:3px;margin-top:4px}#vid svg{width:18px;height:16px;fill:#ff4d6d}#vid .x{fill:#ffffff30}
+.ic{width:44px;height:44px;border-radius:14px;background:#fff;color:var(--ink);display:grid;place-items:center}.ic svg{width:22px;height:22px}
+#st{flex:1;min-height:0;position:relative}#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ov{position:fixed;inset:0;display:grid;place-items:center;padding:18px;background:#1b1030b8}#ov[hidden]{display:none}
+#card{width:min(100%,340px);max-height:100%;overflow:auto;background:#fff;border-radius:28px;padding:22px 20px 26px;text-align:center;box-shadow:0 9px 0 var(--ink)}
+h1{font:400 40px/1 "Lilita One",Nunito,sans-serif;margin:0 0 8px}#card p{margin:0 0 8px}
+#card button{display:grid;place-items:center;width:100%;min-height:52px;border-radius:18px;background:var(--pop);font:400 21px/1.1 "Lilita One",Nunito,sans-serif;box-shadow:0 5px 0 var(--ink);margin-top:13px}
+#card .w{background:#fff;box-shadow:inset 0 0 0 3px var(--ink)}#card button:disabled{opacity:.35}
+.pk{display:grid;grid-template-columns:52px 1fr 52px;gap:10px;align-items:center}#card .pk button{margin:0}.pk b{font:400 26px/1.1 "Lilita One",Nunito,sans-serif}
+#card input{width:100%;font:700 18px Nunito,sans-serif;padding:10px;border:3px solid var(--ink);border-radius:14px;margin-bottom:8px;-webkit-user-select:text;user-select:text;touch-action:manipulation}
+</style>
+</head>
+<body>
+<main id="app">
+<header id="hud"><div class="t"><span id="fase"></span><div id="vid" aria-label="Vidas"></div></div>
+<button class="ic" id="snd" aria-label="Som"></button><button class="ic" id="men" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header>
+<div id="st"><canvas id="c" aria-label="Blocos, bolinha e barrinha"></canvas></div>
+</main>
+<div id="ov"><div id="card"></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),COLS=11,R=1/6,MAXB=240;
+const COL=['#ff5fa2','#ffcf33','#29c7f2','#7ddb3c','#ff8a2b','#9b7bff'];
+let sv={max:1,at:1,mute:false,co:{}};try{sv=Object.assign(sv,JSON.parse(localStorage.getItem('quebrabicho')||'{}'))}catch(e){}
+const keep=()=>{try{localStorage.setItem('quebrabicho',JSON.stringify(sv))}catch(e){}};
+
+/* ---------- fases: 0 vazio, 1..3 vida do bloco, 9 ferro (não quebra) ---------- */
+const rnd=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const NOMES=['Portinha','Caixote','Corredores','Degraus','Coração','Losango','Cofre'];
+function fase(n){const F=rnd(n*9973+7),t=(n-1)%7,H=Math.min(12,8+(n/4|0)),g=Array.from({length:H},()=>Array(COLS).fill(0));
+const vida=()=>{const z=F();return n>9&&z<Math.min(.3,n/80)?3:n>3&&z<Math.min(.55,.2+n/60)?2:1};
+const enche=(f)=>{for(let y=0;y<H;y++)for(let x=0;x<COLS;x++)if(f(x,y))g[y][x]=vida()};
+const piso=(y,buraco)=>{for(let x=0;x<COLS;x++)g[y][x]=x===buraco?0:9};
+const vao=()=>1+(F()*(COLS-2)|0);
+if(t===0){enche((x,y)=>y<H-2);piso(H-1,vao())}
+if(t===1){const a=1,b=COLS-2,h=vao();enche((x,y)=>y<H-1&&!(x===0||x===COLS-1&&y%2));for(let y=1;y<H-1;y++){g[y][a]=9;g[y][b]=9}for(let x=a;x<=b;x++)g[H-1][x]=x===Math.max(2,Math.min(8,h))?0:9;for(let y=0;y<H;y++){g[y][0]=y%3?1:0;g[y][COLS-1]=y%3?1:0}}
+if(t===2){enche(()=>true);for(let y=2;y<H;y++){g[y][3]=9;g[y][7]=9}for(let y=H-2;y<H;y++)for(let x=0;x<COLS;x++)if(g[y][x]!==9)g[y][x]=0}
+if(t===3){enche((x,y)=>y%4!==3);const m=H>>1;for(let x=0;x<8;x++)g[m][x]=9;for(let x=3;x<COLS;x++)g[H-1][x]=9;g[m][8]=g[m][9]=g[m][10]=0;g[H-1][0]=g[H-1][1]=g[H-1][2]=0}
+if(t===4){const c=['.##...##.','####.####','#########','#########','.#######.','..#####..','...###...','....#....'];enche((x,y)=>c[y-1]?.[x-1]==='#');if(n>7)for(const x of[0,1,9,10])g[H-1][x]=9}
+if(t===5){const m=(H-2)/2;enche((x,y)=>Math.abs(x-5)*.9+Math.abs(y-m)*.9<=5.2);for(const x of[1,2,8,9])g[H-1][x]=9}
+if(t===6){enche((x,y)=>y<H-1);const h=2+(F()*7|0);for(let x=1;x<COLS-1;x++){g[1][x]=x===h?0:9;g[H-2][x]=x===10-h?0:9}}
+return{g,nome:NOMES[t]}}
+
+/* ---------- som ---------- */
+let ac,ultSom=0;const wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}};
+function tom(f,d=.06,ty='sine',v=.2,at=0,to=f*.6){if(sv.mute||!ac)return;const o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime+at;o.type=ty;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+d);a.gain.setValueAtTime(v,n);a.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(a).connect(ac.destination);o.start(n);o.stop(n+d)}
+/* batida da bolinha: no máximo uma a cada 35 ms, senão vira chiado quando há muitas */
+function toc(f,v){if(T-ultSom<.035)return;ultSom=T;tom(f*(.96+Math.random()*.08),.055,'triangle',v)}
+
+/* ---------- estado ---------- */
+let G,n=1,vid=3,modo='menu',T=0,balls=[],drops=[],parts=[],pad={x:5.5,w:2.4},alto=18,resto=0,larga=0,fogo=0,seca=0,quebrados=0;
+const py=()=>alto-1.3,vel=()=>Math.min(13.5,8.8+n*.12),TOPO=1;
+function comeca(k){n=k;sv.at=k;keep();G=fase(n).g;resto=G.flat().filter(v=>v&&v<9).length;vid=3;quebrados=0;pronto();$('ov').hidden=true;hud()}
+function pronto(){modo='mira';balls=[];drops=[];larga=fogo=seca=0;pad.w=2.4}
+const mira=()=>-Math.PI/2+Math.sin(T*1.7)*.85;
+function bola(x,y,a){return{x,y,vx:Math.cos(a)*vel(),vy:Math.sin(a)*vel()}}
+function lanca(){if(modo!=='mira')return;balls=[bola(pad.x,py()-R-.05,mira())];modo='joga';tom(520,.12,'triangle',.18,0,880)}
+function hud(){$('fase').textContent='Fase '+n+' · 👑 '+soma();$('vid').innerHTML=[0,1,2].map(i=>`<svg class="${i<vid?'':'x'}" viewBox="0 0 24 22"><path d="M12 21C-6 9 4-3 12 5c8-8 18 4 0 16z"/></svg>`).join('')}
+
+/* ---------- física ---------- */
+const celula=(cx,cy)=>{const y=cy-TOPO;return y>=0&&y<G.length&&cx>=0&&cx<COLS?G[y][cx]:0};
+function toca(b){for(let cy=Math.floor(b.y-R);cy<=Math.floor(b.y+R);cy++)for(let cx=Math.floor(b.x-R);cx<=Math.floor(b.x+R);cx++){const v=celula(cx,cy);if(!v)continue;const dx=b.x-Math.max(cx,Math.min(cx+1,b.x)),dy=b.y-Math.max(cy,Math.min(cy+1,b.y));if(dx*dx+dy*dy<R*R)return[cx,cy,v]}return null}
+function bate([cx,cy,v]){if(v===9){toc(190,.12);return}const y=cy-TOPO;G[y][cx]=fogo>0?0:v-1;seca=0;if(G[y][cx]){toc(420,.2);return}
+resto--;quebrados++;toc(620+Math.random()*180,.22);const c=COL[(cx+y)%6];for(let i=0;i<5;i++)parts.push({x:cx+.5,y:cy+.5,vx:(Math.random()-.5)*6,vy:-Math.random()*4,l:1,c,r:.08+Math.random()*.1});
+/* bônus: garante um nos primeiros blocos, depois é sorte */
+if(drops.length<3&&(quebrados===3||Math.random()<.11)){const z=Math.random();drops.push({x:cx+.5,y:cy+.5,t:z<.45?'x3':z<.75?'+3':z<.88?'larga':'fogo'})}}
+function anda(b,dt){const passos=Math.ceil(vel()*dt/(R*.8)),h=dt/passos;for(let i=0;i<passos;i++){
+b.x+=b.vx*h;if(b.x<R){b.x=R;b.vx=Math.abs(b.vx);toc(300,.14)}if(b.x>COLS-R){b.x=COLS-R;b.vx=-Math.abs(b.vx);toc(300,.14)}
+let q=toca(b);if(q){b.x-=b.vx*h;if(!(fogo>0&&q[2]<9))b.vx=-b.vx;else b.x+=b.vx*h;bate(q)}
+b.y+=b.vy*h;if(b.y<R){b.y=R;b.vy=Math.abs(b.vy);toc(300,.14)}
+q=toca(b);if(q){b.y-=b.vy*h;if(!(fogo>0&&q[2]<9))b.vy=-b.vy;else b.y+=b.vy*h;bate(q)}
+if(b.vy>0&&b.y+R>=py()&&b.y<py()+.3&&Math.abs(b.x-pad.x)<=pad.w/2+R){const k=Math.max(-1,Math.min(1,(b.x-pad.x)/(pad.w/2))),a=-Math.PI/2+k*1.05+(Math.random()-.5)*.06,s=vel();b.vx=Math.cos(a)*s;b.vy=Math.sin(a)*s;b.y=py()-R;toc(240,.3)}}
+/* nunca deixa a bolinha presa indo só de lado */
+const s=vel(),m=s*.24;if(Math.abs(b.vy)<m)b.vy=(b.vy<0?-m:m);const d=Math.hypot(b.vx,b.vy);b.vx*=s/d;b.vy*=s/d}
+function premio(t){tom(700,.14,'square',.08,0,1400);const soma3=(o,k)=>{const a=Math.atan2(o.vy,o.vx);for(let i=0;i<k&&balls.length<MAXB;i++)balls.push(bola(o.x,o.y,a+(i%2?1:-1)*(.35+.2*(i>>1))))};
+if(t==='x3')balls.slice().forEach(b=>soma3(b,2));if(t==='+3')for(let i=-1;i<2;i++)balls.length<MAXB&&balls.push(bola(pad.x,py()-R-.05,-Math.PI/2+i*.4));if(t==='larga'){larga=12;pad.w=3.6}if(t==='fogo')fogo=7}
+function passo(dt){T+=dt;parts=parts.filter(p=>(p.l-=dt*1.8)>0);parts.forEach(p=>{p.vy+=dt*14;p.x+=p.vx*dt;p.y+=p.vy*dt});
+if(modo!=='joga')return;if(larga>0&&(larga-=dt)<=0)pad.w=2.4;fogo=Math.max(0,fogo-dt);
+balls.forEach(b=>anda(b,dt));balls=balls.filter(b=>b.y<alto+R);
+/* muito tempo sem quebrar nada: muda um pouco o rumo para sair do vai e volta */
+if((seca+=dt)>7){seca=3;balls.forEach(b=>{const a=Math.atan2(b.vy,b.vx)+(Math.random()-.5)*.7,s=vel();b.vx=Math.cos(a)*s;b.vy=Math.sin(a)*s})}
+for(const d of drops){d.y+=4.2*dt;if(d.y+.45>=py()&&d.y<py()+.6&&Math.abs(d.x-pad.x)<pad.w/2+.45){d.ok=1;premio(d.t)}}drops=drops.filter(d=>!d.ok&&d.y<alto+1);
+if(resto<=0)return ganha();
+if(!balls.length){vid--;hud();tom(200,.35,'sawtooth',.14,0,60);if(vid>0)pronto();else{modo='perdeu';card('<h1>Quase!</h1><p>As bolinhas escaparam.</p><button data-a="denovo">Tentar de novo</button><button data-a="menu" class="w">Menu</button>')}}}
+
+/* ---------- desenho ---------- */
+const cv=$('c'),g=cv.getContext('2d');let S=30,D=1,X0=0;
+function tam(){const r=$('st').getBoundingClientRect();D=Math.min(3,devicePixelRatio||1);cv.width=r.width*D;cv.height=r.height*D;S=Math.min(r.width/COLS,r.height/18);alto=r.height/S;X0=(r.width-S*COLS)/2}
+function rr(x,y,w,h,r){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)}
+function circ(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x*S,y*S,r*S,0,7);g.fill()}
+function olhos(x,y,r,dx,dy){for(const k of[-.38,.38]){circ(x+k*r,y-r*.1,r*.3,'#fff');circ(x+k*r+dx*r*.1,y-r*.1+dy*r*.1,r*.15,'#1b1030')}}
+function pinta(){g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,cv.width,cv.height);g.translate(X0,0);g.fillStyle='#2b2150';g.fillRect(0,0,COLS*S,alto*S);if(!G)return;
+G.forEach((l,y)=>l.forEach((v,x)=>{if(!v)return;const X=x*S+1,Y=(y+TOPO)*S+1,w=S-2;g.fillStyle=v===9?'#8d93a8':COL[(x+y)%6];rr(X,Y,w,w,S*.2);g.fill();g.fillStyle='#0003';g.fillRect(X+2,Y+w*.8,w-4,w*.14);g.fillStyle='#fff6';g.fillRect(X+3,Y+2,w-6,w*.13);
+if(v===9){g.fillStyle='#4b5068';for(const[a,b]of[[.25,.3],[.75,.3],[.25,.7],[.75,.7]]){g.beginPath();g.arc(X+w*a,Y+w*b,S*.055,0,7);g.fill()}}else{olhos(x+.5,y+TOPO+.5,.34,0,.6);if(v>1){g.strokeStyle='#fff';g.lineWidth=S*.09*(v-1);rr(X+2,Y+2,w-4,w-4,S*.16);g.stroke()}}}));
+for(const d of drops){const c={x3:'#ff4d6d','+3':'#2cc4b5',larga:'#7ddb3c',fogo:'#ff8a2b'}[d.t];circ(d.x,d.y,.47,'#fff');circ(d.x,d.y,.39,c);g.fillStyle='#fff';g.font=`900 ${S*.4}px Nunito,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText({x3:'×3','+3':'+3',larga:'↔',fogo:'🔥'}[d.t],d.x*S,d.y*S+1)}
+const y=py();g.fillStyle='#ffd23f';rr((pad.x-pad.w/2)*S,y*S,pad.w*S,.5*S,.25*S);g.fill();g.fillStyle='#0002';g.fillRect((pad.x-pad.w/2+.2)*S,(y+.33)*S,(pad.w-.4)*S,.1*S);olhos(pad.x,y+.27,.38,0,-1);
+for(const p of parts){g.globalAlpha=Math.min(1,p.l*1.5);circ(p.x,p.y,p.r,p.c)}g.globalAlpha=1;
+const cor=fogo>0?'#ff8a2b':'#fff';for(const b of balls)circ(b.x,b.y,R,cor);
+if(modo==='mira'){circ(pad.x,y-R,R,'#fff');const a=mira();for(let i=1;i<8;i++){g.globalAlpha=1-i*.11;circ(pad.x+Math.cos(a)*i*.45,y-R+Math.sin(a)*i*.45,.07,'#fff')}g.globalAlpha=1;g.fillStyle='#ffffffcc';g.font=`900 ${S*.48}px Nunito,sans-serif`;g.textAlign='center';g.fillText('Solte o dedo para lançar',5.5*S,(y-3.6)*S)}
+if(modo==='joga'&&balls.length>1){g.fillStyle='#ffffff99';g.font=`900 ${S*.45}px Nunito,sans-serif`;g.textAlign='right';g.fillText(balls.length+' bolinhas',(COLS-.2)*S,(alto-.2)*S)}}
+let ult=0;function laco(t){const dt=Math.min(.033,(t-ult)/1000||.016);ult=t;if(modo!=='pausa')passo(dt);pinta();requestAnimationFrame(laco)}
+
+/* ---------- controles: arrastar o dedo move a barrinha, soltar lança ---------- */
+let P=null;
+cv.addEventListener('pointerdown',e=>{wake();e.preventDefault();P={i:e.pointerId,x:e.clientX,px:pad.x};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+const limita=x=>Math.max(pad.w/2,Math.min(COLS-pad.w/2,x));
+cv.addEventListener('pointermove',e=>{if(modo==='pausa')return;if(e.pointerType==='mouse'&&!P){pad.x=limita((e.clientX-cv.getBoundingClientRect().left-X0)/S);return}if(P&&e.pointerId===P.i)pad.x=limita(P.px+(e.clientX-P.x)*1.35/S)});
+cv.addEventListener('pointerup',e=>{if(P&&e.pointerId===P.i){P=null;lanca()}});cv.addEventListener('pointercancel',()=>P=null);
+const tecla={};addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key===' ')lanca();if(e.key==='ArrowLeft')pad.x=limita(pad.x-.7);if(e.key==='ArrowRight')pad.x=limita(pad.x+.7)});
+
+/* ---------- coroas, telas e ranking ---------- */
+const soma=()=>Object.values(sv.co).reduce((a,b)=>a+b,0);
+function ganha(){modo='ganhou';const k=vid,antes=sv.co[n]||0;sv.co[n]=Math.max(antes,k);if(n>=sv.max)sv.max=n+1;sv.at=n+1;keep();hud();enviar();[523,659,784,1047].forEach((f,i)=>tom(f,.2,'triangle',.16,i*.09,f));
+card(`<h1>Boa!</h1><p>Fase ${n} limpa.</p><p><b>${'👑'.repeat(k)} · total ${soma()}</b></p>${k<3?'<p>Sem perder bolinha vale 3 coroas.</p>':''}<button data-a="prox">Próxima fase</button><button data-a="menu" class="w">Menu</button>`)}
+function card(h){$('card').innerHTML=h;$('ov').hidden=false}
+let esc=1;function menu(){modo='menu';esc=Math.min(sv.at,sv.max);const f=()=>card(`<h1>Quebra Bicho</h1><p>Arraste para mover a barrinha e pegue os bônus que caem.</p><p><b>👑 ${soma()}</b></p><div class="pk"><button class="w" data-a="ant" ${esc<2?'disabled':''} aria-label="Fase anterior">‹</button><div><b>Fase ${esc}</b><br>${NOMES[(esc-1)%7]} ${'👑'.repeat(sv.co[esc]||0)}</div><button class="w" data-a="seg" ${esc>=sv.max?'disabled':''} aria-label="Próxima fase">›</button></div><button data-a="joga">Jogar</button>${site?'<button data-a="ranking" class="w">Ranking da família</button>':''}`);menu.f=f;f()}
+let antesPausa='mira';
+const ACT={joga(){comeca(esc)},denovo(){comeca(n)},prox(){comeca(n+1)},menu(){menu()},ant(){esc=Math.max(1,esc-1);menu.f()},seg(){esc=Math.min(sv.max,esc+1);menu.f()},volta(){modo=antesPausa;$('ov').hidden=true},
+ranking(){rank()},entrar(){entrar($('fCod').value)},criar(){entrar(novoCod())},sair(){store('caibicho-fam','');rank()},
+convite(e){const u=location.origin+location.pathname+'#f-'+fam(),t='Entra no nosso ranking do Quebra Bicho! Código: '+fam();if(navigator.share)navigator.share({text:t,url:u}).catch(()=>{});else navigator.clipboard?.writeText(t+' '+u).then(()=>{e.textContent='Copiado'},()=>{})}};
+$('card').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){wake();tom(520,.07,'triangle',.08,0,700);ACT[b.dataset.a](b)}});
+const pausa=()=>{if(modo!=='joga'&&modo!=='mira')return;antesPausa=modo;modo='pausa';card('<h1>Pausa</h1><button data-a="volta">Continuar</button><button data-a="denovo" class="w">Recomeçar a fase</button><button data-a="menu" class="w">Escolher fase</button>')};
+$('men').onclick=pausa;document.addEventListener('visibilitychange',()=>{if(document.hidden)pausa()});
+/* mesmo código de família dos outros jogos, placar separado */
+const site=!window.claude,API='https://firestore.googleapis.com/v1/projects/ajuste-financeiro/databases/(default)/documents/caibicho_ranking/',KEY='?key=AIzaSyCQBwZU8NK9YTGrnI-1-XDUhRGcmn3vMHs';
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const limpo=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fam=()=>store('caibicho-fam')||'',gaveta=()=>'qb'+fam().slice(0,8),okCod=c=>/^[a-z0-9]{10}$/.test(c);
+const novoCod=()=>[...crypto.getRandomValues(new Uint8Array(10))].map(v=>'abcdefghjkmnpqrstuvwxyz23456789'[v%31]).join('');
+const eu=()=>{let i=store('caibicho-id');if(!i){i=novoCod()+novoCod();store('caibicho-id',i)}return i};
+async function enviar(){const nm=store('caibicho-nome');if(!site||!fam()||!nm||!soma())return;const f={nome:{stringValue:nm},pontos:{integerValue:String(soma())},linhas:{integerValue:String(sv.max-1)},nivel:{integerValue:'0'},em:{integerValue:String(Date.now())}};
+try{await fetch(API+gaveta()+'/placar/'+eu()+KEY,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:f})})}catch(e){}}
+function entrar(c){const nm=$('fNome').value.trim().slice(0,14);c=String(c).trim().toLowerCase();const er=$('fEr');if(!nm){er.textContent='Escreva seu nome.';return}if(!okCod(c)){er.textContent='O código tem 10 letras e números.';return}store('caibicho-nome',nm);store('caibicho-fam',c);rank()}
+let conv='';{const m=/^#f-([a-z0-9]{10})$/.exec(location.hash);if(m){conv=m[1];history.replaceState(null,'',location.pathname)}}
+async function rank(){if(!fam()||!store('caibicho-nome')||conv&&conv!==fam()){card(`<h1>Ranking</h1><p>Cada um joga no seu celular e o placar junta as coroas.</p><input id="fNome" maxlength="14" placeholder="Seu nome" autocomplete="off" value="${limpo(store('caibicho-nome')||'')}"><input id="fCod" maxlength="10" placeholder="Código da família" autocapitalize="none" autocomplete="off" autocorrect="off" value="${limpo(conv||fam())}"><p id="fEr" role="alert"></p><button data-a="entrar">Entrar</button>${conv||fam()?'':'<button data-a="criar" class="w">Criar uma família</button>'}<button data-a="menu" class="w">Voltar</button>`);conv='';return}
+card(`<h1>Ranking</h1><div id="rk">Buscando…</div><p style="font-size:13px">Código: ${limpo(fam())}</p><button data-a="convite">Convidar</button><button data-a="sair" class="w">Trocar</button><button data-a="menu" class="w">Voltar</button>`);
+await enviar();let L=null;try{const r=await fetch(API+gaveta()+'/placar'+KEY+'&pageSize=100');if(r.ok)L=((await r.json()).documents||[]).map(d=>({id:d.name.split('/').pop(),n:d.fields?.nome?.stringValue||'?',p:+d.fields?.pontos?.integerValue||0})).sort((a,b)=>b.p-a.p)}catch(e){}
+const k=$('rk');if(!k)return;k.innerHTML=!L?'Sem conexão com o ranking. Tente de novo.':!L.length?'Ninguém tem coroas ainda.':L.slice(0,7).map((x,i)=>`<p style="display:flex;justify-content:space-between;margin:0;padding:4px 8px;border-radius:10px;${x.id===eu()?'background:#ffd23f':''}"><span>${i+1}º ${limpo(x.n)}</span><b>👑 ${x.p}</b></p>`).join('')}
+const ico=()=>{$('snd').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/>'+(sv.mute?'<path d="M16 9.5l5 5M21 9.5l-5 5"/>':'<path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>')+'</svg>';$('snd').setAttribute('aria-label',sv.mute?'Ligar som':'Desligar som')};
+$('snd').onclick=()=>{sv.mute=!sv.mute;keep();ico();wake();tom(520,.1)};
+for(const t of['gesturestart','gesturechange','dblclick','contextmenu'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});document.addEventListener('touchmove',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()},{passive:false});
+new ResizeObserver(tam).observe($('st'));
+if(window.__teste)window.__j={fase,comeca,lanca,passo,premio,get G(){return G},get balls(){return balls},get resto(){return resto},get modo(){return modo},get vid(){return vid},get pad(){return pad}};
+ico();tam();n=sv.at=Math.min(sv.at,sv.max);G=fase(n).g;hud();menu();if(conv&&site)rank();requestAnimationFrame(laco);
+}
+</script>
+</body>
+</html>
