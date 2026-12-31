@@ -188,10 +188,24 @@ function novoBicho(i){texts.push({s:'Bicho novo!',s2:ALB[i][0]+' no álbum',y:12
 const VIDA=4;let boss=0;
 const ehBoss=v=>v>=35&&v<=38,ondeBoss=()=>{for(let j=0;j<H;j++){const i=B[j].indexOf(35);if(i>=0)return[i,j]}return null};
 function chegaChefao(){const alt=x=>{const j=B.findIndex(r=>r[x]||r[x+1]);return j<0?H:j};let x=0,m=-1;for(let i=0;i<W-1;i++){const a=alt(i)+Math.random()*.5;if(a>m){m=a;x=i}}
-const y=Math.min(H-2,Math.max(HID+8,alt(x)-2));[[0,0],[1,0],[0,1],[1,1]].forEach(([a,b],k)=>{B[y+b][x+a]=35+k;off[y+b][x+a]=calm?0:-y});boss=VIDA;texts.push({s:'Chefão!',s2:'Vença e a queda desacelera',y:11,l:1.8,big:1});sfx.boom()}
-function desenhaBoss(x,y){const s=S*2,bal=calm?0:Math.sin(T/260)*S*.04;block(g,x,y+bal,s,'#c04bd1');face(g,x,y+bal+s*.06,s,0,.4,3,boss<=1);
-g.fillStyle='#ffc41f';g.strokeStyle='#1b1030';g.lineWidth=S*.09;g.lineJoin='round';g.beginPath();[[.26,.3],[.2,.06],[.38,.18],[.5,.03],[.62,.18],[.8,.06],[.74,.3]].forEach(([a,b],i)=>i?g.lineTo(x+s*a,y+bal+s*b):g.moveTo(x+s*a,y+bal+s*b));g.closePath();g.fill();g.stroke();
-for(let i=0;i<VIDA;i++){g.fillStyle=i<boss?'#ff4a3d':'#1b103066';g.beginPath();g.arc(x+s*(.23+i*.18),y+bal+s*.9,S*.13,0,7);g.fill()}}
+const y=Math.min(H-2,Math.max(HID+8,alt(x)-2));[[0,0],[1,0],[0,1],[1,1]].forEach(([a,b],k)=>{B[y+b][x+a]=35+k;off[y+b][x+a]=calm?0:-y});boss=VIDA;texts.push({s:chefe()[0]+'!',s2:'Vença e a queda desacelera',y:11,l:1.8,big:1});sfx.boom()}
+/* cada vitória traz o próximo da fila */
+const CHEFES=[['Rei Roxo','#c04bd1','coroa'],['Diabrete','#e8433f','chifres'],['Zoião','#2fa867','olho'],['Bigodão','#f08a24','bigode'],['Etezinho','#19b6c9','antenas'],['Mago','#4a55d9','chapeu'],['Ursão','#a8683a','orelhas'],['Caveirinha','#dfe4f2','caveira']];
+const chefe=()=>CHEFES[(QM.ch||0)%CHEFES.length];
+function desenhaBoss(x,y){const s=S*2,bal=calm?0:Math.sin(T/260)*S*.04,[,cor,tipo]=chefe(),Y=y+bal,k='#1b1030';
+const forma=(c,pts)=>{g.fillStyle=c;g.beginPath();pts.forEach(([a,b],i)=>i?g.lineTo(x+s*a,Y+s*b):g.moveTo(x+s*a,Y+s*b));g.closePath();g.fill();g.stroke()},bola=(c,a,b,r)=>{g.fillStyle=c;g.beginPath();g.arc(x+s*a,Y+s*b,s*r,0,7);g.fill();g.stroke()};
+g.strokeStyle=k;g.lineWidth=S*.09;g.lineJoin=g.lineCap='round';
+if(tipo==='orelhas'){bola(cor,.14,.12,.14);bola(cor,.86,.12,.14)}
+block(g,x,Y,s,cor);
+if(tipo==='olho'){bola('#fff',.5,.42,.23);bola(k,.5,.45,.11);g.beginPath();g.arc(x+s*.5,Y+s*.78,s*.09,3.4,6);g.stroke()}
+else if(tipo==='caveira'){bola(k,.33,.42,.12);bola(k,.67,.42,.12);forma(k,[[.45,.62],[.5,.54],[.55,.62]]);for(const a of[.36,.45,.54,.63]){g.beginPath();g.moveTo(x+s*a,Y+s*.7);g.lineTo(x+s*a,Y+s*.79);g.stroke()}}
+else face(g,x,Y+s*.06,s,0,.4,3,boss<=1);
+if(tipo==='coroa')forma('#ffc41f',[[.26,.3],[.2,.06],[.38,.18],[.5,.03],[.62,.18],[.8,.06],[.74,.3]]);
+if(tipo==='chifres'){forma('#fff3d6',[[.1,.28],[.05,-.06],[.32,.14]]);forma('#fff3d6',[[.9,.28],[.95,-.06],[.68,.14]])}
+if(tipo==='bigode')forma(k,[[.5,.62],[.3,.6],[.12,.72],[.34,.74],[.5,.66],[.66,.74],[.88,.72],[.7,.6]]);
+if(tipo==='antenas'){for(const a of[.26,.74]){g.beginPath();g.moveTo(x+s*a,Y+s*.14);g.lineTo(x+s*(a<.5?.14:.86),Y-s*.08);g.stroke();bola('#d6ff4a',a<.5?.14:.86,-.1,.07)}}
+if(tipo==='chapeu'){forma('#2a1f6b',[[.2,.24],[.56,-.2],[.8,.24]]);bola('#ffd23f',.52,.08,.05)}
+for(let i=0;i<VIDA;i++){g.fillStyle=i<boss?'#ff4a3d':'#1b103066';g.beginPath();g.arc(x+s*(.23+i*.18),Y+s*.9,S*.13,0,7);g.fill()}}
 
 /* ---------- som ---------- */
 let ac;
@@ -201,7 +215,7 @@ const sfx={move:()=>tone(330,.04,'triangle',.06),rot:()=>tone(440,.08,'triangle'
 clear:n=>[523,659,784,1047,1319].slice(0,n+1).forEach((f,i)=>tone(f,.2,'triangle',.16,i*.07)),up:()=>[392,523,659,784,1047].forEach((f,i)=>tone(f,.18,'square',.06,i*.08)),boom:()=>{tone(120,.45,'sawtooth',.22,0,30);tone(60,.5,'sine',.4,0,28)},arco:()=>[523,587,659,784,880,1047].forEach((f,i)=>tone(f,.16,'triangle',.12,i*.045)),wake:()=>{tone(300,.12,'triangle',.14,0,600);tone(600,.14,'triangle',.12,.1,900)},win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.2,'triangle',.16,i*.09)),over:()=>[440,370,311,233].forEach((f,i)=>tone(f,.3,'triangle',.16,i*.17))};
 
 /* ---------- regras ---------- */
-const refill=()=>{while(q.length<8){const b=[0,1,2,3,4,5,6];for(let i=6;i;i--){const j=Math.random()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}const F=ch<0?null:FASES[ch];b.forEach((t,i)=>{let e=0;if(F&&F.sp){if(i%3===1)e=F.sp}else if(i===3+(Math.random()*4|0)||(i===6&&!b.some(x=>x>9))){const z=Math.random();e=z<.45?1:z<.72?2:level>1||F?3:1}b[i]=t+e*10});if(ch<0&&Math.random()<.4){const i=Math.random()*7|0;if(b[i]<10)b[i]+=40}if(level>1&&Math.random()<.45){const i=Math.random()*7|0;if(b[i]<10)b[i]+=50}if(!F||!F.p&&!F.sp){if(Math.random()<.6)b.splice(1+(Math.random()*6|0),0,FAN)}q.push(...b)}};
+const refill=()=>{while(q.length<8){const b=[0,1,2,3,4,5,6];for(let i=6;i;i--){const j=Math.random()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}const F=ch<0?null:FASES[ch];b.forEach((t,i)=>{let e=0;if(F&&F.sp){if(i%3===1)e=F.sp}else if(i===3+(Math.random()*4|0)||(i===6&&!b.some(x=>x>9))){const z=Math.random();e=z<.45?1:z<.72?2:level>1||F?3:1;if(e===1&&Math.random()>raro())e=0}b[i]=t+e*10});if(ch<0&&Math.random()<.4){const i=Math.random()*7|0;if(b[i]<10)b[i]+=40}if(level>1&&Math.random()<.45*raro()){const i=Math.random()*7|0;if(b[i]<10)b[i]+=50}if(!F||!F.p&&!F.sp){if(Math.random()<.6*raro())b.splice(1+(Math.random()*6|0),0,FAN)}q.push(...b)}};
 /* fantasma (código 100): um bloquinho que atravessa tudo e cai no buraco mais fundo da coluna */
 const FAN=100,fundo=x=>{for(let j=H-1;j>=0;j--)if(!B[j][x])return j;return -1};
 function fantasma(c,x,y,s){const k=.5+.5*Math.sin(T/160);c.save();c.globalAlpha=.3+.4*k;block(c,x,y,s,'#bfefff');c.globalAlpha=.65+.35*k;c.strokeStyle='#fff';c.lineWidth=s*.07;rr(c,x+s*.08,y+s*.08,s*.84,s*.84,s*.25);c.stroke();c.fillStyle='#1b1030';for(const d of[.34,.66]){c.beginPath();c.arc(x+s*d,y+s*.45,s*.09,0,7);c.fill()}c.beginPath();c.arc(x+s*.5,y+s*.68,s*.07,0,7);c.fill();c.restore()}
@@ -232,7 +246,7 @@ clr={rows:R,kill,wk,sp,t:0};kill.forEach(k=>burst(k%W,k/W|0,B[k/W|0][k%W],Math.m
 sfx.clear(Math.min(4,n));if(bo)sfx.boom();if(ra)sfx.arco();if(wk.size)sfx.wake();
 const extra=Math.max(0,kill.size-n*W),p=([0,100,300,500,800][Math.min(4,n)]+extra*10+Math.max(0,combo)*50)*level;score+=p;
 texts.push({s:bo?'Cabum!':ra?'Arco-íris!':wk.size?'Acordou!':['','Boa!','Dupla!','Tripla!','Bichão!'][Math.min(4,n)],s2:'+'+p+(combo>0?'  combo '+(combo+1):''),y:R[0]-HID,l:1,big:n>3||bo||ra});if(!calm)shake=Math.max(shake,bo?12:n*2.5);
-lines+=n;ev('linhas',n);if(n>1)ev('dupla',1);if(n>2)ev('tripla',1);if(n>3)ev('quad',1);if(bo)ev('bomba',bo);if(ra)ev('arco',ra);if(zz+wk.size)ev('acorda',zz+wk.size);ev('pontos',p);if(venceu){alivio=level-1;texts.push({s:'Ufa!',s2:'Velocidade lá do começo',y:13,l:1.8,big:0});score+=2000*level;QM.ch=(QM.ch||0)+1;coroa(3,'Chefão vencido!');if(QM.ch<=4)novoBicho(11+QM.ch);sfx.win()}if(rn){if(ch<0)coroa(rn,'Rainha!');ev('rainha',rn)}if(rl){slow=Math.max(0,slow)+15000*rl;texts.push({s:'Câmera lenta!',s2:Math.ceil(slow/1000)+' segundos',y:9,l:1.5,big:0});sfx.wake()}return true}
+lines+=n;ev('linhas',n);if(n>1)ev('dupla',1);if(n>2)ev('tripla',1);if(n>3)ev('quad',1);if(bo)ev('bomba',bo);if(ra)ev('arco',ra);if(zz+wk.size)ev('acorda',zz+wk.size);ev('pontos',p);if(venceu){venc++;q.length=0;refill();alivio=level-1;texts.push({s:'Ufa!',s2:'Começo de novo, com menos ajudas',y:13,l:1.8,big:0});score+=2000*level;QM.ch=(QM.ch||0)+1;coroa(3,'Chefão vencido!');if(QM.ch<=4)novoBicho(11+QM.ch);sfx.win()}if(rn){if(ch<0)coroa(rn,'Rainha!');ev('rainha',rn)}if(rl){slow=Math.max(0,slow)+15000*rl;texts.push({s:'Câmera lenta!',s2:Math.ceil(slow/1000)+' segundos',y:9,l:1.5,big:0});sfx.wake()}return true}
 function finish(){const C=clr;clr=null;C.kill.forEach(k=>B[k/W|0][k%W]=0);C.wk.forEach(k=>B[k/W|0][k%W]=16);
 const nB=zero(),nO=zero();
 if(C.sp){const poe=(i,j,y)=>{nB[y][i]=B[j][i];nO[y][i]=calm?0:j-y},pos=boss?ondeBoss():null;
@@ -245,7 +259,8 @@ B=nB;off=nO;const l=ch>=0?level:Math.max(level,1+(lines/10|0));if(l>level){const
 if(B.some(r=>r.every(Boolean)))wait=300;else spawn();hud();save()}
 function theme(){document.documentElement.style.setProperty('--bg',BG[(level-1)%BG.length])}
 /* alivio: chefão vencido zera a aceleração; 180 ms é o limite de velocidade */
-let slow=0,alivio=0;const speed=()=>slow>0?800:Math.max(180,800*.82**Math.max(0,level-1-alivio));
+let slow=0,alivio=0,venc=0;/* venc: chefões vencidos na partida; cada um rareia bomba, relógio e fantasma */
+const raro=()=>Math.max(.2,.6**venc);const speed=()=>slow>0?800:Math.max(180,800*.82**Math.max(0,level-1-alivio));
 
 /* ---------- efeitos ---------- */
 function burst(i,j,v,n){if(calm)return;const c=v===RA?-2:hue(v);for(let k=0;k<3+n;k++){const a=Math.random()*6.28,s=3+Math.random()*(5+n*2);parts.push({x:i+.5,y:j-HID+.5,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,c:c===-2?COL[k%7]:c,l:1,r:.09+Math.random()*.17,a})}}
@@ -323,7 +338,7 @@ de_novo(){fresh()},
 menu(){home()},
 album(){const n=ALB.filter((_,i)=>tem(i)).length;card(`<h1 class="m">Álbum</h1><p>${n} de ${ALB.length} bichos</p><div class="alb">`+ALB.map((b,i)=>`<figure><canvas width="180" height="180"></canvas><figcaption>${tem(i)?b[0]:i<12?'missão':'chefão'}</figcaption></figure>`).join('')+'</div>'+bt('menu','Voltar'));
 document.querySelectorAll('#card .alb canvas').forEach((e,i)=>bicho(e.getContext('2d'),180,i))},
-ajuda(){card('<h1 class="m">Como jogar</h1><ul><li>Arrastar para os lados <b>mover</b></li><li>Tocar no tabuleiro <b>girar</b></li><li>Puxar rápido para baixo <b>soltar</b></li><li>Puxar para cima <b>guardar</b></li><li><canvas></canvas>Bomba: explode em volta quando a linha dela fecha</li><li><canvas></canvas>Arco-íris: some com a cor que mais tem</li><li><canvas></canvas>Dorminhoco: não some. Feche a linha dele, ou uma vizinha, para ele acordar</li><li><canvas></canvas>Rainha: feche a linha dela e ganhe 1 coroa</li><li><canvas></canvas>Fantasma (bloquinho transparente): atravessa as peças e cai no buraco mais fundo da coluna</li><li>Relógio (a partir do nível 2): feche a linha dele e a queda volta ao nível 1 por 15 segundos (vários somam o tempo)</li><li>Chefão (só na velocidade máxima, a cada 80 linhas ou mais): feche 4 linhas em volta dele</li><li>Cada missão vale 1 coroa e um bicho no álbum</li></ul>'+bt('menu','Voltar'));
+ajuda(){card('<h1 class="m">Como jogar</h1><ul><li>Arrastar para os lados <b>mover</b></li><li>Tocar no tabuleiro <b>girar</b></li><li>Puxar rápido para baixo <b>soltar</b></li><li>Puxar para cima <b>guardar</b></li><li><canvas></canvas>Bomba: explode em volta quando a linha dela fecha</li><li><canvas></canvas>Arco-íris: some com a cor que mais tem</li><li><canvas></canvas>Dorminhoco: não some. Feche a linha dele, ou uma vizinha, para ele acordar</li><li><canvas></canvas>Rainha: feche a linha dela e ganhe 1 coroa</li><li><canvas></canvas>Fantasma (bloquinho transparente): atravessa as peças e cai no buraco mais fundo da coluna</li><li>Relógio (a partir do nível 2): feche a linha dele e a queda volta ao nível 1 por 15 segundos (vários somam o tempo)</li><li>Chefão (só na velocidade máxima, a cada 80 linhas ou mais, sempre um diferente): feche 4 linhas em volta dele. Depois de vencer, saem menos bombas, relógios e fantasmas</li><li>Cada missão vale 1 coroa e um bicho no álbum</li></ul>'+bt('menu','Voltar'));
 document.querySelectorAll('#card canvas').forEach((e,i)=>{e.width=e.height=102;const c=e.getContext('2d'),o=T;tile(c,102,BO+i);T=1000;mood(c,0,0,102,BO+i,0);T=o})},
 fases(){card('<h1 class="m">Desafios</h1><p>'+(feitas>=FASES.length?'Você venceu todos!':'Vença uma fase para abrir a próxima.')+'</p><div class="fs">'+FASES.map((f,i)=>bt('fase',i+1,i<feitas?'ok':'',`data-i="${i}" ${i>feitas?'disabled':''} aria-label="Fase ${i+1}"`)).join('')+'</div>'+bt('menu','Voltar','w'))},
 fase(i){const F=FASES[i];card(`<h1 class="m">Fase ${i+1}</h1><p>${F.s}.</p>${F.p?`<p>Você tem ${F.p} peças.</p>`:''}${bt('jogar_fase','Jogar','',`data-i="${i}"`)}${bt('fases','Voltar','w')}`)},
@@ -334,7 +349,7 @@ convite(e){const u=location.origin+location.pathname+'#f-'+fam();const t='Entra 
 $('card').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;wake();const i=b.dataset.i;ACT[b.dataset.a](i===undefined?b:+i)});
 function home(){ch=-1;let s=null;try{s=JSON.parse(store('caibicho-save')||'null')}catch(e){}let ok=false;clean();try{ok=load(s)}catch(e){}if(!ok){mode='menu';menu()}
 card('<h1>Cai Bicho</h1><p>Encaixe os bichinhos, cumpra missões e solte as rainhas.</p><p><b>'+COROA(20)+' '+QM.co+' · '+titulo(QM.co)+'</b></p>'+(ok?bt('continuar','Continuar partida')+bt('novo','Novo jogo','w'):bt('novo','Jogar'))+'<div class="two">'+bt('fases','Desafios','w')+bt('album','Álbum','w')+'</div>'+(site?'<div class="two">'+bt('ranking','Ranking','w')+bt('ajuda','Ajuda','w')+'</div><a class="b w" href="../corre-bicho/">Corre Bicho</a>':bt('ajuda','Ajuda','w')))}
-function clean(){alivio=0;coPartida=0;boss=0;slow=0;clr=null;cur=null;wait=0;parts=[];texts=[];trails=[];rings=[];off=zero();shake=0;q=[];held=-1;used=false;combo=-1;score=lines=shown=0;level=1;$('score').textContent=0;theme()}
+function clean(){venc=0;alivio=0;coPartida=0;boss=0;slow=0;clr=null;cur=null;wait=0;parts=[];texts=[];trails=[];rings=[];off=zero();shake=0;q=[];held=-1;used=false;combo=-1;score=lines=shown=0;level=1;$('score').textContent=0;theme()}
 function fresh(){clean();B=empty();const F=FASES[ch];if(F){level=F.l;G={n:0,t:F.t||0,p:F.p||0};theme();for(let k=0;k<(F.lixo||0);k++){const h=Math.random()*W|0,j=H-1-k;for(let i=0;i<W;i++)if(i!==h&&i!==(h+1+k%3)%W)B[j][i]=1+(Math.random()*7|0)+(Math.random()<.25?10:0)}for(let k=0;k<(F.dorm||0);k++){const j=H-1-k,o=[];B[j].forEach((v,i)=>v&&o.push(i));B[j][o[Math.random()*o.length|0]]=SL}}
 mode='play';$('over').hidden=true;last=performance.now();if(!F)missoes();spawn();hud();save()}
 function pause(){if(mode!=='play')return;stopAll();mode='pause';card('<h1>Pausa</h1><p>'+(ch<0?'Os bichinhos esperam você.':FASES[ch].s+'.')+'</p>'+bt('continuar','Continuar')+bt('de_novo','Começar de novo','w')+bt('menu','Menu','w'));save()}
@@ -342,9 +357,9 @@ function win(){stopAll();mode='win';sfx.win();const i=ch;if(i+1>feitas){feitas=i
 setTimeout(()=>{if(mode==='win')card('<h1>Venceu!</h1><p>Fase '+(i+1)+' completa, '+nf(score)+' pontos.</p>'+(i+1<FASES.length?bt('fase','Próxima fase','',`data-i="${i+1}"`):'<p>Era a última. Você zerou os desafios!</p>')+bt('fases','Ver fases','w'))},1100)}
 function end(m){stopAll();const i=ch;mode='over';sfx.over();hud();if(i<0){store('caibicho-save','');enviar()}const rec=i<0&&score>0&&score===best;
 setTimeout(()=>{if(mode!=='over')return;card(i<0?`<h1>${rec?'Recorde!':'Fim de jogo'}</h1><p>${nf(score)} pontos, ${lines} linhas, nível ${level}.</p><p><b>${COROA(20)} +${coPartida} nesta partida · total ${QM.co}</b></p>`+bt('de_novo','Jogar de novo')+(site?bt('ranking','Ver ranking','w'):'')+bt('menu','Menu','w'):`<h1>Quase!</h1><p>${m||'A pilha chegou no topo.'}</p><p>Você fez ${nf(Math.min(G.n,FASES[i].q))} de ${nf(FASES[i].q)}.</p>`+bt('de_novo','Tentar de novo')+bt('fases','Ver fases','w'))},900)}
-const ser=()=>ch<0&&(mode==='play'||mode==='pause')?{B,q,held,used,score,lines,level,combo,boss,alivio,t:cur?cur.k:-1}:null;
+const ser=()=>ch<0&&(mode==='play'||mode==='pause')?{B,q,held,used,score,lines,level,combo,boss,alivio,venc,t:cur?cur.k:-1}:null;
 function save(){const s=ser();if(s)store('caibicho-save',JSON.stringify(s))}
-function load(s){if(!s||!s.B||s.B.length!==H)return false;B=s.B.map(r=>r.every(Boolean)?null:r).filter(Boolean);while(B.length<H)B.unshift(Array(W).fill(0));lines=s.lines;q=s.q;held=s.held;used=s.used;score=s.score;combo=s.combo;boss=ondeBoss()?s.boss||0:0;level=1+(lines/10|0);alivio=s.alivio||0;mode='pause';missoes();spawn(s.t>=0?s.t:undefined);if(mode!=='pause')return false;theme();hud();side();return true}
+function load(s){if(!s||!s.B||s.B.length!==H)return false;B=s.B.map(r=>r.every(Boolean)?null:r).filter(Boolean);while(B.length<H)B.unshift(Array(W).fill(0));lines=s.lines;q=s.q;held=s.held;used=s.used;score=s.score;combo=s.combo;boss=ondeBoss()?s.boss||0:0;level=1+(lines/10|0);alivio=s.alivio||0;venc=s.venc||0;mode='pause';missoes();spawn(s.t>=0?s.t:undefined);if(mode!=='pause')return false;theme();hud();side();return true}
 function menu(){B=empty();['3300550004','3335557444','1133227774','1113222666','6611077755'].forEach((r,j)=>[...r].forEach((v,i)=>B[H-5+j][i]=+v?(+v)+((i*3+j*5)%4===0?10:0):0));B[H-1][5]=BO;B[H-3][4]=RA;B[H-2][8]=SL;refill();side();hud()}
 $('pause').onclick=pause;
 
