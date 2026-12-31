@@ -791,11 +791,34 @@
   }
   function hasCustomIcon(app) { return app.icon && !['add', 'apps', ''].includes(app.icon); }
   // Jogos da casa usam o ícone que foi desenhado para cada um (pasta/icon-192.png)
-  const PASTAS_JOGOS = /\/Nexo---Meu-Hub\/(cai-bicho|cabe-bicho|quebra-bicho|foge-minhoca|corre-bicho|salva-bicho|quica-bicho|formigueiro|sombras|ilha|segunda|bicho-invasor|nim|fora|grande|porto|duzentos)\/([?#].*)?$/i;
+  const PASTAS_JOGOS = /\/Nexo---Meu-Hub\/(cai-bicho|cabe-bicho|quebra-bicho|foge-minhoca|corre-bicho|salva-bicho|quica-bicho|formigueiro|sombras|ilha|segunda|bicho-invasor|nim|fora|grande|porto|duzentos|barriga)\/([?#].*)?$/i;
+  // Apps da casa (outros repositórios do mesmo endereço) também usam o ícone próprio,
+  // nunca o favicon do Google nem o desenho escolhido no cadastro.
+  const BASE_APPS = 'https://jcaferreira00-dev.github.io/';
+  const ICONES_APPS = {
+    'gastos-mensais': 'GASTOS-MENSAIS/icon-192.png',
+    'dashboard': 'DASHBOARD/icon-192.png',
+    'fiado': 'Fiado/icons/icon-192.png',
+    'cardholerite': 'cardHolerite/icon-192.png',
+    'meubolso': 'MeuBolso/icons/icon-192.png',
+    'minhascustas': 'MinhasCustas/icones-meu-escritorio/icon-192.png',
+    'meuspregoes': 'MeusPregoes/icons/icon-192.png'
+  };
+  function iconeProprio(url) {
+    try {
+      const u = new URL(url);
+      if (/(^|\.)consultarbeneficios\.com\.br$/.test(u.hostname)) return 'https://consultarbeneficios.com.br/assets/apple-touch-icon.png';
+      if (u.hostname !== 'jcaferreira00-dev.github.io') return '';
+      const arq = ICONES_APPS[(u.pathname.split('/')[1] || '').toLowerCase()];
+      return arq ? BASE_APPS + arq + '?v=2' : '';
+    } catch (e) { return ''; }
+  }
   function iconHtml(app, opts) {
     opts = opts || {};
     const jogo = PASTAS_JOGOS.exec(app.url || '');
     if (jogo) return `<span class="mono">${esc(initials(app.name))}</span><img class="ok proprio" alt="" src="./${jogo[1].toLowerCase()}/icon-192.png" onerror="this.remove()">`;
+    const proprio = iconeProprio(app.url || '');
+    if (proprio) return `<span class="mono">${esc(initials(app.name))}</span><img class="ok proprio" alt="" src="${proprio}" onerror="this.remove()">`;
     const base = hasCustomIcon(app)
       ? `<span class="material-symbols-outlined">${esc(app.icon)}</span>`
       : `<span class="mono">${esc(initials(app.name))}</span>`;
