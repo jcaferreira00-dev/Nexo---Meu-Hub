@@ -237,10 +237,10 @@ for(let i=0;i<W;i++)if(!pos||i<pos[0]||i>pos[0]+1)cai(i,H-1,0,H-1);
 if(pos){const[bx,by]=pos;let d=H;for(const i of[bx,bx+1]){cai(i,H-1,by+2,H-1);let j=by+2;while(j<H&&!nB[j][i])j++;d=Math.min(d,j-by-2)}
 for(const i of[bx,bx+1]){poe(i,by,by+d);poe(i,by+1,by+1+d);cai(i,by-1,0,by-1+d)}}}
 else{let y=H-1;for(let j=H-1;j>=0;j--){if(C.rows.includes(j)&&!B[j].some(Boolean))continue;nB[y]=B[j];nO[y].fill(calm?0:j-y);y--}}
-B=nB;off=nO;const l=ch>=0?level:Math.max(level,1+(lines/10|0));if(l>level){const antes=level;level=l;theme();sfx.up();texts.push({s:'Nível '+l,s2:'Mais rápido!',y:7,l:1.3,big:1});if(!boss&&(l/5|0)>(antes/5|0))chegaChefao()}
+B=nB;off=nO;const l=ch>=0?level:Math.max(level,1+((lines-base)/10|0));if(l>level){const antes=level;level=l;theme();sfx.up();texts.push({s:'Nível '+l,s2:'Mais rápido!',y:7,l:1.3,big:1});if(!boss&&(l/5|0)>(antes/5|0))chegaChefao()}
 if(B.some(r=>r.every(Boolean)))wait=300;else spawn();hud();save()}
 function theme(){document.documentElement.style.setProperty('--bg',BG[(level-1)%BG.length])}
-let slow=0;const speed=()=>slow>0?800:Math.max(45,800*.82**(level-1));
+let slow=0,base=0;const speed=()=>slow>0?800:Math.max(45,800*.82**(level-1));
 
 /* ---------- efeitos ---------- */
 function burst(i,j,v,n){if(calm)return;const c=v===RA?-2:hue(v);for(let k=0;k<3+n;k++){const a=Math.random()*6.28,s=3+Math.random()*(5+n*2);parts.push({x:i+.5,y:j-HID+.5,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,c:c===-2?COL[k%7]:c,l:1,r:.09+Math.random()*.17,a})}}
@@ -315,6 +315,7 @@ const ACT={
 continuar(){if(mode!=='pause')return;mode='play';$('over').hidden=true;last=performance.now()},
 novo(){ch=-1;fresh()},
 de_novo(){fresh()},
+devagar(){if(mode!=='pause')return;base=lines;level=1;slow=0;$('level').textContent=1;theme();ACT.continuar();hud();save()},
 menu(){home()},
 album(){const n=ALB.filter((_,i)=>tem(i)).length;card(`<h1 class="m">Álbum</h1><p>${n} de ${ALB.length} bichos</p><div class="alb">`+ALB.map((b,i)=>`<figure><canvas width="180" height="180"></canvas><figcaption>${tem(i)?b[0]:i<12?'missão':'chefão'}</figcaption></figure>`).join('')+'</div>'+bt('menu','Voltar'));
 document.querySelectorAll('#card .alb canvas').forEach((e,i)=>bicho(e.getContext('2d'),180,i))},
@@ -329,17 +330,17 @@ convite(e){const u=location.origin+location.pathname+'#f-'+fam();const t='Entra 
 $('card').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;wake();const i=b.dataset.i;ACT[b.dataset.a](i===undefined?b:+i)});
 function home(){ch=-1;let s=null;try{s=JSON.parse(store('caibicho-save')||'null')}catch(e){}let ok=false;clean();try{ok=load(s)}catch(e){}if(!ok){mode='menu';menu()}
 card('<h1>Cai Bicho</h1><p>Encaixe os bichinhos, cumpra missões e solte as rainhas.</p><p><b>'+COROA(20)+' '+QM.co+' · '+titulo(QM.co)+'</b></p>'+(ok?bt('continuar','Continuar partida')+bt('novo','Novo jogo','w'):bt('novo','Jogar'))+'<div class="two">'+bt('fases','Desafios','w')+bt('album','Álbum','w')+'</div>'+(site?'<div class="two">'+bt('ranking','Ranking','w')+bt('ajuda','Ajuda','w')+'</div><a class="b w" href="../corre-bicho/">Corre Bicho</a>':bt('ajuda','Ajuda','w')))}
-function clean(){coPartida=0;boss=0;slow=0;clr=null;cur=null;wait=0;parts=[];texts=[];trails=[];rings=[];off=zero();shake=0;q=[];held=-1;used=false;combo=-1;score=lines=shown=0;level=1;$('score').textContent=0;theme()}
+function clean(){base=0;coPartida=0;boss=0;slow=0;clr=null;cur=null;wait=0;parts=[];texts=[];trails=[];rings=[];off=zero();shake=0;q=[];held=-1;used=false;combo=-1;score=lines=shown=0;level=1;$('score').textContent=0;theme()}
 function fresh(){clean();B=empty();const F=FASES[ch];if(F){level=F.l;G={n:0,t:F.t||0,p:F.p||0};theme();for(let k=0;k<(F.lixo||0);k++){const h=Math.random()*W|0,j=H-1-k;for(let i=0;i<W;i++)if(i!==h&&i!==(h+1+k%3)%W)B[j][i]=1+(Math.random()*7|0)+(Math.random()<.25?10:0)}for(let k=0;k<(F.dorm||0);k++){const j=H-1-k,o=[];B[j].forEach((v,i)=>v&&o.push(i));B[j][o[Math.random()*o.length|0]]=SL}}
 mode='play';$('over').hidden=true;last=performance.now();if(!F)missoes();spawn();hud();save()}
-function pause(){if(mode!=='play')return;stopAll();mode='pause';card('<h1>Pausa</h1><p>'+(ch<0?'Os bichinhos esperam você.':FASES[ch].s+'.')+'</p>'+bt('continuar','Continuar')+bt('de_novo','Começar de novo','w')+bt('menu','Menu','w'));save()}
+function pause(){if(mode!=='play')return;stopAll();mode='pause';card('<h1>Pausa</h1><p>'+(ch<0?'Os bichinhos esperam você.':FASES[ch].s+'.')+'</p>'+bt('continuar','Continuar')+(ch<0&&level>1?bt('devagar','Voltar à velocidade 1','w'):'')+bt('de_novo','Começar de novo','w')+bt('menu','Menu','w'));save()}
 function win(){stopAll();mode='win';sfx.win();const i=ch;if(i+1>feitas){feitas=i+1;store('caibicho-fase',feitas)}for(let k=0;k<(calm?0:40);k++)burst(Math.random()*W|0,HID+3+(Math.random()*8|0),1+k%7,1);
 setTimeout(()=>{if(mode==='win')card('<h1>Venceu!</h1><p>Fase '+(i+1)+' completa, '+nf(score)+' pontos.</p>'+(i+1<FASES.length?bt('fase','Próxima fase','',`data-i="${i+1}"`):'<p>Era a última. Você zerou os desafios!</p>')+bt('fases','Ver fases','w'))},1100)}
 function end(m){stopAll();const i=ch;mode='over';sfx.over();hud();if(i<0){store('caibicho-save','');enviar()}const rec=i<0&&score>0&&score===best;
 setTimeout(()=>{if(mode!=='over')return;card(i<0?`<h1>${rec?'Recorde!':'Fim de jogo'}</h1><p>${nf(score)} pontos, ${lines} linhas, nível ${level}.</p><p><b>${COROA(20)} +${coPartida} nesta partida · total ${QM.co}</b></p>`+bt('de_novo','Jogar de novo')+(site?bt('ranking','Ver ranking','w'):'')+bt('menu','Menu','w'):`<h1>Quase!</h1><p>${m||'A pilha chegou no topo.'}</p><p>Você fez ${nf(Math.min(G.n,FASES[i].q))} de ${nf(FASES[i].q)}.</p>`+bt('de_novo','Tentar de novo')+bt('fases','Ver fases','w'))},900)}
-const ser=()=>ch<0&&(mode==='play'||mode==='pause')?{B,q,held,used,score,lines,level,combo,boss,t:cur?cur.k:-1}:null;
+const ser=()=>ch<0&&(mode==='play'||mode==='pause')?{B,q,held,used,score,lines,level,combo,boss,base,t:cur?cur.k:-1}:null;
 function save(){const s=ser();if(s)store('caibicho-save',JSON.stringify(s))}
-function load(s){if(!s||!s.B||s.B.length!==H)return false;B=s.B.map(r=>r.every(Boolean)?null:r).filter(Boolean);while(B.length<H)B.unshift(Array(W).fill(0));lines=s.lines;q=s.q;held=s.held;used=s.used;score=s.score;combo=s.combo;boss=ondeBoss()?s.boss||0:0;level=1+(lines/10|0);mode='pause';missoes();spawn(s.t>=0?s.t:undefined);if(mode!=='pause')return false;theme();hud();side();return true}
+function load(s){if(!s||!s.B||s.B.length!==H)return false;B=s.B.map(r=>r.every(Boolean)?null:r).filter(Boolean);while(B.length<H)B.unshift(Array(W).fill(0));lines=s.lines;q=s.q;held=s.held;used=s.used;score=s.score;combo=s.combo;boss=ondeBoss()?s.boss||0:0;base=s.base||0;level=1+((lines-base)/10|0);mode='pause';missoes();spawn(s.t>=0?s.t:undefined);if(mode!=='pause')return false;theme();hud();side();return true}
 function menu(){B=empty();['3300550004','3335557444','1133227774','1113222666','6611077755'].forEach((r,j)=>[...r].forEach((v,i)=>B[H-5+j][i]=+v?(+v)+((i*3+j*5)%4===0?10:0):0));B[H-1][5]=BO;B[H-3][4]=RA;B[H-2][8]=SL;refill();side();hud()}
 $('pause').onclick=pause;
 
