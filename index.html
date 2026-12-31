@@ -1145,38 +1145,44 @@
       if (saved) mergeWorkspacesData(saved);
     } catch (e) { /* armazenamento corrompido */ }
   }
-  function mergeWorkspacesData(saved) {
+  function mergeWorkspacesData(saved, leva) {
     Object.keys(saved).forEach((ws) => {
       if (workspaces[ws] && saved[ws] && Array.isArray(saved[ws].apps)) workspaces[ws].apps = saved[ws].apps;
     });
-    // a guia Jogos não existe mais: o que não for jogo da casa e estiver nela vai para Pessoal
-    if (saved.jogos && Array.isArray(saved.jogos.apps)) {
+    // a guia Jogos não existe mais: jogo nenhum aparece no Hub, venha de onde vier; outro link que estivesse nela vai para Pessoal (uma vez)
+    if (saved.jogos && Array.isArray(saved.jogos.apps) && !(leva >= LEVA_JOGOS)) {
       saved.jogos.apps.filter((a) => a && a.url && a.status !== 'empty' && !ehJogo(a)).forEach((a) => {
         if (!WS_KEYS.some((ws) => workspaces[ws].apps.some((b) => b.url === a.url))) workspaces.pessoal.apps.push(a);
       });
+      porCardPortal();
     }
+    WS_KEYS.forEach((ws) => { workspaces[ws].apps = workspaces[ws].apps.filter((a) => !ehJogo(a)); });
     loadFavorites();
   }
   // Jogos (31/12/2026): a lista de jogos saiu do Hub e virou o portal em jogos/ (jogo novo entra lá).
   // Aqui fica só um card que abre o portal, posto uma única vez: se você apagar, ele não volta.
-  const LEVA_JOGOS = 12;
+  const LEVA_JOGOS = 13;
   let jogosPostos = 0;
   const ehPortal = (a) => /\/Nexo---Meu-Hub\/jogos\/([?#].*)?$/i.test(a.url || '');
-  const ehJogo = (a) => { const m = PASTAS_JOGOS.exec(a.url || ''); return !!m && !/^(jogos|barriga)$/i.test(m[1]); };
+  // qualquer pasta do repositório do Nexo é jogo, menos o portal e o app Em Forma (vale também para jogo novo, endereço antigo ou com index.html)
+  const ehJogo = (a) => { const m = /\/Nexo---Meu-Hub\/([^\/?#]+)/i.exec((a && a.url) || ''); return !!m && !/^(jogos|barriga|index\.html)$/i.test(m[1]); };
+  function porCardPortal() {
+    if (WS_KEYS.some((ws) => workspaces[ws].apps.some(ehPortal))) return;
+    workspaces.pessoal.apps.push({ name: 'Portal dos Jogos', sub: 'Todos os jogos num lugar só', url: 'https://jcaferreira00-dev.github.io/Nexo---Meu-Hub/jogos/', icon: 'sports_esports', color: '#FF7D5C', status: 'online' });
+  }
   function porJogos() {
     if (jogosPostos >= LEVA_JOGOS) return false;
     jogosPostos = LEVA_JOGOS;
-    WS_KEYS.forEach((ws) => { workspaces[ws].apps = workspaces[ws].apps.filter((a) => !ehJogo(a)); });
-    if (!WS_KEYS.some((ws) => workspaces[ws].apps.some(ehPortal))) {
-      workspaces.pessoal.apps.push({ name: 'Jogos', sub: 'Portal com todos os jogos', url: 'https://jcaferreira00-dev.github.io/Nexo---Meu-Hub/jogos/', icon: 'sports_esports', color: '#FF7D5C', status: 'online' });
-    }
+    porCardPortal();
+    // card da primeira versão do portal se chamava só "Jogos"
+    WS_KEYS.forEach((ws) => workspaces[ws].apps.forEach((a) => { if (ehPortal(a) && a.name === 'Jogos') { a.name = 'Portal dos Jogos'; a.sub = 'Todos os jogos num lugar só'; } }));
     return true;
   }
   async function loadCloudData() {
     if (!cloudReady || !currentUser) return;
     try {
       const doc = await window.CloudSync.buscarDaNuvem(currentUser.uid);
-      if (doc && doc.nexoHub && doc.nexoHub.workspaces) { mergeWorkspacesData(doc.nexoHub.workspaces); jogosPostos = Number(doc.nexoHub.jogosPostos) || 0; lsSet(LOCAL_DATA_KEY, JSON.stringify(workspaces)); if (porJogos()) await persistData(); return; }
+      if (doc && doc.nexoHub && doc.nexoHub.workspaces) { jogosPostos = Number(doc.nexoHub.jogosPostos) || 0; mergeWorkspacesData(doc.nexoHub.workspaces, jogosPostos); lsSet(LOCAL_DATA_KEY, JSON.stringify(workspaces)); if (porJogos()) await persistData(); return; }
       // gaveta nova ainda vazia: traz o que estava no documento antigo, se der para ler
       let antigo = null;
       try { antigo = await window.CloudSync.buscarLegado(currentUser.uid); } catch (e) { console.warn('Sem acesso ao documento antigo:', e); }
