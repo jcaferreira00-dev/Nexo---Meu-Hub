@@ -50,20 +50,24 @@ const keep=()=>{try{localStorage.setItem('quebrabicho',JSON.stringify(sv))}catch
 
 /* ---------- fases: 0 vazio, 1..3 vida do bloco, 9 ferro (não quebra) ---------- */
 const rnd=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const NOMES=['Portinha','Caixote','Corredores','Degraus','Coração','Losango','Cofre'];
+const NOMES=['Muralha','Coração','Pirâmide','Xadrez','Colunas','Alvo','Ondas','Portões','Losango','Ilhas'];
 /* o canteiro cresce com a fase: blocos menores e em maior número (K = quanto encolheu) */
 const largura=n=>Math.min(33,23+2*((n-1)/2|0));
-function fase(n){const F=rnd(n*9973+7),t=(n-1)%7,W=largura(n),H=W,g=Array.from({length:H},()=>Array(W).fill(0));
+/* cada fase tem um desenho próprio; ferro só em Portões e Ilhas, sempre com passagens largas */
+function fase(n){const F=rnd(n*9973+7),t=(n-1)%NOMES.length,W=largura(n),H=W,g=Array.from({length:H},()=>Array(W).fill(0));
 const vida=()=>{const z=F();return n>9&&z<Math.min(.25,n/100)?3:n>3&&z<Math.min(.45,.15+n/80)?2:1};
-const enche=(f)=>{for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(f(x,y))g[y][x]=vida()};
-const boca=W/6|0,vao=()=>2+(F()*(W-boca-3)|0),linha=(y,de,ate,buraco)=>{for(let x=de;x<=ate;x++)g[y][x]=buraco>=0&&x>=buraco&&x<buraco+boca?0:9};
-if(t===0){enche((x,y)=>y<H-2);linha(H-1,0,W-1,vao())}
-if(t===1){enche((x,y)=>y<H-1&&!((x===0||x===W-1)&&y%2));for(let y=1;y<H-1;y++)g[y][1]=g[y][W-2]=9;linha(H-1,1,W-2,vao())}
-if(t===2){enche(()=>true);const c=Math.round(W*.28);for(let y=2;y<H;y++)g[y][c]=g[y][W-1-c]=9;for(let y=H-2;y<H;y++)for(let x=0;x<W;x++)if(g[y][x]!==9)g[y][x]=0}
-if(t===3){const q=W/4|0;enche((x,y)=>y%4!==3);linha(H>>1,0,W-1-q,-1);linha(H-1,q,W-1,-1);for(let x=0;x<W;x++){if(x>=W-q)g[H>>1][x]=0;if(x<q)g[H-1][x]=0}}
-if(t===4){const c=['.##...##.','####.####','#########','#########','.#######.','..#####..','...###...','....#....'];enche((x,y)=>y<H-1&&c[y*8/(H-1)|0]?.[x*9/W|0]==='#');if(n>7)for(const x of[0,1,W-2,W-1])g[H-1][x]=9}
-if(t===5){const cx=(W-1)/2,cy=(H-2)/2;enche((x,y)=>Math.abs(x-cx)/(W/2)+Math.abs(y-cy)/(H/2)<=1.05);for(const x of[1,2,W-3,W-2])g[H-1][x]=9}
-if(t===6){enche((x,y)=>y<H-1);const h=vao();linha(1,1,W-2,h);linha(H-2,1,W-2,W-1-h)}
+const enche=f=>{for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=(x+.5)/W,v=(y+.5)/H;if(f(x,y,u,v))g[y][x]=vida()}};
+const ferro=f=>{for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(f(x,y,(x+.5)/W,(y+.5)/H))g[y][x]=9};
+if(t===0)enche((x,y,u,v)=>v<.6&&y%5!==4);
+if(t===1){const c=['.##...##.','####.####','#########','#########','.#######.','..#####..','...###...','....#....'];enche((x,y,u,v)=>c[v/.85*8|0]?.[u*9|0]==='#')}
+if(t===2)enche((x,y,u,v)=>v>.05&&v<.75&&Math.abs(u-.5)<=v*.65);
+if(t===3)enche((x,y,u,v)=>v<.72&&((x/3|0)+(y/3|0))%2===0);
+if(t===4)enche((x,y,u,v)=>v<.7&&x%5>0&&x%5<4);
+if(t===5)enche((x,y,u,v)=>{const d=Math.hypot(u-.5,v-.44);return d<.45&&(d*W/2.6|0)%2===0});
+if(t===6)enche((x,y)=>{const z=y-Math.round(2*Math.sin(x*.55));return z>=0&&z<H*.68&&z%6<3});
+if(t===7){enche((x,y,u,v)=>v<.52);const l=Math.round(H*.64);ferro((x,y,u)=>y===l&&(u<.14||u>.38&&u<.62||u>.86))}
+if(t===8)enche((x,y,u,v)=>Math.abs(u-.5)+Math.abs(v-.42)<=.47);
+if(t===9){enche((x,y,u,v)=>[[.24,.2],[.76,.2],[.24,.62],[.76,.62]].some(c=>Math.hypot(u-c[0],v-c[1])<.2));const m=W>>1,l=Math.round(H*.41);ferro((x,y)=>x===m&&Math.abs(y-l)<W/6||y===l&&Math.abs(x-m)<W/6)}
 return{g,nome:NOMES[t]}}
 
 /* ---------- som ---------- */
@@ -147,7 +151,7 @@ const soma=()=>Object.values(sv.co).reduce((a,b)=>a+b,0);
 function ganha(){modo='ganhou';const k=vid,antes=sv.co[n]||0;sv.co[n]=Math.max(antes,k);if(n>=sv.max)sv.max=n+1;sv.at=n+1;keep();hud();enviar();[523,659,784,1047].forEach((f,i)=>tom(f,.2,'triangle',.16,i*.09,f));
 card(`<h1>Boa!</h1><p>Fase ${n} limpa.</p><p><b>${'👑'.repeat(k)} · total ${soma()}</b></p>${k<3?'<p>Sem perder bolinha vale 3 coroas.</p>':''}<button data-a="prox">Próxima fase</button><button data-a="menu" class="w">Menu</button>`)}
 function card(h){$('card').innerHTML=h;$('ov').hidden=false}
-let esc=1;function menu(){modo='menu';esc=Math.min(sv.at,sv.max);const f=()=>card(`<h1>Quebra Bicho</h1><p>Arraste para mover a barrinha e pegue os bônus que caem.</p><p><b>👑 ${soma()}</b></p><div class="pk"><button class="w" data-a="ant" ${esc<2?'disabled':''} aria-label="Fase anterior">‹</button><div><b>Fase ${esc}</b><br>${NOMES[(esc-1)%7]} ${'👑'.repeat(sv.co[esc]||0)}</div><button class="w" data-a="seg" ${esc>=sv.max?'disabled':''} aria-label="Próxima fase">›</button></div><button data-a="joga">Jogar</button>${site?'<button data-a="ranking" class="w">Ranking da família</button>':''}`);menu.f=f;f()}
+let esc=1;function menu(){modo='menu';esc=Math.min(sv.at,sv.max);const f=()=>card(`<h1>Quebra Bicho</h1><p>Arraste para mover a barrinha e pegue os bônus que caem.</p><p><b>👑 ${soma()}</b></p><div class="pk"><button class="w" data-a="ant" ${esc<2?'disabled':''} aria-label="Fase anterior">‹</button><div><b>Fase ${esc}</b><br>${NOMES[(esc-1)%NOMES.length]} ${'👑'.repeat(sv.co[esc]||0)}</div><button class="w" data-a="seg" ${esc>=sv.max?'disabled':''} aria-label="Próxima fase">›</button></div><button data-a="joga">Jogar</button>${site?'<button data-a="ranking" class="w">Ranking da família</button>':''}`);menu.f=f;f()}
 let antesPausa='mira';
 const ACT={joga(){comeca(esc)},denovo(){comeca(n)},prox(){comeca(n+1)},menu(){menu()},ant(){esc=Math.max(1,esc-1);menu.f()},seg(){esc=Math.min(sv.max,esc+1);menu.f()},volta(){modo=antesPausa;$('ov').hidden=true},
 ranking(){rank()},entrar(){entrar($('fCod').value)},criar(){entrar(novoCod())},sair(){store('caibicho-fam','');rank()},
