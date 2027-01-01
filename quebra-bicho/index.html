@@ -53,7 +53,14 @@ const rnd=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.i
 const NOMES=['Muralha','Coração','Pirâmide','Xadrez','Colunas','Alvo','Ondas','Portões','Losango','Ilhas'];
 /* o canteiro cresce com a fase: blocos menores e em maior número (K = quanto encolheu) */
 const largura=n=>Math.min(33,23+2*((n-1)/2|0));
-/* cada fase tem um desenho próprio; ferro só em Portões e Ilhas, sempre com passagens largas */
+/* cada fase tem um desenho próprio, e o ferro acompanha o contorno dele, com entrada estreita */
+const boca=W=>W<27?2:3;
+/* uma linha de ferro duas casas abaixo do desenho, de parede a parede, com as bocas sorteadas */
+function contorno(g,W,F,bocas){const fundo=Array.from({length:W},(_,x)=>{for(let y=g.length-1;y>=0;y--)if(g[y][x])return y;return-1});
+const cheio=fundo.map((v,x)=>[x,v]).filter(c=>c[1]>=0),perto=x=>cheio.reduce((a,c)=>Math.abs(c[0]-x)<Math.abs(a[0]-x)?c:a)[1];
+const base=fundo.map((v,x)=>v<0?perto(x):v),l=base.map((_,x)=>Math.min(g.length-1,Math.max(...base.slice(Math.max(0,x-1),x+2))+2));
+const b=boca(W),m=[];for(let i=0;i<bocas;i++){const faixa=(W-4)/bocas;m.push(2+(i*faixa+F()*(faixa-b)|0))}
+for(let x=0;x<W;x++){if(m.some(i=>x>=i&&x<i+b))continue;for(let y=l[x];y<=Math.max(l[x],l[x-1]??0,l[x+1]??0);y++)if(!g[y][x])g[y][x]=9}}
 function fase(n){const F=rnd(n*9973+7),t=(n-1)%NOMES.length,W=largura(n),H=W,g=Array.from({length:H},()=>Array(W).fill(0));
 const vida=()=>{const z=F();return n>9&&z<Math.min(.25,n/100)?3:n>3&&z<Math.min(.45,.15+n/80)?2:1};
 const enche=f=>{for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=(x+.5)/W,v=(y+.5)/H;if(f(x,y,u,v))g[y][x]=vida()}};
@@ -65,9 +72,12 @@ if(t===3)enche((x,y,u,v)=>v<.72&&((x/3|0)+(y/3|0))%2===0);
 if(t===4)enche((x,y,u,v)=>v<.7&&x%5>0&&x%5<4);
 if(t===5)enche((x,y,u,v)=>{const d=Math.hypot(u-.5,v-.44);return d<.45&&(d*W/2.6|0)%2===0});
 if(t===6)enche((x,y)=>{const z=y-Math.round(2*Math.sin(x*.55));return z>=0&&z<H*.68&&z%6<3});
-if(t===7){enche((x,y,u,v)=>v<.52);const l=Math.round(H*.64);ferro((x,y,u)=>y===l&&(u<.14||u>.38&&u<.62||u>.86))}
+if(t===7)enche((x,y,u,v)=>v<.5);
 if(t===8)enche((x,y,u,v)=>Math.abs(u-.5)+Math.abs(v-.42)<=.47);
-if(t===9){enche((x,y,u,v)=>[[.24,.2],[.76,.2],[.24,.62],[.76,.62]].some(c=>Math.hypot(u-c[0],v-c[1])<.2));const m=W>>1,l=Math.round(H*.41);ferro((x,y)=>x===m&&Math.abs(y-l)<W/6||y===l&&Math.abs(x-m)<W/6)}
+if(t===9)enche((x,y,u,v)=>[[.24,.2],[.76,.2],[.24,.6],[.76,.6]].some(c=>Math.hypot(u-c[0],v-c[1])<.2));
+contorno(g,W,F,t===6||t===9?2:1);
+/* Portões: uma segunda porta mais abaixo, desencontrada da primeira */
+if(t===7){const l=Math.round(H*.66),b=boca(W),m=g.find(r=>r.includes(9)).findIndex(v=>v!==9),de=m<W/2?W-3-b:3;for(let x=0;x<W;x++)if(x<de||x>=de+b)g[l][x]=9}
 return{g,nome:NOMES[t]}}
 
 /* ---------- som ---------- */
