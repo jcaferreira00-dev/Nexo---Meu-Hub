@@ -429,7 +429,9 @@ if(P.ax!=='y'&&Math.abs(dx)>=st2){P.ax='x';for(let k=Math.trunc(dx/st2);k;k-=Mat
 else if(P.ax!=='x'&&Math.abs(dy)>=st2){P.ax='y';if(dy>0&&n-P.t>140&&P.vy<1){for(let k=Math.trunc(dy/st2);k;k--)down(true);P.y+=Math.trunc(dy/st2)*st2}}
 if(P.ax==='y'&&Math.abs(e.clientX-P.x0)>S*2.2){P.ax='x';P.x=e.clientX}});
 const up=e=>{if(!P||e.pointerId!==P.i)return;const p=P;P=null;if(e.type!=='pointerup'||cur?.id!==p.id)return;const dx=e.clientX-p.x0,dy=e.clientY-p.y0,t=performance.now()-p.t;
-if(!p.ax&&Math.hypot(dx,dy)<S*.95&&t<350)rotate();else if(p.ax==='y'&&dy>S*1.5&&p.vy>.45&&performance.now()-p.lt<90)hard();else if(p.ax==='y'&&dy<-S*1.5)hold()};
+/* puxada vale pelo gesto inteiro: rápida (mesmo torta ou sem parada no fim) solta; para cima guarda */
+const vert=Math.abs(dy)>Math.abs(dx),rapida=dy>S*1.5&&vert&&(dy/Math.max(1,t)>.35&&t<450||p.ax==='y'&&p.vy>.35&&performance.now()-p.lt<150);
+if(!p.ax&&Math.hypot(dx,dy)<S*.95&&t<350)rotate();else if(rapida)hard();else if(dy<-S*1.5&&vert)hold()};
 st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
 const K={ArrowLeft:'bL',ArrowRight:'bR',ArrowDown:'bD',ArrowUp:'bRot',' ':'bH'};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='p'||e.key==='Escape')return mode==='pause'?ACT.continuar():pause();if(mode!=='play')return;if(e.key==='c'||e.key==='Shift')return hold();const k=K[e.key];if(k){e.preventDefault();if(!e.repeat)act[k]()}});
