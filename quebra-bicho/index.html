@@ -85,17 +85,18 @@ function hud(){$('fase').textContent='Fase '+n+' · 👑 '+soma();$('vid').inner
 
 /* ---------- física ---------- */
 const celula=(cx,cy)=>{const y=cy-TOPO;return y>=0&&y<G.length&&cx>=0&&cx<COLS?G[y][cx]:0};
-function toca(b){for(let cy=Math.floor(b.y-R);cy<=Math.floor(b.y+R);cy++)for(let cx=Math.floor(b.x-R);cx<=Math.floor(b.x+R);cx++){const v=celula(cx,cy);if(!v)continue;const dx=b.x-Math.max(cx,Math.min(cx+1,b.x)),dy=b.y-Math.max(cy,Math.min(cy+1,b.y));if(dx*dx+dy*dy<R*R)return[cx,cy,v]}return null}
+function toca(b){let r=null;for(let cy=Math.floor(b.y-R);cy<=Math.floor(b.y+R);cy++)for(let cx=Math.floor(b.x-R);cx<=Math.floor(b.x+R);cx++){const v=celula(cx,cy);if(!v)continue;const dx=b.x-Math.max(cx,Math.min(cx+1,b.x)),dy=b.y-Math.max(cy,Math.min(cy+1,b.y));if(dx*dx+dy*dy<R*R){if(v===9)return[cx,cy,v];r=r||[cx,cy,v]}}return r}
 function bate([cx,cy,v]){if(v===9){toc(190,.12);return}const y=cy-TOPO;G[y][cx]=fogo>0?0:v-1;bloco(cx,y);seca=0;if(G[y][cx]){toc(420,.2);return}
 resto--;quebrados++;toc(620+Math.random()*180,.22);const c=COL[(cx+y)%6];if(parts.length<220)for(let i=0;i<4;i++)parts.push({x:cx+.5,y:cy+.5,vx:(Math.random()-.5)*6,vy:-Math.random()*4,l:1,c,r:.08+Math.random()*.1});
 /* bônus: garante um nos primeiros blocos, depois é sorte */
 if(drops.length<3&&(quebrados===3||Math.random()<.11)){const z=Math.random();drops.push({x:cx+.5,y:cy+.5,t:z<.45?'x3':z<.75?'+3':z<.88?'larga':'fogo'})}}
+function desvia(b){if(!b.torto)return;b.torto=0;const sx=Math.sign(b.vx)||1,sy=Math.sign(b.vy)||1,a=Math.atan2(Math.abs(b.vy),Math.abs(b.vx))+(Math.random()-.5)*.5,s=vel();b.vx=sx*Math.abs(Math.cos(a))*s;b.vy=sy*Math.abs(Math.sin(a))*s}
 function anda(b,dt){const passos=Math.ceil(vel()*dt/(R*.8)),h=dt/passos;for(let i=0;i<passos;i++){
-b.x+=b.vx*h;if(b.x<R){b.x=R;b.vx=Math.abs(b.vx);toc(300,.14)}if(b.x>COLS-R){b.x=COLS-R;b.vx=-Math.abs(b.vx);toc(300,.14)}
-let q=toca(b);if(q){b.x-=b.vx*h;if(!(fogo>0&&q[2]<9))b.vx=-b.vx;else b.x+=b.vx*h;bate(q)}
-b.y+=b.vy*h;if(b.y<R){b.y=R;b.vy=Math.abs(b.vy);toc(300,.14)}
-q=toca(b);if(q){b.y-=b.vy*h;if(!(fogo>0&&q[2]<9))b.vy=-b.vy;else b.y+=b.vy*h;bate(q)}
-if(b.vy>0&&b.y+R>=py()&&b.y<py()+.3*K&&Math.abs(b.x-pad.x)<=pad.w/2+R){const k=Math.max(-1,Math.min(1,(b.x-pad.x)/(pad.w/2))),a=-Math.PI/2+k*1.05+(Math.random()-.5)*.06,s=vel();b.vx=Math.cos(a)*s;b.vy=Math.sin(a)*s;b.y=py()-R;toc(240,.3)}}
+b.x+=b.vx*h;if(b.x<R){b.x=R;b.vx=Math.abs(b.vx);desvia(b);toc(300,.14)}if(b.x>COLS-R){b.x=COLS-R;b.vx=-Math.abs(b.vx);desvia(b);toc(300,.14)}
+let q=toca(b);if(q){b.x-=b.vx*h;if(!(fogo>0&&q[2]<9))b.vx=-b.vx;else b.x+=b.vx*h;if(q[2]===9)desvia(b);bate(q)}
+b.y+=b.vy*h;if(b.y<R){b.y=R;b.vy=Math.abs(b.vy);desvia(b);toc(300,.14)}
+q=toca(b);if(q){b.y-=b.vy*h;if(!(fogo>0&&q[2]<9))b.vy=-b.vy;else b.y+=b.vy*h;if(q[2]===9)desvia(b);bate(q)}
+if(b.vy>0&&b.y+R>=py()&&b.y<py()+.3*K&&Math.abs(b.x-pad.x)<=pad.w/2+R){const k=Math.max(-1,Math.min(1,(b.x-pad.x)/(pad.w/2))),a=-Math.PI/2+k*1.05+(Math.random()-.5)*.06,s=vel();b.vx=Math.cos(a)*s;b.vy=Math.sin(a)*s;b.y=py()-R;b.torto=0;toc(240,.3)}}
 /* nunca deixa a bolinha presa indo só de lado */
 const s=vel(),m=s*.24;if(Math.abs(b.vy)<m)b.vy=(b.vy<0?-m:m);const d=Math.hypot(b.vx,b.vy);b.vx*=s/d;b.vy*=s/d}
 function premio(t){tom(700,.14,'square',.08,0,1400);const soma3=(o,k)=>{const a=Math.atan2(o.vy,o.vx);for(let i=0;i<k&&balls.length<MAXB;i++)balls.push(bola(o.x,o.y,a+(i%2?1:-1)*(.35+.2*(i>>1))))};
@@ -103,8 +104,8 @@ if(t==='x3')balls.slice().forEach(b=>soma3(b,2));if(t==='+3')for(let i=-1;i<2;i+
 function passo(dt){T+=dt;parts=parts.filter(p=>(p.l-=dt*1.8)>0);parts.forEach(p=>{p.vy+=dt*14;p.x+=p.vx*dt;p.y+=p.vy*dt});
 if(modo!=='joga')return;if(larga>0&&(larga-=dt)<=0)pad.w=2.4*K;fogo=Math.max(0,fogo-dt);
 balls.forEach(b=>anda(b,dt));balls=balls.filter(b=>b.y<alto+R);
-/* muito tempo sem quebrar nada: muda um pouco o rumo para sair do vai e volta */
-if((seca+=dt)>7){seca=3;balls.forEach(b=>{const a=Math.atan2(b.vy,b.vx)+(Math.random()-.5)*.7,s=vel();b.vx=Math.cos(a)*s;b.vy=Math.sin(a)*s})}
+/* muito tempo sem quebrar nada: na próxima batida o ângulo muda um pouco, para sair do vai e volta */
+if((seca+=dt)>7){seca=3;balls.forEach(b=>b.torto=1)}
 for(const d of drops){d.y+=4.2*K*dt;if(d.y+.45*K>=py()&&d.y<py()+.6*K&&Math.abs(d.x-pad.x)<pad.w/2+.45*K){d.ok=1;premio(d.t)}}drops=drops.filter(d=>!d.ok&&d.y<alto+1);
 if(resto<=0)return ganha();
 if(!balls.length){vid--;hud();tom(200,.35,'sawtooth',.14,0,60);if(vid>0)pronto();else{modo='perdeu';card('<h1>Quase!</h1><p>As bolinhas escaparam.</p><button data-a="denovo">Tentar de novo</button><button data-a="menu" class="w">Menu</button>')}}}
