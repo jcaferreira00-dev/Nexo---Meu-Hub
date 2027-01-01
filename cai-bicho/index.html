@@ -420,9 +420,9 @@ function start(k,fn,wait,each){stop(k);fn();const go=()=>{fn();rep[k]=setTimeout
 const act={bL:()=>start('h',()=>move(-1),170,45),bR:()=>start('h',()=>move(1),170,45),bD:()=>{const id=cur?.id;start('d',()=>{if(cur?.id===id)down(true)},90,38)},bH:hard,bRot:rotate};
 const key={bL:'h',bR:'h',bD:'d'};
 $('pod').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){wake();poder(b.dataset.p)}});
-$('hold').onclick=hold;
+$('hold').onclick=e=>{if(e.detail===0)hold()};
 let P=null;const st=document.body;
-st.addEventListener('pointerdown',e=>{if(P||mode!=='play'||e.target.closest('button,a,input,#over'))return;e.preventDefault();wake();if(mira)return martela(e);try{st.setPointerCapture(e.pointerId)}catch(_){}P={i:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),id:cur?.id,ax:0,vy:0,ly:e.clientY,lt:performance.now()}});
+st.addEventListener('pointerdown',e=>{const h=!!e.target.closest('#hold');if(P||mode!=='play'||!h&&e.target.closest('button,a,input,#over'))return;e.preventDefault();wake();if(mira)return martela(e);try{st.setPointerCapture(e.pointerId)}catch(_){}P={h,i:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),id:cur?.id,ax:0,vy:0,ly:e.clientY,lt:performance.now()}});
 st.addEventListener('pointermove',e=>{if(!P||e.pointerId!==P.i||cur?.id!==P.id)return;const n=performance.now(),st2=S*.95;P.vy=(e.clientY-P.ly)/Math.max(1,n-P.lt)*.6+P.vy*.4;P.ly=e.clientY;P.lt=n;
 const dx=e.clientX-P.x,dy=e.clientY-P.y;
 if(P.ax!=='y'&&Math.abs(dx)>=st2){P.ax='x';for(let k=Math.trunc(dx/st2);k;k-=Math.sign(k))move(Math.sign(k));P.x+=Math.trunc(dx/st2)*st2;P.y=e.clientY}
@@ -431,7 +431,7 @@ if(P.ax==='y'&&Math.abs(e.clientX-P.x0)>S*2.2){P.ax='x';P.x=e.clientX}});
 const up=e=>{if(!P||e.pointerId!==P.i)return;const p=P;P=null;if(e.type!=='pointerup'||cur?.id!==p.id)return;const dx=e.clientX-p.x0,dy=e.clientY-p.y0,t=performance.now()-p.t;
 /* puxada vale pelo gesto inteiro: rápida (mesmo torta ou sem parada no fim) solta; para cima guarda */
 const vert=Math.abs(dy)>Math.abs(dx),rapida=dy>S*1.5&&vert&&(dy/Math.max(1,t)>.35&&t<450||p.ax==='y'&&p.vy>.35&&performance.now()-p.lt<150);
-if(!p.ax&&Math.hypot(dx,dy)<S*.95&&t<350)rotate();else if(rapida)hard();else if(dy<-S*1.5&&vert)hold()};
+if(!p.ax&&Math.hypot(dx,dy)<S*.95&&t<350)p.h?hold():rotate();else if(rapida)hard();else if(dy<-S*1.5&&vert)hold()};
 st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
 const K={ArrowLeft:'bL',ArrowRight:'bR',ArrowDown:'bD',ArrowUp:'bRot',' ':'bH'};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='p'||e.key==='Escape')return mode==='pause'?ACT.continuar():pause();if(mode!=='play')return;if(e.key==='c'||e.key==='Shift')return hold();const k=K[e.key];if(k){e.preventDefault();if(!e.repeat)act[k]()}});
